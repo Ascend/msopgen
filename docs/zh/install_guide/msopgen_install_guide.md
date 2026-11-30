@@ -115,7 +115,7 @@ msopgen --help
    python3 ms_install.py uninstall {tools_name}
    ```
 
-   其中{tools_name}配置为需卸载的工具名称，可通过`python3 ms_install.py help`命令查询，在打印信息中的Available Tools字段下显示工具名称。
+   其中`{tools_name}`配置为需卸载的工具名称，可通过`python3 ms_install.py help`命令查询，在打印信息中的Available Tools字段下显示工具名称。
 
    卸载成功打印如下信息：
 
@@ -131,7 +131,7 @@ msopgen --help
 
 ## 6. 运行ut、st测试用例
 
-`3.7 <= python版本要求 <=3.11`，`${INSTALL_DIR}`请替换为CANN软件安装后文件存储路径。例如，若安装的Ascend-cann-toolkit软件包，安装后文件存储路径示例为：`$HOME/Ascend/cann`。
+`3.7 <= python版本要求 <=3.11`，`${INSTALL_DIR}`请替换为CANN软件安装后文件存储路径。例如，若安装的是Ascend-cann-toolkit软件包，安装后文件存储路径示例为：`$HOME/Ascend/cann`。
 
 ```shell
 source ${INSTALL_DIR}/set_env.sh
