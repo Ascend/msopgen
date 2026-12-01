@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-
-"""
-Function:
-This file mainly involves class for IR operator info.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,6 +15,10 @@ This file mainly involves class for IR operator info.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+This file mainly involves class for IR operator info.
 """
 
 from msopgen.interface import utils
@@ -34,8 +34,7 @@ class MSIROpInfo(IROpInfo):
     @staticmethod
     def _mapping_input_output_type(ir_type: str, ir_name: str) -> any:
         file_type = ConstManager.INPUT_FILE_XLSX
-        return utils.CheckFromConfig().trans_ms_io_dtype(ir_type, ir_name,
-                                                         file_type)
+        return utils.CheckFromConfig().trans_ms_io_dtype(ir_type, ir_name, file_type)
 
     def get_op_path(self: any) -> str:
         """

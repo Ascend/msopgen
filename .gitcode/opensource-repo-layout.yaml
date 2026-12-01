@@ -1,0 +1,64 @@
+project: Ascend/msopgen
+version: "1.0"
+
+directories:
+  # Root entry points build packages and retrieve dependencies.
+  # Product code is declared separately below.
+  - path: "."
+    type: build
+  - path: "./msopgen/"
+    type: source
+  - path: "./msopgen/new_op_project_template/"
+    type: upstream
+  - path: "./tools/"
+    type: packaging
+  - path: "./tools/msopst/"
+    type: source
+  - path: "./tools/msopst/example/"
+    type: examples
+  - path: "./thirdparty/"  # codespell:ignore thirdparty
+    type: third_party
+  - path: "./thirdparty/asc-tools/"  # codespell:ignore thirdparty
+    type: upstream
+  - path: "./test/"
+    type: test
+  - path: "./example/"
+    type: examples
+  - path: "./docs/"
+    type: docs
+  - path: "./.devcontainer/"
+    type: scripts
+  - path: "./.vscode/"
+    type: scripts
+  - path: "./pre-commit/"
+    type: scripts
+  - path: "./.gitcode/"
+    type: scripts
+  - path: "./.gitcode/workflows/"
+    type: build
+
+files:
+  - path: "./LICENSE"
+    type: license
+  - path: "./README.md"
+    type: readme
+  - path: "./README_EN.md"
+    type: readme
+  - path: "./.gitmodules"
+    type: submodule-manifest
+  - path: "./dependencies.json"
+    type: build-manifest
+  - path: "./requirements.txt"
+    type: build-manifest
+  - path: "./setup.py"
+    type: build-manifest
+  - path: "./tools/setup.py"
+    type: build-manifest
+  - path: "./tools/MANIFEST.in"
+    type: build-manifest
+  - path: "./thirdparty/makeself.cmake"  # codespell:ignore thirdparty
+    type: build-manifest
+  - path: "./.pre-commit-config.yaml"
+    type: compliance-config
+  - path: "./.gitcode/opensource-repo-layout.yaml"
+    type: compliance-config

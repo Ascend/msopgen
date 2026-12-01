@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-PtOpGenerator class.
-This class mainly implements pytorch op src code generation.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,6 +15,11 @@ This class mainly implements pytorch op src code generation.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+PtOpGenerator class.
+This class mainly implements pytorch op src code generation.
 
 Change History: 2020-07-11 file Created
 """
@@ -38,31 +39,23 @@ class PtOpGenerator(GenTemplateTest):
     Class for generating pytorch op test code.
     """
 
-    def __init__(self, testcase_list, path_and_device_id, machine_type,
-                 report_and_advance_args):
-        super(PtOpGenerator, self).__init__(
-            testcase_list, path_and_device_id, machine_type, report_and_advance_args[0])
+    def __init__(self, testcase_list, path_and_device_id, machine_type, report_and_advance_args):
+        super().__init__(testcase_list, path_and_device_id, machine_type, report_and_advance_args[0])
         self.advance_args = report_and_advance_args[1]
         self.is_module = False
 
     @staticmethod
     def _gen_execute_tmpl(torch_api, input_params):
-        cpu_out = CodeTemplate.TORCH_API_CPU_COMMON_CONTENT.format(
-            torch_api=torch_api,
-            input_params=input_params)
-        npu_out = CodeTemplate.TORCH_API_NPU_COMMON_CONTENT.format(
-            torch_api=torch_api,
-            input_params=input_params)
+        cpu_out = CodeTemplate.TORCH_API_CPU_COMMON_CONTENT.format(torch_api=torch_api, input_params=input_params)
+        npu_out = CodeTemplate.TORCH_API_NPU_COMMON_CONTENT.format(torch_api=torch_api, input_params=input_params)
         return cpu_out, npu_out
 
     @staticmethod
     def _gen_module_execute_tmpl(torch_api, input_name, attr_name):
         cpu_out = CodeTemplate.TORCH_API_CPU_MODULE_CONTENT.format(
-            torch_api=torch_api,
-            attr_name=attr_name,
-            input_name=input_name)
-        npu_out = CodeTemplate.TORCH_API_NPU_MODULE_CONTENT.format(
-            input_name=input_name)
+            torch_api=torch_api, attr_name=attr_name, input_name=input_name
+        )
+        npu_out = CodeTemplate.TORCH_API_NPU_MODULE_CONTENT.format(input_name=input_name)
         return cpu_out, npu_out
 
     @staticmethod
@@ -76,9 +69,9 @@ class PtOpGenerator(GenTemplateTest):
                     attr_value = "\"{}\"".format(attr_desc.get('value'))
                 else:
                     attr_value = attr_desc.get('value')
-                set_attr_value_list.append(CodeTemplate.SET_ATTR_VALUE.format(
-                    attr_name=attr_desc.get('name'),
-                    value=attr_value))
+                set_attr_value_list.append(
+                    CodeTemplate.SET_ATTR_VALUE.format(attr_name=attr_desc.get('name'), value=attr_value)
+                )
                 attr_name_list.append(attr_desc.get('name'))
         if set_attr_value_list:
             set_attr_value = ConstManager.NEXT_LINE_TORCH.join(set_attr_value_list)
@@ -106,24 +99,27 @@ class PtOpGenerator(GenTemplateTest):
                 set_input_value=input_value_dict.get("set_np_value"),
                 input_from_numpy=input_value_dict.get("set_cpu_value"),
                 input_to_npu=input_value_dict.get("set_npu_value"),
-                set_attr_value=set_attr_value)
+                set_attr_value=set_attr_value,
+            )
             input_name = input_value_dict.get("input_name")
-            cpu_input_name = list(map(lambda name: 'cpu_{0}'.format(name), input_name))
-            npu_input_name = list(map(lambda name: 'npu_{0}'.format(name), input_name))
+            cpu_input_name = list(map('cpu_{0}'.format, input_name))
+            npu_input_name = list(map('npu_{0}'.format, input_name))
             if not self.is_module:
                 test_func_str += CodeTemplate.TORCH_TEMPLATE_TEST_CASE.format(
                     cpu_output='cpu_output',
                     case_name=testcase_name,
                     set_params_value=input_params_template,
                     cpu_input_params=', '.join(cpu_input_name + attr_name_list),
-                    npu_input_params=', '.join(npu_input_name + attr_name_list))
+                    npu_input_params=', '.join(npu_input_name + attr_name_list),
+                )
             else:
                 test_func_str += CodeTemplate.TORCH_TEMPLATE_TEST_CASE.format(
                     cpu_output='cpu_output, cpu_model',
                     case_name=testcase_name,
                     set_params_value=input_params_template,
                     cpu_input_params=', '.join(cpu_input_name + attr_name_list),
-                    npu_input_params='cpu_model, {0}'.format(', '.join(npu_input_name + attr_name_list)))
+                    npu_input_params='cpu_model, {0}'.format(', '.join(npu_input_name + attr_name_list)),
+                )
         return test_func_str
 
     def gen_test_template_content(self):
@@ -149,7 +145,7 @@ class PtOpGenerator(GenTemplateTest):
             'calc_cpu': calc_out[0],
             'calc_npu': calc_out[1],
             'test_func': test_func_str,
-            'main_func': torch_main_content
+            'main_func': torch_main_content,
         }
         torch_test_py_content = template_sample.substitute(sample_dict)
         return torch_test_py_content
@@ -164,28 +160,25 @@ class PtOpGenerator(GenTemplateTest):
             input_name_list.append(input_name)
             if input_desc.get('type') == 'UNDEFINED':
                 continue
-            np_value_list.append(CodeTemplate.TORCH_TEMPLATE_SET_INPUT_VALUE.format(
-                input_name=input_name,
-                input_bin_file=input_data_abs_paths[index],
-                data_type=input_desc.get('type')
-            ))
+            np_value_list.append(
+                CodeTemplate.TORCH_TEMPLATE_SET_INPUT_VALUE.format(
+                    input_name=input_name, input_bin_file=input_data_abs_paths[index], data_type=input_desc.get('type')
+                )
+            )
             cpu_input_list.append(CodeTemplate.TORCH_TEMPLATE_INPUT_FROM_NUMPY.format(input_name=input_name))
-            npu_input_list.append(CodeTemplate.TORCH_TEMPLATE_INPUT_TO_NPU.format(
-                input_name=input_name
-            ))
+            npu_input_list.append(CodeTemplate.TORCH_TEMPLATE_INPUT_TO_NPU.format(input_name=input_name))
         input_value_dict = {
             "set_np_value": ConstManager.NEXT_LINE_TORCH.join(np_value_list),
             "set_cpu_value": ConstManager.NEXT_LINE_TORCH.join(cpu_input_list),
             "set_npu_value": ConstManager.NEXT_LINE_TORCH.join(npu_input_list),
-            "input_name": input_name_list
+            "input_name": input_name_list,
         }
         return input_value_dict
 
     def _check_str_upper(self, character):
         if not character:
             utils.print_error_log("There is no 'run_torch_api' field in input *.json, please check.")
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
         for alpha in character:
             if alpha.isupper():
                 self.is_module = True
@@ -229,11 +222,7 @@ class PtOpGenerator(GenTemplateTest):
         _, op_name_lower = self._get_op_name()
         output_testcase_py_path = self.get_path()
         # write test_op.py to path
-        self.append_content_to_file(torch_test_py_content,
-                                    output_testcase_py_path)
-        gen_ms_result = op_st_case_info.OpSTStageResult(
-            op_status.SUCCESS,
-            "gen_torch_st_code",
-            output_testcase_py_path)
+        self.append_content_to_file(torch_test_py_content, output_testcase_py_path)
+        gen_ms_result = op_st_case_info.OpSTStageResult(op_status.SUCCESS, "gen_torch_st_code", output_testcase_py_path)
         for case_report in self.report.report_list:
             case_report.trace_detail.add_stage_result(gen_ms_result)

@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-print table
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +15,12 @@ print table
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+print table
+"""
+
 import os
 
 
@@ -30,6 +32,7 @@ class TableGen:
     |   xxx   |  0x10ce20dc  |     1      |   2   | xxx  xxxxx                                    |
     +---------+--------------+------------+-------+-----------------------------------------------+
     """
+
     SPACE = " "
     PADDING_SIZE = 2
     TABLE_JOINT_SYMBOL = "+"
@@ -50,8 +53,10 @@ class TableGen:
         for i in range(lens):
             if colum_max_width_dict.get(i) is None:
                 continue
-            table += TableGen.TABLE_H_JOINT_SYMBOL * (colum_max_width_dict[i] + TableGen.PADDING_SIZE * 2) \
-                     + TableGen.TABLE_JOINT_SYMBOL
+            table += (
+                TableGen.TABLE_H_JOINT_SYMBOL * (colum_max_width_dict[i] + TableGen.PADDING_SIZE * 2)
+                + TableGen.TABLE_JOINT_SYMBOL
+            )
         return table
 
     @classmethod

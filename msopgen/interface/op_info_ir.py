@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-
-"""
-Function:
-This file mainly involves class for IR operator info.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,10 +15,13 @@ This file mainly involves class for IR operator info.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+This file mainly involves class for IR operator info.
 """
 
 import os
-import sys
 
 from msopgen.interface import utils
 from msopgen.interface.op_info import OpInfo
@@ -36,8 +35,17 @@ class IrRow:
     """
 
     IR_DEFAULT_SHEET_NAME = 'Op'
-    IR_TEMPLATE_HEADER = ['Op', 'Classify', 'Name', 'Type', 'TypeRange',
-                          'Required', 'Doc', 'Attr_Default_value', 'Format']
+    IR_TEMPLATE_HEADER = [
+        'Op',
+        'Classify',
+        'Name',
+        'Type',
+        'TypeRange',
+        'Required',
+        'Doc',
+        'Attr_Default_value',
+        'Format',
+    ]
     IR_TEMPLATE_FIRST_ROW = 3
     IR_TEMPLATE_VALID_NCLOS = 9
     IR_TEMPLATE_OP_CLO = 0
@@ -99,20 +107,16 @@ class IROpInfo(OpInfo):
         try:
             import xlrd
         except ImportError as import_error:
-            utils.print_error_log(
-                "Unable to import module: %s." % str(import_error))
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_IMPORT_MODULE_ERROR) from import_error
+            utils.print_error_log("Unable to import module: %s." % str(import_error))
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_IMPORT_MODULE_ERROR) from import_error
         finally:
             pass
 
         try:
             ir_template = xlrd.open_workbook(ir_file)
         except OSError as err:
-            utils.print_error_log(
-                "Failed to load the excel, %s " % str(err.args[0]))
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_READ_FILE_ERROR) from err
+            utils.print_error_log("Failed to load the excel, %s " % str(err.args[0]))
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_READ_FILE_ERROR) from err
         finally:
             pass
         sheet_names = ir_template.sheet_names()
@@ -124,24 +128,23 @@ class IROpInfo(OpInfo):
         if sheet_data.nrows < IrRow.IR_TEMPLATE_FIRST_ROW:
             utils.print_warn_log(
                 "Data in the sheet '%s' is invalid. At least %s rows are "
-                "required." % (sheet_data.name, IrRow.IR_TEMPLATE_FIRST_ROW))
+                "required." % (sheet_data.name, IrRow.IR_TEMPLATE_FIRST_ROW)
+            )
             return False
         if sheet_data.nrows == IrRow.IR_TEMPLATE_FIRST_ROW:
-            utils.print_warn_log(
-                "There is no content in the sheet '%s'." % sheet_data.name)
+            utils.print_warn_log("There is no content in the sheet '%s'." % sheet_data.name)
             return False
         headers = sheet_data.row_values(1)
         if len(headers) < IrRow.IR_TEMPLATE_VALID_NCLOS:
-            utils.print_warn_log("The '%s' number of headers is invalid: '%s'."
-                                 % (sheet_data.name, str(len(headers))))
+            utils.print_warn_log("The '%s' number of headers is invalid: '%s'." % (sheet_data.name, str(len(headers))))
             return False
         for i in range(0, IrRow.IR_TEMPLATE_VALID_NCLOS):
             header = str(headers[i]).strip()
             if header != IrRow.IR_TEMPLATE_HEADER[i]:
                 utils.print_warn_log(
                     "The header of the sheet '%s' is invalid: %s."
-                    "It should be like %s." % (
-                        sheet_data.name, header, IrRow.IR_TEMPLATE_HEADER))
+                    "It should be like %s." % (sheet_data.name, header, IrRow.IR_TEMPLATE_HEADER)
+                )
                 return False
         return True
 
@@ -170,20 +173,16 @@ class IROpInfo(OpInfo):
         return ir_map
 
     @staticmethod
-    def _deal_with_row(col_span: dict, sheet_data: any, row_item: any,
-                       row: list) -> list:
+    def _deal_with_row(col_span: dict, sheet_data: any, row_item: any, row: list) -> list:
         for j in range(IrRow.IR_TEMPLATE_VALID_NCLOS):
             # if the block is merged block, fetch value from col span
             if col_span.get((row_item, j)):
-                op_value = str(
-                    sheet_data.cell_value(
-                        *col_span.get((row_item, j)))).strip()
+                op_value = str(sheet_data.cell_value(*col_span.get((row_item, j)))).strip()
             else:
                 op_value = str(sheet_data.cell_value(row_item, j)).strip()
             if j == 0:
                 # if the op name is invalid , skip the row
-                if utils.check_name_valid(
-                        op_value) == ConstManager.MS_OP_GEN_NONE_ERROR:
+                if utils.check_name_valid(op_value) == ConstManager.MS_OP_GEN_NONE_ERROR:
                     row.append(op_value)
                 else:
                     break
@@ -205,16 +204,13 @@ class IROpInfo(OpInfo):
         if param_type in ConstManager.PARAM_TYPE_MAP_INI:
             # the return wont't be none
             return ConstManager.PARAM_TYPE_MAP_INI.get(param_type)
-        utils.print_error_log("The '%s' config in the IR Excel is "
-                              "invalid." % param_type)
-        raise utils.MsOpGenException(
-            ConstManager.MS_OP_GEN_PARSER_EXCEL_FILE_ERROR)
+        utils.print_error_log("The '%s' config in the IR Excel is invalid." % param_type)
+        raise utils.MsOpGenException(ConstManager.MS_OP_GEN_PARSER_EXCEL_FILE_ERROR)
 
     @staticmethod
     def _mapping_input_output_type(ir_type: any, ir_name: str) -> any:
         file_type = ConstManager.INPUT_FILE_XLSX
-        return utils.CheckFromConfig().trans_io_dtype(ir_type, ir_name,
-                                                      file_type)
+        return utils.CheckFromConfig().trans_io_dtype(ir_type, ir_name, file_type)
 
     @staticmethod
     def _mapping_attr_type(attr_type: any) -> any:
@@ -233,15 +229,13 @@ class IROpInfo(OpInfo):
             if op_number.isdigit():
                 op_number = int(op_number)
                 if op_number < 1 or op_number > len(op_names):
-                    utils.print_warn_log(
-                        "The input is out of range. Please retype one.")
+                    utils.print_warn_log("The input is out of range. Please retype one.")
                 else:
                     op_name = op_names[op_number - 1]
                     utils.print_info_log("You have chosen: " + op_name)
                     return op_name
             else:
-                utils.print_warn_log(
-                    "The input is not a number. Please retype!")
+                utils.print_warn_log("The input is not a number. Please retype!")
 
     def parse(self: any) -> None:
         """
@@ -250,7 +244,7 @@ class IROpInfo(OpInfo):
         if self.gen_flag:
             self._parse_xls_to_info()
             self._check_input_output_info()
-            
+
     def get_op_path(self: any) -> str:
         """
         get op path
@@ -258,8 +252,7 @@ class IROpInfo(OpInfo):
         return self.op_path
 
     def _parse_xls_to_info(self: any) -> None:
-        utils.print_info_log("Start to parse the ir template:%s." %
-                             self.op_path)
+        utils.print_info_log("Start to parse the ir template:%s." % self.op_path)
         sheet_data = self._get_sheet_data(self.op_path)
         ir_map = self._get_ir_map(sheet_data)
         op_names = list(ir_map.keys())
@@ -269,8 +262,7 @@ class IROpInfo(OpInfo):
             raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_SHEET_PARSE_ERROR)
         ir_info = ir_map.get(op_name)
         if not ir_info:
-            utils.print_error_log("Failed to obtain the op info for '%s'. Please "
-                                  "check the excel." % op_name)
+            utils.print_error_log("Failed to obtain the op info for '%s'. Please check the excel." % op_name)
             raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_SHEET_PARSE_ERROR)
         self.op_type = op_name
         self.fix_op_type = utils.fix_name_lower_with_under(op_name)
@@ -280,11 +272,10 @@ class IROpInfo(OpInfo):
                 param_type = self._mapping_ini_param_type(ir_row.required)
                 input_map = self._add_input_output('input', ir_row, param_type)
                 if input_map is None:
-                    utils.print_error_log("The attr types in the .xlsx file "
-                                          "are not supported. Please check the "
-                                          "input or output type.")
-                    raise utils.MsOpGenException(
-                        ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
+                    utils.print_error_log(
+                        "The attr types in the .xlsx file are not supported. Please check the input or output type."
+                    )
+                    raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
                 self.parsed_input_info.update(input_map)
             elif classify == IrRow.DYNAMIC_INPUT_NAME:
                 param_type = ConstManager.PARAM_TYPE_DYNAMIC
@@ -292,20 +283,16 @@ class IROpInfo(OpInfo):
                 self.parsed_input_info.update(input_map)
             elif classify == IrRow.OUTPUT_NAME:
                 param_type = self._mapping_ini_param_type(ir_row.required)
-                output_map = self._add_input_output('output', ir_row,
-                                                    param_type)
+                output_map = self._add_input_output('output', ir_row, param_type)
                 self.parsed_output_info.update(output_map)
             elif classify == IrRow.DYNAMIC_OUTPUT_NAME:
                 param_type = ConstManager.PARAM_TYPE_DYNAMIC
-                output_map = self._add_input_output('output', ir_row,
-                                                    param_type)
+                output_map = self._add_input_output('output', ir_row, param_type)
                 self.parsed_output_info.update(output_map)
             elif classify == IrRow.ATTR_NAME:
-                self._add_attr(ir_row.name, ir_row.op_type,
-                               ir_row.attr_default)
+                self._add_attr(ir_row.name, ir_row.op_type, ir_row.attr_default)
             elif classify == IrRow.REQUIRED_ATTR_NAME:
-                self._add_attr(ir_row.name, ir_row.op_type,
-                               ir_row.attr_default)
+                self._add_attr(ir_row.name, ir_row.op_type, ir_row.attr_default)
             else:
                 utils.print_warn_log("Classify value is invalid: " + classify)
 
@@ -334,10 +321,8 @@ class IROpInfo(OpInfo):
     def _get_sheet_data(self: any, ir_file: any) -> any:
         ir_template, sheet_names = self._get_sheets(ir_file)
         if IrRow.IR_DEFAULT_SHEET_NAME not in sheet_names:
-            utils.print_error_log("No sheet named \"Op\" exists in the IR "
-                                  "Excel. Please check!")
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_INVALID_SHEET_PARSE_ERROR)
+            utils.print_error_log("No sheet named \"Op\" exists in the IR Excel. Please check!")
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_SHEET_PARSE_ERROR)
         sheet_data = ir_template.sheet_by_name(IrRow.IR_DEFAULT_SHEET_NAME)
         return sheet_data
 
@@ -361,13 +346,11 @@ class IROpInfo(OpInfo):
 
     def _choose_op(self: any, op_names: list) -> str:
         if self.choose_op != "":
-            utils.print_info_log("Start to parse '%s' in the ir template."
-                                 % self.choose_op)
+            utils.print_info_log("Start to parse '%s' in the ir template." % self.choose_op)
             if self.choose_op not in op_names:
                 utils.print_error_log(
-                    "Failed to find '%s' in the excel. Please check that the "
-                    "value for '-op' is valid."
-                    % self.choose_op)
+                    "Failed to find '%s' in the excel. Please check that the value for '-op' is valid." % self.choose_op
+                )
                 raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
             return self.choose_op
         if len(op_names) > 1:
@@ -389,8 +372,7 @@ class IROpInfo(OpInfo):
             if converted_type:
                 ir_type_list += converted_type.split(",")
         if not ir_type_list:
-            utils.print_warn_log("The %s ir type is invalid: %s" % (
-                prefix, types))
+            utils.print_warn_log("The %s ir type is invalid: %s" % (prefix, types))
             return []
         # init  format from Format of IR excel
         op_format = []
@@ -400,23 +382,30 @@ class IROpInfo(OpInfo):
             op_format = ",".join("ND" for _ in ir_type_list)
             op_format = op_format.split(",")
         utils.print_info_log("One %s is handled: %s" % (prefix, ir_name))
-        return {ir_name: {
-            ConstManager.INFO_IR_TYPES_KEY: ir_type_list,
-            ConstManager.INFO_PARAM_TYPE_KEY: param_type,
-            ConstManager.INFO_PARAM_FORMAT_KEY: op_format}}
+        return {
+            ir_name: {
+                ConstManager.INFO_IR_TYPES_KEY: ir_type_list,
+                ConstManager.INFO_PARAM_TYPE_KEY: param_type,
+                ConstManager.INFO_PARAM_FORMAT_KEY: op_format,
+            }
+        }
 
     def _check_input_output_info(self: any) -> None:
         if not self.parsed_input_info:
-            utils.print_warn_log("There is no input in the IR Excel. Please "
-                                 "check the input or output type. If you "
-                                 "do not have this problem, ignore the "
-                                 "warning.")
+            utils.print_warn_log(
+                "There is no input in the IR Excel. Please "
+                "check the input or output type. If you "
+                "do not have this problem, ignore the "
+                "warning."
+            )
             return
         if not self.parsed_output_info:
-            utils.print_warn_log("There is no output in the IR Excel. Please "
-                                 "check the input or output type. If you "
-                                 "do not have this problem, ignore the "
-                                 "warning.")
+            utils.print_warn_log(
+                "There is no output in the IR Excel. Please "
+                "check the input or output type. If you "
+                "do not have this problem, ignore the "
+                "warning."
+            )
             return
         # check input ir type and format
         first_count = 0
@@ -424,7 +413,7 @@ class IROpInfo(OpInfo):
         io_map = {}
         io_map.update(self.parsed_input_info)
         io_map.update(self.parsed_output_info)
-        for (name, value) in io_map.items():
+        for name, value in io_map.items():
             ir_type_count = len(value[ConstManager.INFO_IR_TYPES_KEY])
             format_count = len(value[ConstManager.INFO_PARAM_FORMAT_KEY])
             if first_count == 0:
@@ -432,19 +421,19 @@ class IROpInfo(OpInfo):
                 first_name = name
             else:
                 if ir_type_count != first_count:
-                    utils.print_warn_log("The number(%d) of %s types is inconsistent"
-                                         "with that(%d) of %s. "
-                                         "Please check the input numbers in "
-                                         "'TypeRange'."
-                                         % (ir_type_count, name,
-                                            first_count, first_name))
+                    utils.print_warn_log(
+                        "The number(%d) of %s types is inconsistent"
+                        "with that(%d) of %s. "
+                        "Please check the input numbers in "
+                        "'TypeRange'." % (ir_type_count, name, first_count, first_name)
+                    )
                 if format_count != first_count:
-                    utils.print_warn_log("The number(%d) of %s formats is inconsistent"
-                                         "different from that(%d) of %s. "
-                                         "Please check the input numbers in "
-                                         "'Format'." % (format_count, name,
-                                                        first_count,
-                                                        first_name))
+                    utils.print_warn_log(
+                        "The number(%d) of %s formats is inconsistent"
+                        "different from that(%d) of %s. "
+                        "Please check the input numbers in "
+                        "'Format'." % (format_count, name, first_count, first_name)
+                    )
 
     def _add_attr(self: any, name: str, op_type: str, default_value: any) -> None:
         name = name.strip()
@@ -453,6 +442,5 @@ class IROpInfo(OpInfo):
         if not attr_type:
             utils.print_warn_log("Attr op_type is invalid: %s " % op_type)
             return
-        self.parsed_attr_info.append([name, attr_type, self._parse_bool_value(
-            default_value)])
+        self.parsed_attr_info.append([name, attr_type, self._parse_bool_value(default_value)])
         utils.print_info_log("One attr has been handled: " + name)

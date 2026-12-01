@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Function:
-Abstract class using for simulator dump log parser
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +15,12 @@ Abstract class using for simulator dump log parser
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+Abstract class using for simulator dump log parser
+"""
+
 from abc import ABCMeta
 from abc import abstractmethod
 
@@ -27,6 +29,7 @@ class SimDumpParser(metaclass=ABCMeta):
     """
     simulator dump file parser
     """
+
     def __init__(self: any, file_path: str, core_id: str) -> None:
         self._file_path = file_path
         self._core_id = core_id

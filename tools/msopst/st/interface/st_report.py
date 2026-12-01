@@ -1,19 +1,21 @@
 #!/usr/bin/env python
 # coding=utf-8
-# Copyright 2020 Huawei Technologies Co., Ltd
+# -------------------------------------------------------------------------
+# This file is part of the MindStudio project.
+# Copyright (c) 2020 Huawei Technologies Co., Ltd.
 #
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
+# MindStudio is licensed under Mulan PSL v2.
+# You can use this software according to the terms and conditions of the Mulan PSL v2.
+# You may obtain a copy of Mulan PSL v2 at:
 #
-# http://www.apache.org/licenses/LICENSE-2.0
+#          http://license.coscl.org.cn/MulanPSL2
 #
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-# ============================================================================
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+# EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+# MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+# See the Mulan PSL v2 for more details.
+# -------------------------------------------------------------------------
+
 """
 op st repory info,
 apply info classes: OpSTCaseReport, OpSTReport
@@ -35,23 +37,23 @@ class ReportJsonEncoder(json.JSONEncoder):
     class ReportJsonEncoder
     """
 
-    def default(self, obj):
-        if isinstance(obj, np.integer):
-            return int(obj)
-        if isinstance(obj, np.floating):
-            return float(obj)
-        if isinstance(obj, complex):
-            return {obj.__class__.__name__: True, "real": obj.real,
-                    "imag": obj.imag}
-        if isinstance(obj, np.ndarray):
-            return obj.tolist()
-        return json.JSONEncoder.default(self, obj)
+    def default(self, o):
+        if isinstance(o, np.integer):
+            return int(o)
+        if isinstance(o, np.floating):
+            return float(o)
+        if isinstance(o, complex):
+            return {o.__class__.__name__: True, "real": o.real, "imag": o.imag}
+        if isinstance(o, np.ndarray):
+            return o.tolist()
+        return super().default(o)
 
 
 class OpSTCaseReport:
     """
     The class for store case report information.
     """
+
     def __init__(self, case_run_trace: OpSTCaseTrace):
         self.case_name = case_run_trace.st_case_info.case_name
         self.status = op_status.SUCCESS
@@ -67,8 +69,7 @@ class OpSTCaseReport:
         """
         if not json_obj:
             return ""
-        return OpSTCaseReport(OpSTCaseTrace.parser_json_obj(
-            json_obj.get("trace_detail")))
+        return OpSTCaseReport(OpSTCaseTrace.parser_json_obj(json_obj.get("trace_detail")))
 
     def update_case_status(self):
         """
@@ -92,8 +93,7 @@ class OpSTCaseReport:
         else:
             sub_str_index = self.case_name.rfind("_case")
         parent_case_name = self.case_name[:sub_str_index]
-        if parent_case_name in expect_dict.keys() and \
-                expect_dict.get(parent_case_name) == ConstManager.EXPECT_FAILED:
+        if parent_case_name in expect_dict.keys() and expect_dict.get(parent_case_name) == ConstManager.EXPECT_FAILED:
             self.expect = ConstManager.EXPECT_FAILED
 
     def to_json_obj(self):
@@ -105,7 +105,7 @@ class OpSTCaseReport:
             "case_name": self.case_name,
             "status": self.status,
             "expect": self.expect,
-            "trace_detail": None if not self.trace_detail else self.trace_detail.to_json_obj()
+            "trace_detail": None if not self.trace_detail else self.trace_detail.to_json_obj(),
         }
 
 
@@ -113,6 +113,7 @@ class OpSTReport:
     """
     The class for store st report information.
     """
+
     def __init__(self, run_cmd=None):
         self.run_cmd = run_cmd
         self.total_cnt = 0
@@ -137,8 +138,9 @@ class OpSTReport:
     def _save_json_file(report_data_path, json_str):
         if os.path.exists(report_data_path):
             os.remove(report_data_path)
-        with os.fdopen(os.open(report_data_path, ConstManager.DATA_FILE_FLAGS,
-                               ConstManager.DATA_FILE_MODES), 'w') as rpt_fout:
+        with os.fdopen(
+            os.open(report_data_path, ConstManager.DATA_FILE_FLAGS, ConstManager.DATA_FILE_MODES), 'w'
+        ) as rpt_fout:
             rpt_fout.write(json_str)
 
     def set_expect(self, input_json_path):
@@ -148,7 +150,7 @@ class OpSTReport:
         return: None
         """
         op_case_list = utils.load_json_file(input_json_path)
-        if (not isinstance(op_case_list, list) or len(op_case_list) > ConstManager.MAX_CASE_NUM):
+        if not isinstance(op_case_list, list) or len(op_case_list) > ConstManager.MAX_CASE_NUM:
             raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_PARSE_JSON_FILE_ERROR)
         for op_case in op_case_list:
             op_case_name = op_case.get(ConstManager.CASE_NAME)
@@ -158,8 +160,10 @@ class OpSTReport:
                 if expect_value in [ConstManager.EXPECT_SUCCESS, ConstManager.EXPECT_FAILED]:
                     self.expect_dict[op_case_name] = expect_value
                 else:
-                    utils.print_warn_log("please use 'success' or 'failed' for the value of expect,"
-                                         "the default value 'success' is used here.")
+                    utils.print_warn_log(
+                        "please use 'success' or 'failed' for the value of expect,"
+                        "the default value 'success' is used here."
+                    )
 
     def update_cnt(self, case: OpSTCaseReport):
         """
@@ -190,12 +194,10 @@ class OpSTReport:
         case_reports = list(case_reports_tuple)
         case_count = len(case_reports)
         if case_count < 1:
-            utils.print_warn_log("There is no test case named %s. Please "
-                                 "check." % case_name)
+            utils.print_warn_log("There is no test case named %s. Please check." % case_name)
             return ""
         if case_count > 1:
-            utils.print_warn_log("There is %d test case named %s. Please "
-                                 "check. " % (case_count, case_name))
+            utils.print_warn_log("There is %d test case named %s. Please check. " % (case_count, case_name))
             return ""
         return case_reports[0]
 
@@ -212,7 +214,7 @@ class OpSTReport:
         :param report_file:the path of report
         :return: None
         """
-        with open(report_file) as r_f:
+        with open(report_file, encoding='utf-8') as r_f:
             json_str = r_f.read()
         json_obj = json.loads(json_str)
         self.run_cmd = json_obj.get("run_cmd")
@@ -235,26 +237,20 @@ class OpSTReport:
             self._save_json_file(report_data_path, json_str)
         except OSError as ex:
             utils.print_error_log(
-                'Failed to create {}. Please check the path permission or '
-                'disk space. {} '.format(report_data_dir, str(ex)))
+                'Failed to create {}. Please check the path permission or disk space. {} '.format(
+                    report_data_dir, str(ex)
+                )
+            )
             raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR) from ex
         finally:
             pass
 
     def _to_json_obj(self):
         report_tuple = (case_rpt.to_json_obj() for case_rpt in self.report_list)
-        return {
-            "run_cmd": self.run_cmd,
-            "report_list": list(report_tuple),
-            "summary": self._summary_to_json()
-        }
+        return {"run_cmd": self.run_cmd, "report_list": list(report_tuple), "summary": self._summary_to_json()}
 
     def _summary_to_json(self):
-        return {
-            "test case count": self.total_cnt,
-            "success count": self.success_cnt,
-            "failed count": self.failed_cnt
-        }
+        return {"test case count": self.total_cnt, "success count": self.success_cnt, "failed count": self.failed_cnt}
 
     def _summary_txt(self):
         if not self.report_list:

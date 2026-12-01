@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-instr dump parser
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +15,12 @@ instr dump parser
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+instr dump parser
+"""
+
 from msopgen.simulator.sim_dump_parser import SimDumpParser
 from msopgen.simulator.instr_dump_record import InstrDumpRecord
 from msopgen.simulator.sim_const import Const
@@ -30,7 +32,7 @@ class InstrDumpParser(SimDumpParser):
 
     def get_instr_list(self: any) -> list:
         unify_lines = []
-        with open(self._file_path, "r") as file:
+        with open(self._file_path, "r", encoding="utf-8") as file:
             lines = file.readlines()
             for line in lines:
                 line = line.strip()

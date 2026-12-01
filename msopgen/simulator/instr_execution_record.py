@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-Merge issue and retire inst records
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,21 +15,28 @@ Merge issue and retire inst records
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+Merge issue and retire inst records
+"""
+
 from msopgen.simulator.instr_catagory import InstrCatagory
 from msopgen.simulator.sim_const import Const
 
 
 class InstrExecutionRecord:
-    RENDER_NAME_DICT = {Const.SCALAR: "A",
-                        Const.FLOWCTRL: "B",
-                        Const.VECTOR: "C",
-                        Const.CUBE: "D",
-                        Const.MTE2: "E",
-                        Const.MTE1: "F",
-                        Const.MTE3: "G",
-                        Const.EVENT: "H",
-                        Const.FIX_PIPE: "I"}
+    RENDER_NAME_DICT = {
+        Const.SCALAR: "A",
+        Const.FLOWCTRL: "B",
+        Const.VECTOR: "C",
+        Const.CUBE: "D",
+        Const.MTE2: "E",
+        Const.MTE1: "F",
+        Const.MTE3: "G",
+        Const.EVENT: "H",
+        Const.FIX_PIPE: "I",
+    }
 
     def __init__(self, start, end, instr_record):
         self.start = start
@@ -53,7 +57,7 @@ class InstrExecutionRecord:
 
         # change the catagory StatisticPipe, just for statistic
         self.rename_instr_pipe()
-        if self.pipe == "VECTOR0" or self.pipe == "VEC":  # V200 model VECTOR==>VECTOR0
+        if self.pipe in ("VECTOR0", "VEC"):  # V200 model VECTOR==>VECTOR0
             self.pipe = Const.VECTOR
         if self.pipe == "FC":
             self.pipe = Const.FLOWCTRL

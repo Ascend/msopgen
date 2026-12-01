@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-TFModelParse class. This class mainly get case info from tf model.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +15,10 @@ TFModelParse class. This class mainly get case info from tf model.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+TFModelParse class. This class mainly get case info from tf model.
 
 Change History: 2020-07-11 file Created
 """
@@ -52,8 +53,7 @@ def _map_tf_input_output_dtype(tf_dtype):
     elif tf_dtype == 'bool':
         op_dtype = "bool"
     else:
-        utils.print_warn_log("The op type: %s is unsupported. Please check." %
-                             tf_dtype)
+        utils.print_warn_log("The op type: %s is unsupported. Please check." % tf_dtype)
     return op_dtype
 
 
@@ -79,9 +79,7 @@ def _tensor_shape_list(tensor_shape):
 
 
 def _parse_attr(attr_key, value_data):
-    attr = {'name': attr_key,
-            'type': "",
-            'value': []}
+    attr = {'name': attr_key, 'type': "", 'value': []}
     if value_data.list.shape:
         attr['type'] = "list(shape)"
         for value_sharp in value_data.list.shape:
@@ -91,8 +89,7 @@ def _parse_attr(attr_key, value_data):
         attr['value'] += _attr_value_shape_list(value_data.shape.dim)
     elif value_data.list.s:
         attr['type'] = "list(string)"
-        attr['value'] = "".join(value_x.decode("utf-8")
-                                for value_x in value_data.list.s)
+        attr['value'] = "".join(value_x.decode("utf-8") for value_x in value_data.list.s)
     elif value_data.list.i:
         attr['type'] = "list(int)"
         attr['value'] += value_data.list.i
@@ -111,8 +108,7 @@ def _get_node_attr(node, key):
     try:
         return node.attr.get(key)
     except KeyError as ex:
-        utils.print_error_log(
-            'Failed to load tf graph . %s' % (str(ex)))
+        utils.print_error_log('Failed to load tf graph . %s' % (str(ex)))
         raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_GET_KEY_ERROR) from ex
     finally:
         pass
@@ -126,8 +122,7 @@ def _tf_utils_load_graph_def(filename):
             graph_def.ParseFromString(graph_file.read())
         return graph_def
     except Exception as ex:
-        utils.print_error_log(
-            'Failed to load tf graph "%s". %s' % (filename, str(ex)))
+        utils.print_error_log('Failed to load tf graph "%s". %s' % (filename, str(ex)))
         raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_TF_LOAD_ERROR) from ex
     finally:
         pass
@@ -144,8 +139,7 @@ def _tf_utils_get_operators(graph_def):
     try:
         return _get_all_ops(graph_def)
     except Exception as ex:
-        utils.print_error_log(
-            'Failed to get operators. %s' % (str(ex)))
+        utils.print_error_log('Failed to get operators. %s' % (str(ex)))
         raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_TF_GET_OPERATORS_ERROR) from ex
     finally:
         pass
@@ -154,12 +148,9 @@ def _tf_utils_get_operators(graph_def):
 def _tf_utils_write_graph(graph_def, dir_name, new_graph_path):
     # modify tf graph
     try:
-        tf.io.write_graph(graph_def, dir_name, new_graph_path,
-                          as_text=False)
+        tf.io.write_graph(graph_def, dir_name, new_graph_path, as_text=False)
     except Exception as ex:
-        utils.print_error_log(
-            'Failed to write new graph file %s. %s' % (new_graph_path,
-                                                       str(ex)))
+        utils.print_error_log('Failed to write new graph file %s. %s' % (new_graph_path, str(ex)))
         raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_WRITE_FILE_ERROR) from ex
     finally:
         pass
@@ -167,10 +158,15 @@ def _tf_utils_write_graph(graph_def, dir_name, new_graph_path):
 
 def _get_node_lists_match_ini_op(i, op_type, node_info, ops):
     nodes_list = []
-    op_infos = {"op_type": op_type, "layer": node_info.name,
-                "input_dtype": [],
-                "output_dtype": [], "input_shape": [],
-                "output_shape": [], "attr": []}
+    op_infos = {
+        "op_type": op_type,
+        "layer": node_info.name,
+        "input_dtype": [],
+        "output_dtype": [],
+        "input_shape": [],
+        "output_shape": [],
+        "attr": [],
+    }
     # input_shape
     input_shape = _tensor_shape_list(ops[i]['input_shape'])
     op_infos["input_shape"] = input_shape
@@ -199,9 +195,13 @@ def _get_nodes_list(model_path, ini_op_type):
     all_ops = _tf_utils_get_operators(graph_def)
     ops = []
     for operator in all_ops:
-        op_info = {"name": operator.node_def.name, "input_dtype": [],
-                   "output_dtype": [], "input_shape": [],
-                   "output_shape": []}
+        op_info = {
+            "name": operator.node_def.name,
+            "input_dtype": [],
+            "output_dtype": [],
+            "input_shape": [],
+            "output_shape": [],
+        }
         for input_tensor in operator.inputs:
             op_info.get("input_shape").append(input_tensor.get_shape())
             op_info.get("input_dtype").append(input_tensor.dtype)
@@ -212,8 +212,7 @@ def _get_nodes_list(model_path, ini_op_type):
     for i, node_info in enumerate(graph_def.node):
         op_type = node_info.op
         if op_type == ini_op_type:
-            nodes_list = _get_node_lists_match_ini_op(
-                i, op_type, node_info, ops)
+            nodes_list = _get_node_lists_match_ini_op(i, op_type, node_info, ops)
     return nodes_list
 
 
@@ -244,17 +243,18 @@ class TFModelParse:
                     utils.print_warn_log(
                         'The input shape(%s) of layer(%s) is not a number. '
                         'Try to change the "placeholder" shape to fix the '
-                        'problem.' % (shape, layer_name))
+                        'problem.' % (shape, layer_name)
+                    )
                     return
                 if dim <= 0:
                     utils.print_warn_log(
                         'The input shape(%s) of layer(%s) must be greater than'
                         ' 0. Try to change the "placeholder" shape '
-                        'to fix the problem.' % (shape, layer_name))
+                        'to fix the problem.' % (shape, layer_name)
+                    )
                     return
         else:
-            utils.print_warn_log(
-                'The input shape(%s) format error.Please retype.' % shape)
+            utils.print_warn_log('The input shape(%s) format error.Please retype.' % shape)
         return
 
     @staticmethod
@@ -267,17 +267,12 @@ class TFModelParse:
                 layer_name = node.name
                 value = _attr_value_shape_list(node_shape.shape.dim)
                 if not value or not layer_name:
-                    utils.print_warn_log(
-                        "The layer(%s) is \"placeholder\", the shape is "
-                        "empty!" % layer_name)
+                    utils.print_warn_log("The layer(%s) is \"placeholder\", the shape is empty!" % layer_name)
                 else:
-                    placeholder_shape_map.update(
-                        {layer_name: {'ori_shape': value, 'new_shape': []}})
+                    placeholder_shape_map.update({layer_name: {'ori_shape': value, 'new_shape': []}})
         if not placeholder_shape_map:
-            utils.print_error_log("There is no \"placeholder\" operator."
-                                  "Please check the model.")
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_TF_GET_PLACEHOLDER_ERROR)
+            utils.print_error_log("There is no \"placeholder\" operator.Please check the model.")
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_TF_GET_PLACEHOLDER_ERROR)
         return placeholder_shape_map
 
     @staticmethod
@@ -286,18 +281,13 @@ class TFModelParse:
             shape = shape.split(',')
             for dim in shape:
                 if not dim.isdigit():
-                    utils.print_warn_log(
-                        'The dim(%s) in shape(%s) is not a number.'
-                        % (dim, shape))
+                    utils.print_warn_log('The dim(%s) in shape(%s) is not a number.' % (dim, shape))
                     return False
                 if int(dim) <= 0:
-                    utils.print_warn_log(
-                        'The dim(%s) in shape(%s) must be greater than 0.'
-                        % (dim, shape))
+                    utils.print_warn_log('The dim(%s) in shape(%s) must be greater than 0.' % (dim, shape))
                     return False
             return True
-        utils.print_warn_log(
-            'The input shape(%s) format error.Please retype.' % shape)
+        utils.print_warn_log('The input shape(%s) format error.Please retype.' % shape)
         return False
 
     def get_tf_model_nodes(self, op_type):
@@ -310,12 +300,10 @@ class TFModelParse:
         if not self.quiet_flag:
             shape_map = self._get_shape_fn(self.model_path)
             if self._get_placeholder_shape_from_user(shape_map):
-                _, file_path = self._change_shape_fn(self.model_path,
-                                                     shape_map)
+                _, file_path = self._change_shape_fn(self.model_path, shape_map)
             else:
                 file_path = self.model_path
-            utils.print_info_log("Begin to get the \"%s\" operator in the "
-                                 "model %s." % (op_type, file_path))
+            utils.print_info_log("Begin to get the \"%s\" operator in the model %s." % (op_type, file_path))
             nodes_list = _get_nodes_list(file_path, op_type)
         else:
             nodes_list = _get_nodes_list(self.model_path, op_type)
@@ -338,10 +326,8 @@ class TFModelParse:
         """
         self._check_change_shape_argument_valid()
         new_shape_map = utils.load_json_file(self.input_file)
-        _, new_model_path = self._change_shape_fn(self.model_path,
-                                                  new_shape_map)
-        json_path = os.path.realpath(os.path.join(self.output_path,
-                                                  self.TMP_GA_PATH_FILE))
+        _, new_model_path = self._change_shape_fn(self.model_path, new_shape_map)
+        json_path = os.path.realpath(os.path.join(self.output_path, self.TMP_GA_PATH_FILE))
         utils.write_json_file(json_path, {'new_model_path': new_model_path})
 
     def _change_shape_fn(self, file_path, new_shape_map):
@@ -349,9 +335,12 @@ class TFModelParse:
         graph_def = _tf_utils_load_graph_def(real_path)
         node_shape = ""
         for node in graph_def.node:
-            if node.op == "Placeholder" and node.name in new_shape_map \
-                    and 'new_shape' in new_shape_map[node.name] \
-                    and new_shape_map[node.name]['new_shape']:
+            if (
+                node.op == "Placeholder"
+                and node.name in new_shape_map
+                and 'new_shape' in new_shape_map[node.name]
+                and new_shape_map[node.name]['new_shape']
+            ):
                 new_shape = []
                 try:
                     for dim in new_shape_map[node.name]['new_shape']:
@@ -359,16 +348,14 @@ class TFModelParse:
                 except Exception as ex:
                     utils.print_error_log("Failed to change the shape: %s. Please check the new_shape." % (str(ex)))
                     raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_TF_CHANGE_PLACEHOLDER_ERROR)
-                node.attr['shape'].shape.CopyFrom(
-                    tensor_shape_pb2.TensorShapeProto(dim=new_shape))
+                node.attr['shape'].shape.CopyFrom(tensor_shape_pb2.TensorShapeProto(dim=new_shape))
                 node_shape = _get_node_attr(node, 'shape')
-                utils.print_info_log("The %s shape has been changed "
-                                     "to %s " % (node.name, node_shape))
+                utils.print_info_log("The %s shape has been changed to %s " % (node.name, node_shape))
         if not node_shape:
-            utils.print_error_log("Failed to change the shape. Maybe there is no "
-                                  "matched layer. Please check the input shape.")
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_TF_CHANGE_PLACEHOLDER_ERROR)
+            utils.print_error_log(
+                "Failed to change the shape. Maybe there is no matched layer. Please check the input shape."
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_TF_CHANGE_PLACEHOLDER_ERROR)
         dir_name, tmp_filename = os.path.split(real_path)
         prefix, _ = os.path.splitext(tmp_filename)
         first_new_shape = '_'.join(str(i) for i in list(new_shape_map.values())[0]['new_shape'])
@@ -378,17 +365,18 @@ class TFModelParse:
 
     def _get_placeholder_shape_from_user(self, shape_map):
         result = False
-        for (layer_name, value) in shape_map.items():
+        for layer_name, value in shape_map.items():
             node_shape = value["ori_shape"]
             self._check_ori_shape_and_notice(node_shape, layer_name)
-            utils.print_info_log('"%s" layer is a "placeholder" '
-                                 'operator , the original input shape : %s'
-                                 % (layer_name, node_shape))
+            utils.print_info_log(
+                '"%s" layer is a "placeholder" operator , the original input shape : %s' % (layer_name, node_shape)
+            )
             while True:
                 new_placeholder_shape = input(
                     'Would you like to change the "placeholder" shape ? '
                     'If yes, please enter a new shape like 8,224,224,3.'
-                    'if not, enter "n" skip:')
+                    'if not, enter "n" skip:'
+                )
                 if new_placeholder_shape.lower() == 'n':
                     utils.print_info_log("Skip change shape.")
                     value["new_shape"] = node_shape
@@ -397,8 +385,7 @@ class TFModelParse:
                     value["new_shape"] = new_placeholder_shape.split(',')
                     result = True
                     break
-                utils.print_warn_log(
-                    "The input shape above is invalid, please retype!")
+                utils.print_warn_log("The input shape above is invalid, please retype!")
         return result
 
     def _check_get_nodes_argument_valid(self, op_type):
@@ -413,10 +400,9 @@ class TFModelParse:
     def _check_change_shape_argument_valid(self):
         if not self.input_file.endswith(".json"):
             utils.print_error_log(
-                'The file "%s" is invalid, only supports .json file. '
-                'Please modify it.' % self.input_file)
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
+                'The file "%s" is invalid, only supports .json file. Please modify it.' % self.input_file
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
         utils.check_path_valid(self.input_file)
         utils.check_path_valid(self.model_path)
         utils.check_path_valid(os.path.realpath(self.output_path), True)

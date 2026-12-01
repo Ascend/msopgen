@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-CaseDesign class
-This class mainly involves parse
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -21,7 +17,11 @@ This class mainly involves parse
 # -------------------------------------------------------------------------
 
 """
+Function:
+CaseDesign class
+This class mainly involves parse
 
+"""
 
 import os
 
@@ -55,10 +55,9 @@ class CaseDesign:
             json_path = os.path.realpath(json_path)
             if not json_path.endswith(".json"):
                 utils.print_error_log(
-                    'The file "%s" is invalid, only supports .json file. '
-                    'Please modify it.' % json_path)
-                raise utils.OpTestGenException(
-                    ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
+                    'The file "%s" is invalid, only supports .json file. Please modify it.' % json_path
+                )
+                raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
             utils.check_path_valid(json_path)
             json_file_list.append(json_path)
         self.json_path_list = json_file_list
@@ -71,8 +70,7 @@ class CaseDesign:
         total_case_in_file = []
         compile_flag = None
         for json_path in self.json_path_list:
-            utils.print_info_log('Start to create sub test cases for %s.'
-                                 % json_path)
+            utils.print_info_log('Start to create sub test cases for %s.' % json_path)
             self.current_json_path = json_path
             # load json file
             json_object = utils.load_json_file(json_path)
@@ -81,14 +79,11 @@ class CaseDesign:
                 if json_obj.get("compile_flag"):
                     compile_flag = json_obj.get("compile_flag")
                     continue
-                utils.check_required_key_valid(json_obj, ConstManager.REQUIRED_KEYS, 'case',
-                                         self.current_json_path)
+                utils.check_required_key_valid(json_obj, ConstManager.REQUIRED_KEYS, 'case', self.current_json_path)
                 # skip the case name not in case_name_list
-                if self.case_name_list and \
-                        json_obj[ConstManager.CASE_NAME] not in self.case_name_list:
+                if self.case_name_list and json_obj[ConstManager.CASE_NAME] not in self.case_name_list:
                     continue
-                total_case_in_file = self._get_total_case(json_obj, json_path,
-                                                          total_case_in_file)
+                total_case_in_file = self._get_total_case(json_obj, json_path, total_case_in_file)
         return total_case_in_file, compile_flag
 
     def design(self):
@@ -108,10 +103,9 @@ class CaseDesign:
             if self.case_name_list:
                 case_info = str(self.case_name_list)
             utils.print_error_log(
-                'There is no case to generate for %s. Please modify the case '
-                'name argument.' % case_info)
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'There is no case to generate for %s. Please modify the case name argument.' % case_info
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
         return case_list
 
     def _get_total_case(self, json_obj, json_path, total_case_in_file):
@@ -119,21 +113,14 @@ class CaseDesign:
             utils.print_error_log(
                 'The case name "%s" already exists. Please modify or '
                 'remove the redundant case name in file %s.'
-                % (json_obj[ConstManager.CASE_NAME], self.current_json_path))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
-        self.case_name_to_json_file_map[
-            json_obj[ConstManager.CASE_NAME]] = json_path
+                % (json_obj[ConstManager.CASE_NAME], self.current_json_path)
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+        self.case_name_to_json_file_map[json_obj[ConstManager.CASE_NAME]] = json_path
 
         if json_obj.get(ConstManager.FUZZ_IMPL):
-            subcase_parse = SubCaseDesignFuzz(self.current_json_path,
-                                              json_obj,
-                                              total_case_in_file,
-                                              self.report)
+            subcase_parse = SubCaseDesignFuzz(self.current_json_path, json_obj, total_case_in_file, self.report)
         else:
-            subcase_parse = SubCaseDesignCross(self.current_json_path,
-                                               json_obj,
-                                               total_case_in_file,
-                                               self.report)
+            subcase_parse = SubCaseDesignCross(self.current_json_path, json_obj, total_case_in_file, self.report)
         total_case_in_file = subcase_parse.subcase_generate()
         return total_case_in_file

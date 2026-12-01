@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-
-"""
-Function:
-This file mainly involves class for parsing operator info.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,6 +15,10 @@ This file mainly involves class for parsing operator info.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+This file mainly involves class for parsing operator info.
 """
 
 from msopgen.interface.arg_parser import ArgParser
@@ -51,9 +51,11 @@ class OpInfoParser:
     @staticmethod
     def _create_op_info(argument: ArgParser) -> any:
         if argument.input_path.endswith(ConstManager.INPUT_FILE_EXCEL):
-            utils.print_warn_log("Excel cannot be used as inputs in future "
-                                 "versions. It is recommended that json "
-                                 "files be used as inputs.")
+            utils.print_warn_log(
+                "Excel cannot be used as inputs in future "
+                "versions. It is recommended that json "
+                "files be used as inputs."
+            )
             if argument.gen_flag and argument.framework in ConstManager.FMK_MS:
                 return MSIROpInfo(argument)
             return IROpInfo(argument)

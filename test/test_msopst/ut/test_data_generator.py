@@ -14,7 +14,10 @@
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
 
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 import pytest
 import numpy as np
 from unittest import mock
@@ -25,6 +28,17 @@ from msopst.st.interface.st_report import OpSTReport
 
 
 class TestUtilsMethods(unittest.TestCase):
+
+    def test_import_data_generator_before_utils(self):
+        result = subprocess.run(
+            [sys.executable, '-c', 'from msopst.st.interface.data_generator import DataGenerator'],
+            cwd=Path(sys.modules[DataGenerator.__module__].__file__).resolve().parents[3],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_msopst_generate1(self):
         report = OpSTReport()

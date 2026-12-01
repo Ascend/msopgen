@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-PytorchModelParse class. This class mainly get case info from onnx model.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +15,10 @@ PytorchModelParse class. This class mainly get case info from onnx model.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+PytorchModelParse class. This class mainly get case info from onnx model.
 
 Change History: 2020-07-11 file Created
 """
@@ -38,6 +39,7 @@ class PytorchConstVaraible:
     """
     class PytorchConstVaraible
     """
+
     TMP_SHAPE_FILE = 'tmp_shape.json'
     TMP_GA_PATH_FILE = 'tmp_ga_path.json'
     ONNX_DTYPE_MAP = {
@@ -53,7 +55,7 @@ class PytorchConstVaraible:
         10: 'float16',
         11: 'double',
         12: 'uint32',
-        13: 'uint64'
+        13: 'uint64',
     }
     ONNX_TENSOR_DTYPE = {
         0: TensorProto.FLOAT,
@@ -69,7 +71,7 @@ class PytorchConstVaraible:
         10: TensorProto.FLOAT16,
         11: TensorProto.DOUBLE,
         12: TensorProto.UINT32,
-        13: TensorProto.UINT64
+        13: TensorProto.UINT64,
     }
 
     def get_tmp_shape_file(self):
@@ -97,17 +99,18 @@ def get_shape_and_notice(shape, layer_name):
                 utils.print_warn_log(
                     'The input shape(%s) of layer(%s) is not a number. '
                     'Try to change the input shape to fix the '
-                    'problem.' % (shape, layer_name))
+                    'problem.' % (shape, layer_name)
+                )
                 return
             if dim <= 0:
                 utils.print_warn_log(
                     'The input shape(%s) of layer(%s) must be greater than'
                     ' 0. Try to change the input shape '
-                    'to fix the problem.' % (shape, layer_name))
+                    'to fix the problem.' % (shape, layer_name)
+                )
                 return
     else:
-        utils.print_warn_log(
-            'The input shape(%s) format error.Please retype.' % shape)
+        utils.print_warn_log('The input shape(%s) format error.Please retype.' % shape)
 
 
 def check_shape_and_notice(shape):
@@ -118,18 +121,13 @@ def check_shape_and_notice(shape):
         shape = shape.split(',')
         for dim in shape:
             if not dim.isdigit():
-                utils.print_warn_log(
-                    'The dim(%s) in shape(%s) is not a number.' % (dim,
-                                                                   shape))
+                utils.print_warn_log('The dim(%s) in shape(%s) is not a number.' % (dim, shape))
                 return False
             if int(dim) <= 0:
-                utils.print_warn_log(
-                    'The dim(%s) in shape(%s) must be greater than 0.' %
-                    (dim, shape))
+                utils.print_warn_log('The dim(%s) in shape(%s) must be greater than 0.' % (dim, shape))
                 return False
         return True
-    utils.print_warn_log(
-        'The input shape(%s) format error.Please retype.' % shape)
+    utils.print_warn_log('The input shape(%s) format error.Please retype.' % shape)
     return False
 
 
@@ -137,8 +135,7 @@ def _load_model(model_path):
     try:
         model = onnx.load(model_path)
     except google.protobuf.message.DecodeError as err:
-        utils.print_error_log("{} is not a valid model file. "
-                              "Please check the model.".format(model_path))
+        utils.print_error_log("{} is not a valid model file. Please check the model.".format(model_path))
         raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR) from err
     finally:
         pass
@@ -149,15 +146,14 @@ def _infer_model_shape(origin_model, input_nums=None):
     graph = origin_model.graph
     tensors = origin_model.graph.initializer
     for i, tensor in enumerate(tensors):
-        value_info = helper.make_tensor_value_info(tensor.name,
-                                                   PytorchConstVaraible.ONNX_TENSOR_DTYPE.get(tensor.data_type),
-                                                   tensor.dims)
+        value_info = helper.make_tensor_value_info(
+            tensor.name, PytorchConstVaraible.ONNX_TENSOR_DTYPE.get(tensor.data_type), tensor.dims
+        )
         graph.input.insert(input_nums + i, value_info)
     try:
         infer_model = shape_inference.infer_shapes(origin_model)
     except RuntimeError:
-        utils.print_warn_log("The model tensor shape cannot be inferred, "
-                             "skip inference shape.")
+        utils.print_warn_log("The model tensor shape cannot be inferred, skip inference shape.")
         return origin_model
     finally:
         pass
@@ -177,10 +173,7 @@ def _get_tensor_shape(tensor_names, all_tensors):
 
 
 def _update_tensor_info(name, dtype, shape, all_tensors):
-    tensor_info = {
-        'shape': shape,
-        'dtype': PytorchConstVaraible.ONNX_DTYPE_MAP.get(dtype)
-    }
+    tensor_info = {'shape': shape, 'dtype': PytorchConstVaraible.ONNX_DTYPE_MAP.get(dtype)}
     all_tensors.update({name: tensor_info})
 
 
@@ -226,28 +219,31 @@ def _get_all_tensors(graph):
     for param_tensor in graph.initializer:
         if param_tensor.name in all_tensors.keys():
             continue
-        all_tensors.update({
-            param_tensor.name: {
-                'dtype': PytorchConstVaraible.ONNX_DTYPE_MAP.get(param_tensor.data_type),
-                'shape': param_tensor.dims
+        all_tensors.update(
+            {
+                param_tensor.name: {
+                    'dtype': PytorchConstVaraible.ONNX_DTYPE_MAP.get(param_tensor.data_type),
+                    'shape': param_tensor.dims,
+                }
             }
-        })
+        )
     return all_tensors
 
 
 def _get_input_shape_from_user(new_shape_map):
     result = False
-    for (layer_name, value) in new_shape_map.items():
+    for layer_name, value in new_shape_map.items():
         node_shape = value["ori_shape"]
         get_shape_and_notice(node_shape, layer_name)
-        utils.print_info_log('"%s" layer is a input '
-                             'operator , the original input shape : %s'
-                             % (layer_name, node_shape))
+        utils.print_info_log(
+            '"%s" layer is a input operator , the original input shape : %s' % (layer_name, node_shape)
+        )
         while True:
             new_input_shape = input(
                 'Would you like to change the input shape ? '
                 'If yes, please enter a new shape like 8,224,224,3.'
-                'if not, enter "n" skip:')
+                'if not, enter "n" skip:'
+            )
             if new_input_shape.lower() == 'n':
                 utils.print_info_log("Skip change shape.")
                 value["new_shape"] = node_shape
@@ -257,23 +253,18 @@ def _get_input_shape_from_user(new_shape_map):
                 result = True
                 break
 
-            utils.print_warn_log(
-                "The input shape above is invalid, please retype!")
+            utils.print_warn_log("The input shape above is invalid, please retype!")
     return result
 
 
 def _get_op_attr(node):
     op_attr = []
     for attr in node.attribute:
-        attr_info = {
-            'name': attr.name,
-            'type': PytorchConstVaraible.ONNX_DTYPE_MAP.get(attr.type)
-        }
+        attr_info = {'name': attr.name, 'type': PytorchConstVaraible.ONNX_DTYPE_MAP.get(attr.type)}
         try:
             attr_value = helper.get_attribute_value(attr)
         except ValueError:
-            utils.print_warn_log("Unsupported ONNX attribute: {}, cannot "
-                                 "parse the attribute value".format(attr))
+            utils.print_warn_log("Unsupported ONNX attribute: {}, cannot parse the attribute value".format(attr))
             attr_value = []
         finally:
             attr_info['value'] = attr_value
@@ -290,12 +281,13 @@ def _get_node_list(model_path, ini_op_type, input_nums=None):
     for i, node in enumerate(graph.node):
         if node.op_type != ini_op_type:
             continue
-        op_info = {"op_type": node.op_type,
-                   "input_dtype": [],
-                   "output_dtype": [],
-                   "input_shape": [],
-                   "output_shape": []
-                   }
+        op_info = {
+            "op_type": node.op_type,
+            "input_dtype": [],
+            "output_dtype": [],
+            "input_shape": [],
+            "output_shape": [],
+        }
         if node.name:
             op_info['layer'] = node.name
         else:
@@ -344,19 +336,20 @@ class PyTorchModelParse:
                 if input_tensor.name != op_name:
                     continue
                 if not op_info.get("new_shape"):
-                    utils.print_warn_log("The input layer {} new shape is "
-                                         "null, please check the new shape."
-                                         .format(op_name))
+                    utils.print_warn_log(
+                        "The input layer {} new shape is null, please check the new shape.".format(op_name)
+                    )
                     continue
                 try:
                     new_input_tensor = onnx.helper.make_tensor_value_info(
                         name=input_tensor.name,
                         elem_type=input_tensor.type.tensor_type.elem_type,
-                        shape=list(map(int, op_info.get("new_shape")))
+                        shape=list(map(int, op_info.get("new_shape"))),
                     )
                 except ValueError as err:
-                    utils.print_error_log("Input {} new shape dim must be int, "
-                                          "please check it.".format(input_tensor.name))
+                    utils.print_error_log(
+                        "Input {} new shape dim must be int, please check it.".format(input_tensor.name)
+                    )
                     raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR) from err
                 finally:
                     pass
@@ -396,8 +389,7 @@ class PyTorchModelParse:
                 model_path = self._change_shape_fn(input_shape_map)
             else:
                 model_path = self.model_path
-            utils.print_info_log("Start to get the \"%s\" operator in the "
-                                 "model %s." % (ini_op_type, model_path))
+            utils.print_info_log("Start to get the \"%s\" operator in the model %s." % (ini_op_type, model_path))
             nodes_list = _get_node_list(model_path, ini_op_type, input_nums=len(input_shape_map))
         else:
             nodes_list = _get_node_list(self.model_path, ini_op_type, input_nums=len(input_shape_map))
@@ -406,10 +398,9 @@ class PyTorchModelParse:
     def _check_change_shape_argument_valid(self):
         if not self.input_file.endswith(".json"):
             utils.print_error_log(
-                'The file "%s" is invalid, only supports .json file. '
-                'Please modify it.' % self.input_file)
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
+                'The file "%s" is invalid, only supports .json file. Please modify it.' % self.input_file
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
         utils.check_path_valid(self.input_file)
         utils.check_path_valid(self.model_path)
         utils.check_path_valid(self.output_path, True)
@@ -422,11 +413,7 @@ class PyTorchModelParse:
         for tensor_name, tensor_info in all_tensors.items():
             if tensor_name in params:
                 continue
-            input_shape_map.update({
-                tensor_name: {'ori_shape': tensor_info.get('shape'),
-                              'new_shape': []
-                              }
-            })
+            input_shape_map.update({tensor_name: {'ori_shape': tensor_info.get('shape'), 'new_shape': []}})
         return input_shape_map
 
     def _change_shape_fn(self, new_shape_map):
@@ -438,9 +425,11 @@ class PyTorchModelParse:
         try:
             infer_model = self.get_infer_model(onnx_model)
         except RuntimeError as err:
-            utils.print_error_log("{} model input shape cannot be changed into {}"
-                                  .format(self.model_path,
-                                          list(map(int, op_info.get("new_shape")))))
+            utils.print_error_log(
+                "{} model input shape cannot be changed into {}".format(
+                    self.model_path, list(map(int, op_info.get("new_shape")))
+                )
+            )
             raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR) from err
         finally:
             pass
@@ -491,7 +480,7 @@ def generator_to_list(gen: any) -> list:
     try:
         for data in gen:
             result.append(data)
-    except(TypeError,) as err:
+    except (TypeError,) as err:
         utils.print_error_log("Failed to convert generator to list. %s" % err)
     finally:
         pass

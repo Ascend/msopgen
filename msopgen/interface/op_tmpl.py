@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves op file content.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +15,10 @@ This file mainly involves op file content.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+This file mainly involves op file content.
 """
 
 
@@ -25,6 +26,7 @@ class OPTmpl:
     """
     The class for OP template
     """
+
     # ==================1.ini file==================
     INI_OP = """[{op_type}]
 """
@@ -129,7 +131,9 @@ VERIFY_FUNC_REG({op_type}, {op_type}Verify);
 
 """
 
-    TF_PLUGIN_CPP = PLUGIN_COPYRIGHT + """#include "register/register.h"
+    TF_PLUGIN_CPP = (
+        PLUGIN_COPYRIGHT
+        + """#include "register/register.h"
 
 namespace domi {left_braces}
 // register op info to GE
@@ -139,8 +143,11 @@ REGISTER_CUSTOM_OP("{name}")
     .ParseParamsByOperatorFn(AutoMappingByOpFn);
 {right_braces}  // namespace domi
 """
+    )
 
-    ONNX_PLUGIN_CPP = PLUGIN_COPYRIGHT + """#include "register/register.h"
+    ONNX_PLUGIN_CPP = (
+        PLUGIN_COPYRIGHT
+        + """#include "register/register.h"
 
 namespace domi {left_braces}
 // Onnx ParseParams
@@ -156,8 +163,11 @@ REGISTER_CUSTOM_OP("{name}")     // Set the registration name of operator
     .ParseParamsByOperatorFn(ParseParam{name}); // Registering the callback function for parsing operator parameters
 {right_braces}  // namespace domi
 """
+    )
 
-    CAFFE_PLUGIN_CPP = PLUGIN_COPYRIGHT + """#include "register/register.h"
+    CAFFE_PLUGIN_CPP = (
+        PLUGIN_COPYRIGHT
+        + """#include "register/register.h"
 #include "graph/operator.h"
 
 using namespace ge;
@@ -178,6 +188,7 @@ REGISTER_CUSTOM_OP("{name}")
     .ParseParamsByOperatorFn(ParseParam{name});
 {right_braces} // namespace domi
 """
+    )
 
     PLUGIN_CMAKLIST = """# -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
@@ -370,8 +381,7 @@ def {name}({input_name}, {output}, {attr}, kernel_name="{name}"):
            TBE Operator Development Guide.
     \"""
 """
-    PY_PLACEHOLDER = \
-        """    data_{name} = tvm.placeholder({name}.get(\"shape\"), dtype={name}.get(\"dtype\"), name=\"data_{name}\")
+    PY_PLACEHOLDER = """    data_{name} = tvm.placeholder({name}.get(\"shape\"), dtype={name}.get(\"dtype\"), name=\"data_{name}\")
 """
 
     PY_RES_WITHOUT_ATTR = """
@@ -410,8 +420,7 @@ def {name}_compute({input_name}, {output}):
     return res
 
 """
-    PY_MS_ATTR_WITHOUT_VALUE_INFO = \
-        """.attr("{attr_name}", "{param_type}", "{attr_type}", "all")\\"""
+    PY_MS_ATTR_WITHOUT_VALUE_INFO = """.attr("{attr_name}", "{param_type}", "{attr_type}", "all")\\"""
     PY_MS_DATA_DESC_INFO = """.{data_desc}({index}, "{key_name}", False, "{param_type}", "all")\\"""
     PY_MS_DATA_TYPE = """DataType.{data_type}"""
     PY_MS_DTYPE_FORMAT = """.dtype_format({data_types_join})\\"""
@@ -430,8 +439,7 @@ def {name}_compute({input_name}, {output}):
     .get_op_info()
 
 """
-    PY_MS_OP_INFO_REGISTER_TVM = \
-        """input{index} = tvm.placeholder(shape, name="input{index}", dtype=dtype.lower())"""
+    PY_MS_OP_INFO_REGISTER_TVM = """input{index} = tvm.placeholder(shape, name="input{index}", dtype=dtype.lower())"""
     PY_MS_OP_INFO_REGISTER = """
 # Binding kernel info with the kernel implementation.
 @op_info_register({name}_op_info)
@@ -543,7 +551,7 @@ REGISTER_CPU_KERNEL({op_type_upper}, {op_type}CpuKernel);
  * EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
  * MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
  * See the Mulan PSL v2 for more details.
- * ------------------------------------------------------------------------- 
+ * -------------------------------------------------------------------------
  * Description: api of {op_type}
  */
 
@@ -565,11 +573,9 @@ public:
     # ==================4.4 MindSpore AICPU python file================
     PY_MS_AICPU_HEAD = """from mindspore.ops.op_info_register import op_info_register, AiCPURegOp, DataType"""
 
-    PY_MS_AICPU_ATTR_INFO = \
-        """.attr("{attr_name}", "{attr_type}")\\"""
+    PY_MS_AICPU_ATTR_INFO = """.attr("{attr_name}", "{attr_type}")\\"""
 
-    PY_MS_AICPU_CUST_ATTR_INFO = \
-        """.attr("cust_aicpu", "str")\\"""
+    PY_MS_AICPU_CUST_ATTR_INFO = """.attr("cust_aicpu", "str")\\"""
 
     PY_MS_AICPU_DATA_DESC_INFO = """.{data_desc}({index}, "{key_name}", "{param_type}")\\"""
 

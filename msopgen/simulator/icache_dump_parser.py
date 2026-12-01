@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-ichache dump file parser.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +14,13 @@ ichache dump file parser.
 # EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
-# -------------------------------------------------------------------------"""
+# -------------------------------------------------------------------------
+
+"""
+Function:
+ichache dump file parser.
+"""
+
 from .sim_dump_parser import SimDumpParser
 from .icache_miss_record import IcacheMissList
 
@@ -26,6 +29,7 @@ class IcacheDumpParser(SimDumpParser):
     """
     icache dump parser
     """
+
     def update_instr_rule(self: any) -> None:
         self.ignore_list.append("core:")
         self.ignore_list.append("++++++++++++++++++++++")
@@ -33,7 +37,7 @@ class IcacheDumpParser(SimDumpParser):
 
     def get_instr_list(self: any) -> list:
         unify_lines = []
-        with open(self._file_path, "r") as file:
+        with open(self._file_path, "r", encoding="utf-8") as file:
             lines = file.readlines()
             for line in lines:
                 line = line.strip()

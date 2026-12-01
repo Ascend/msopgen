@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves the common function.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,6 +15,10 @@ This file mainly involves the common function.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+This file mainly involves the common function.
 
 """
 
@@ -34,7 +35,6 @@ from shutil import copyfile
 from shutil import Error
 import numpy as np
 
-from msopst.st.interface.data_generator import DataGenerator
 from msopst.st.interface.const_manager import ConstManager
 
 
@@ -934,7 +934,9 @@ class ConstInput:
                 else:
                     const_value = np.array(desc_dict.get(ConstManager.VALUE)).flatten().tolist()
             else:
-                # generate const value with data_distribute
+                # Import on use because data_generator also imports utils during initialization.
+                from msopst.st.interface.data_generator import DataGenerator  # pylint: disable=cyclic-import
+
                 range_min, range_max = desc_dict.get(ConstManager.VALUE_RANGE)
                 data = DataGenerator.gen_data(
                     input_shape, range_min, range_max, dtype, desc_dict.get(ConstManager.DATA_DISTRIBUTE)

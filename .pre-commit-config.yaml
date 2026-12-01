@@ -57,9 +57,32 @@ repos:
       - id: pylint
         name: pylint (Python code quality check)
         types: [python]
-        args: ["--rcfile=pre-commit/pyproject.toml"]
-        exclude: ^test/
+        args: ["--rcfile=pre-commit/pyproject.toml", "--disable=duplicate-code"]
+        exclude: ^test/|^tools/msopst/scripts/msopst\.py$
+        require_serial: true
         verbose: false
+      # 同名入口脚本单独检查，避免覆盖真实 msopst 包的解析缓存。
+      - id: pylint
+        alias: pylint-msopst-cli
+        name: pylint (msopst command entry)
+        types: [python]
+        files: ^tools/msopst/scripts/msopst\.py$
+        args: ["--rcfile=pre-commit/pyproject.toml"]
+        require_serial: true
+      # 所有受检包文件的模板文本及业务代码重复均作为重构建议，输出报告但不阻断。
+      - id: pylint
+        alias: pylint-duplicates
+        name: pylint duplicate-code (advisory)
+        types: [python]
+        args: [
+          "--rcfile=pre-commit/pyproject.toml",
+          "--disable=all",
+          "--enable=duplicate-code",
+          "--exit-zero",
+        ]
+        exclude: ^test/|^tools/msopst/scripts/msopst\.py$
+        require_serial: true
+        verbose: true
 
   # Bandit：指定 pre-commit/pyproject.toml
   - repo: https://gitcode.com/gh_mirrors/ba/bandit
@@ -68,8 +91,12 @@ repos:
       - id: bandit
         name: bandit (Python 安全漏洞检查)
         types: [python]
+        additional_dependencies:
+          - "tomli>=1.1.0; python_version < '3.11'"
         args: [
           "--config=pre-commit/pyproject.toml",
+          "--severity-level=low",
+          "--confidence-level=low",
           "--quiet",
         ]
         exclude: ^test/

@@ -3,7 +3,7 @@
  *
  * -------------------------------------------------------------------------
  * This file is part of the MindStudio project.
- * Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+ * Copyright (c) 2025 Huawei Technologies Co., Ltd.
  *
  * MindStudio is licensed under Mulan PSL v2.
  * You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,47 +17,50 @@
  * See the Mulan PSL v2 for more details.
  * -------------------------------------------------------------------------
  */
-#include <cstdint>
-#include <iostream>
-#include <unistd.h>
-#include <sys/types.h>
 #include <sys/stat.h>
-#include <fstream>
-#include <string>
+#include <sys/types.h>
+#include <unistd.h>
+
 #include <climits>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <string>
 
 #include "acl/acl.h"
-#include "op_runner.h"
-
 #include "common.h"
+#include "op_runner.h"
 
 bool CreateOpDesc(OpTestDesc &desc)
 {
-    if (desc.inputShape.size() < 0 ||
-        desc.inputShape.size() != desc.inputDataType.size() ||
-        desc.inputShape.size() != desc.inputFormat.size()) {
+    if (desc.inputShape.size() < 0 || desc.inputShape.size() != desc.inputDataType.size() ||
+        desc.inputShape.size() != desc.inputFormat.size())
+    {
         ERROR_LOG("Input operator desc error");
         return false;
     }
 
-     if (desc.outputShape.size() <= 0 ||
-        desc.outputShape.size() != desc.outputDataType.size() ||
-        desc.outputShape.size() != desc.outputFormat.size()) {
+    if (desc.outputShape.size() <= 0 || desc.outputShape.size() != desc.outputDataType.size() ||
+        desc.outputShape.size() != desc.outputFormat.size())
+    {
         ERROR_LOG("Output operator desc error");
         return false;
     }
 
-    for (std::size_t i = 0; i < desc.inputShape.size(); i++) {
-        desc.AddInputTensorDesc(desc.inputDataType[i], desc.inputShape[i].size(),
-            desc.inputShape[i].data(), desc.inputFormat[i]);
+    for (std::size_t i = 0; i < desc.inputShape.size(); i++)
+    {
+        desc.AddInputTensorDesc(desc.inputDataType[i], desc.inputShape[i].size(), desc.inputShape[i].data(),
+                                desc.inputFormat[i]);
     }
 
-    for (std::size_t i = 0; i < desc.outputShape.size(); i++) {
-        desc.AddOutputTensorDesc(desc.outputDataType[i], desc.outputShape[i].size(),
-            desc.outputShape[i].data(), desc.outputFormat[i]);
+    for (std::size_t i = 0; i < desc.outputShape.size(); i++)
+    {
+        desc.AddOutputTensorDesc(desc.outputDataType[i], desc.outputShape[i].size(), desc.outputShape[i].data(),
+                                 desc.outputFormat[i]);
     }
 
-    for (auto &x : desc.opAttrVec) {
+    for (auto &x : desc.opAttrVec)
+    {
         desc.AddTensorAttr(x);
     }
     return true;
@@ -65,34 +68,46 @@ bool CreateOpDesc(OpTestDesc &desc)
 
 bool SetInputData(OpRunner &runner)
 {
-    for (size_t i = 0; i < runner.NumInputs(); ++i) {
+    for (size_t i = 0; i < runner.NumInputs(); ++i)
+    {
         size_t fileSize;
-        if (runner.GetOpTestDesc().inputFilePath[i] == "") {
+        if (runner.GetOpTestDesc().inputFilePath[i] == "")
+        {
             INFO_LOG("Input[%zu] is an optional input.", i);
             continue;
         }
         std::string filePath = runner.GetOpTestDesc().inputFilePath[i] + ".bin";
         bool result;
-        if (runner.GetInputSize(i) == 0) {
+        if (runner.GetInputSize(i) == 0)
+        {
             result = ReadFile(filePath, fileSize, nullptr, 1);
-        } else {
+        }
+        else
+        {
             result = ReadFile(filePath, fileSize, runner.GetInputBuffer<void>(i), runner.GetInputSize(i));
         }
-        if (!result) {
+        if (!result)
+        {
             ERROR_LOG("Failed to read input[%zu].", i);
             return false;
         }
         char realPath[PATH_MAX];
-        if (realpath(filePath.c_str(), realPath)) {
+        if (realpath(filePath.c_str(), realPath))
+        {
             INFO_LOG("Set input[%zu] from '%s' success.", i, realPath);
-        }else {
+        }
+        else
+        {
             ERROR_LOG("The file '%s' is not exist.", filePath.c_str());
             return false;
         }
         bool isConst = runner.GetOpTestDesc().inputConst[i];
-        if (isConst) {
-            int setConstStatus = aclSetTensorConst(runner.GetOpTestDesc().inputDesc[i], runner.GetInputBuffer<void>(i), runner.GetInputSize(i));
-            if (setConstStatus != 0) {
+        if (isConst)
+        {
+            int setConstStatus = aclSetTensorConst(runner.GetOpTestDesc().inputDesc[i], runner.GetInputBuffer<void>(i),
+                                                   runner.GetInputSize(i));
+            if (setConstStatus != 0)
+            {
                 ERROR_LOG("Set Const[%d] failed.", setConstStatus);
                 return false;
             }
@@ -104,24 +119,32 @@ bool SetInputData(OpRunner &runner)
 
 bool ProcessOutputData(OpRunner &runner)
 {
-    for (size_t i = 0; i < runner.NumOutputs(); ++i) {
+    for (size_t i = 0; i < runner.NumOutputs(); ++i)
+    {
         INFO_LOG("Output[%zu]:", i);
 
         std::string filePath = runner.GetOpTestDesc().outputFilePath[i] + ".bin";
         bool result;
-        if (runner.GetOutputSize(i) == 0) {
+        if (runner.GetOutputSize(i) == 0)
+        {
             result = WriteFile(filePath, nullptr, 0);
-        } else {
+        }
+        else
+        {
             result = WriteFile(filePath, runner.GetOutputBuffer<void>(i), runner.GetOutputSize(i));
         }
-        if (!result) {
+        if (!result)
+        {
             ERROR_LOG("Failed to write output[%zu].", i);
             return false;
         }
         char realPath[PATH_MAX];
-        if (realpath(filePath.c_str(), realPath)) {
+        if (realpath(filePath.c_str(), realPath))
+        {
             INFO_LOG("Write output[%zu] success. output file = %s", i, realPath);
-        }else {
+        }
+        else
+        {
             ERROR_LOG("The file '%s' is not exist.", filePath.c_str());
             return false;
         }
@@ -131,25 +154,29 @@ bool ProcessOutputData(OpRunner &runner)
 
 bool DoRunOp(OpRunner &opRunner)
 {
-    if (!opRunner.Init()) {
+    if (!opRunner.Init())
+    {
         ERROR_LOG("Failed to init OpRunner.");
         return false;
     }
 
     // Load inputs
-    if (!SetInputData(opRunner)) {
+    if (!SetInputData(opRunner))
+    {
         ERROR_LOG("Failed to set input data.");
         return false;
     }
 
     // Run op
-    if (!opRunner.RunOp()) {
+    if (!opRunner.RunOp())
+    {
         ERROR_LOG("Failed to run op test.");
         return false;
     }
 
     // process output data
-    if (!ProcessOutputData(opRunner)) {
+    if (!ProcessOutputData(opRunner))
+    {
         ERROR_LOG("Failed to process output data.");
         return false;
     }
@@ -163,9 +190,12 @@ void GetRecentErrMsg()
 {
     const char *aclRecentErrMsg = nullptr;
     aclRecentErrMsg = aclGetRecentErrMsg();
-    if (aclRecentErrMsg != nullptr) {
+    if (aclRecentErrMsg != nullptr)
+    {
         ACL_ERROR_LOG("%s", aclRecentErrMsg);
-    } else {
+    }
+    else
+    {
         ACL_ERROR_LOG("Failed to get recent error message.");
     }
 }
@@ -173,15 +203,20 @@ void GetRecentErrMsg()
 bool OpExecuteInit()
 {
     static bool hasInited = false;
-    if (!hasInited) {
+    if (!hasInited)
+    {
         hasInited = true;
 
         std::string output = "./result_files";
-        if (access(output.c_str(), 0) == -1) {
+        if (access(output.c_str(), 0) == -1)
+        {
             int ret = mkdir(output.c_str(), 0700);
-            if (ret == 0) {
+            if (ret == 0)
+            {
                 INFO_LOG("Make output directory successfully.");
-            }else {
+            }
+            else
+            {
                 ERROR_LOG("Failed to make output directory.");
                 return false;
             }
@@ -190,7 +225,8 @@ bool OpExecuteInit()
         std::ofstream resultFile;
         std::string result = output + "/result.txt";
         resultFile.open(result.c_str(), std::ios::out);
-        if (!resultFile.is_open()) {
+        if (!resultFile.is_open())
+        {
             ERROR_LOG("Failed to prepare result file.");
             return false;
         }
@@ -198,11 +234,10 @@ bool OpExecuteInit()
         resultFile.close();
         chmod(result.c_str(), S_IRUSR | S_IWUSR | S_IRGRP);
 
-        IF_NOT_SUCCESS_RETURN_FALSE(aclInit("test_data/config/acl.json"),
-            "Failed to init acl.", GetRecentErrMsg());
+        IF_NOT_SUCCESS_RETURN_FALSE(aclInit("test_data/config/acl.json"), "Failed to init acl.", GetRecentErrMsg());
 
-        IF_NOT_SUCCESS_RETURN_FALSE(aclopSetModelDir("op_models"),
-            "Failed to load single op model.", GetRecentErrMsg());
+        IF_NOT_SUCCESS_RETURN_FALSE(aclopSetModelDir("op_models"), "Failed to load single op model.",
+                                    GetRecentErrMsg());
         INFO_LOG("truely init op execute success");
     }
     return true;
@@ -211,34 +246,41 @@ bool OpExecuteInit()
 bool OpExecute(OpTestDesc &opDesc, uint32_t deviceId = 0)
 {
     // do op exec init
-    if (!OpExecuteInit()) {
+    if (!OpExecuteInit())
+    {
         ERROR_LOG("Failed to init operator execute.");
         return false;
     }
 
     // create and init op desc
-    if (CreateOpDesc(opDesc) == false) {
+    if (CreateOpDesc(opDesc) == false)
+    {
         return false;
     }
     // create Runner
     OpRunner opRunner(&opDesc);
-    if (!opRunner.CheckDeviceCount(deviceId)) {
+    if (!opRunner.CheckDeviceCount(deviceId))
+    {
         ERROR_LOG("Failed to get device count.");
         return false;
     }
 
-    if (!opRunner.SetOpExecuteDevice(deviceId)) {
+    if (!opRunner.SetOpExecuteDevice(deviceId))
+    {
         ERROR_LOG("Failed to set device.");
         return false;
     }
     // get acl run mode.
-    if (!opRunner.GetDeviceRunMode()) {
+    if (!opRunner.GetDeviceRunMode())
+    {
         ERROR_LOG("Failed to get device run mode.");
         return false;
     }
 
-    if (!DoRunOp(opRunner)) {
-        if (!opRunner.ResetDevice(deviceId)) {
+    if (!DoRunOp(opRunner))
+    {
+        if (!opRunner.ResetDevice(deviceId))
+        {
             ERROR_LOG("Failed to reset device.");
         }
         return false;

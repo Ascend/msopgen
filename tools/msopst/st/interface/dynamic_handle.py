@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This method mainly handle the dynamic scenario.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,6 +17,11 @@ This method mainly handle the dynamic scenario.
 # -------------------------------------------------------------------------
 
 """
+Function:
+This method mainly handle the dynamic scenario.
+
+"""
+
 from msopst.st.interface import utils
 from msopst.st.interface.const_manager import ConstManager
 
@@ -31,22 +33,20 @@ def check_typical_shape_valid(typical_shape, json_path):
     for dim in typical_shape:
         if not isinstance(dim, int):
             utils.print_error_log(
-                'The value(%s) of "typical_shape" is not int. '
-                'Please modify it in file %s.' % (typical_shape, json_path))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'The value(%s) of "typical_shape" is not int. Please modify it in file %s.' % (typical_shape, json_path)
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
         if dim < 0:
             utils.print_error_log(
                 'The value(%s) of "typical_shape" must be greater than 0. '
-                'Please modify it in file %s.' % (typical_shape, json_path))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'Please modify it in file %s.' % (typical_shape, json_path)
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
 
 
 def _check_dynamic_shape(dim):
     dynamic_count = 0
-    if dim in (ConstManager.SHAPE_DYNAMIC_SCENARIOS_ONE,
-               ConstManager.SHAPE_DYNAMIC_SCENARIOS_TWO):
+    if dim in (ConstManager.SHAPE_DYNAMIC_SCENARIOS_ONE, ConstManager.SHAPE_DYNAMIC_SCENARIOS_TWO):
         dynamic_count = 1
     return dynamic_count
 
@@ -74,21 +74,19 @@ def set_typical_shape_in_cur_params(cur_params, tensor, current_json_path):
     """
     shape_list = cur_params.get('shape')
     for dim in shape_list:
-        if dim in (ConstManager.SHAPE_DYNAMIC_SCENARIOS_ONE,
-                   ConstManager.SHAPE_DYNAMIC_SCENARIOS_TWO):
+        if dim in (ConstManager.SHAPE_DYNAMIC_SCENARIOS_ONE, ConstManager.SHAPE_DYNAMIC_SCENARIOS_TWO):
             typical_shape_list = tensor.get(ConstManager.TYPICAL_SHAPE)
             if typical_shape_list is None:
-                utils.print_error_log("Please add \"typical_shape\" filed in "
-                                      "%s used for executing the operator in "
-                                      "dynamic shape scenarios."
-                                      % current_json_path)
-                raise utils.OpTestGenException(
-                    ConstManager.OP_TEST_GEN_NONE_TYPICAL_SHAPE_ERROR)
+                utils.print_error_log(
+                    "Please add \"typical_shape\" filed in "
+                    "%s used for executing the operator in "
+                    "dynamic shape scenarios." % current_json_path
+                )
+                raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_NONE_TYPICAL_SHAPE_ERROR)
             if typical_shape_list is not None:
                 cur_params.update({ConstManager.TYPICAL_SHAPE: typical_shape_list[0]})
             # dynamic shape scenarios two, need to remove shape_range.
-            if dim == ConstManager.SHAPE_DYNAMIC_SCENARIOS_TWO \
-                    and cur_params.get(ConstManager.SHAPE_RANGE):
+            if dim == ConstManager.SHAPE_DYNAMIC_SCENARIOS_TWO and cur_params.get(ConstManager.SHAPE_RANGE):
                 cur_params.pop(ConstManager.SHAPE_RANGE)
 
 
@@ -102,8 +100,7 @@ def replace_shape_to_typical_shape(op_desc_dict):
     if op_desc_dict.get(ConstManager.TYPICAL_SHAPE) is not None:
         typical_shape_list = op_desc_dict.get(ConstManager.TYPICAL_SHAPE)
         if len(typical_shape_list) == 0:
-            utils.print_warn_log("Please input values of typical_shape used "
-                                 "for executing the operator.")
+            utils.print_warn_log("Please input values of typical_shape used for executing the operator.")
         shape_list = typical_shape_list
     else:
         shape_list = op_desc_dict.get('shape')

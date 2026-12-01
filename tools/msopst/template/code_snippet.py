@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves op file content.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,12 +17,17 @@ This file mainly involves op file content.
 # -------------------------------------------------------------------------
 
 """
+Function:
+This file mainly involves op file content.
+
+"""
 
 
 class CodeTemplate:
     """
     class CodeTemplate
     """
+
     MAIN_CPP_CONTENT = """
 /* -------------------------------------------------------------------------
  * This file is part of the MindStudio project.
@@ -55,7 +57,7 @@ class CodeTemplate:
 
 int main()
 {{
-  {testcase_call_sentences}  
+  {testcase_call_sentences}
 }}
 """
 
@@ -179,8 +181,8 @@ def {subcase}():
     TORCH_TEMPLATE_TEST_CASE = """
     def test_{case_name}(self):
         {set_params_value}
-        {cpu_output} = self.cpu_op_exec({cpu_input_params})     
-        npu_output = self.npu_op_exec({npu_input_params}) 
+        {cpu_output} = self.cpu_op_exec({cpu_input_params})
+        npu_output = self.npu_op_exec({npu_input_params})
         self.assertEqual(cpu_output.all(), npu_output.all())
 
 """
@@ -214,7 +216,7 @@ if __name__ == "__main__":
     TORCH_TEMPLATE_CODE = """import os
 import copy
 import numpy as np
-import torch 
+import torch
 import torch_npu
 import unittest
 

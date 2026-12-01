@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This class mainly involves compile and run acl op.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,9 +17,12 @@ This class mainly involves compile and run acl op.
 # -------------------------------------------------------------------------
 
 """
+Function:
+This class mainly involves compile and run acl op.
+
+"""
 
 import os
-import sys
 import time
 import platform
 import glob
@@ -60,29 +60,26 @@ class AclOpRunner:
         if not op_name_list:
             utils.print_error_log("The op name list is empty. Please check.")
             return op_case_info
-        op_case_info = get_op_case_info_from_csv_file(
-            csv_file, op_name_list)
+        op_case_info = get_op_case_info_from_csv_file(csv_file, op_name_list)
         return op_case_info
 
     @staticmethod
     def _get_job_path(prof_base_path):
-        scan = utils.ScanFile(prof_base_path, first_prefix="PROF",
-                              second_prefix="mindstudio_profiler_output")
+        scan = utils.ScanFile(prof_base_path, first_prefix="PROF", second_prefix="mindstudio_profiler_output")
         scan_dirs = scan.scan_subdirs()
         if not scan_dirs:
-            utils.print_error_log("Profiling job directory"
-                                  " is not found, skip according analysis")
+            utils.print_error_log("Profiling job directory is not found, skip according analysis")
             return ''
         if len(scan_dirs) > 1:
             utils.print_error_log(
                 "Multiple profiling job directories are found, "
                 "please clear the prof directory"
-                " and retry: %s" % ','.join(scan_dirs))
+                " and retry: %s" % ','.join(scan_dirs)
+            )
             return ''
         job_path = scan_dirs[0]
         os.chdir(job_path)
-        utils.print_info_log(
-            "Start to analyze profiling data in %s" % job_path)
+        utils.print_info_log("Start to analyze profiling data in %s" % job_path)
         return job_path
 
     @staticmethod
@@ -109,8 +106,7 @@ class AclOpRunner:
         csv_file_path_glob = os.path.join(job_path, ConstManager.OP_SUMMARY_CSV)
         csv_file_paths = glob.glob(csv_file_path_glob)
         if not csv_file_paths or len(csv_file_paths) > 1 or not os.access(csv_file_paths[0], os.R_OK):
-            utils.print_error_log("Failed to get %s. Please check the CSV "
-                                  "summary file glob." % csv_file_path_glob)
+            utils.print_error_log("Failed to get %s. Please check the CSV summary file glob." % csv_file_path_glob)
             return ''
         return csv_file_paths[0]
 
@@ -123,10 +119,10 @@ class AclOpRunner:
         cmakelist_path = os.path.join(self.path, ConstManager.CMAKE_LIST_FILE_NAME)
         if not os.path.exists(cmakelist_path):
             utils.print_error_log(
-                'There is no %s in %s. Please check the path for compile.' % (
-                    ConstManager.CMAKE_LIST_FILE_NAME, self.path))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'There is no %s in %s. Please check the path for compile.'
+                % (ConstManager.CMAKE_LIST_FILE_NAME, self.path)
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
 
         # do cmake and make
         origin_path = os.path.realpath(os.getcwd())
@@ -141,8 +137,7 @@ class AclOpRunner:
         try:
             self._execute_cmake_cmd(cmake_cmd)
         except utils.OpTestGenException as err:
-            self.add_op_st_stage_result(op_status.FAILED, "compile_acl_code",
-                                        None, cmd_str)
+            self.add_op_st_stage_result(op_status.FAILED, "compile_acl_code", None, cmd_str)
             if not os.path.exists(main_path):
                 utils.print_error_log("Please check the env LD_LIBRARY_PATH or env NPU_HOST_LIB.")
                 raise utils.OpTestGenException(ConstManager.ACL_COMPILE_ERROR) from err
@@ -155,16 +150,13 @@ class AclOpRunner:
             shutil.rmtree(build_path)
         utils.print_info_log('Finish to compile %s.' % self.path)
         os.chdir(origin_path)
-        self.add_op_st_stage_result(op_status.SUCCESS, "compile_acl_code",
-                                    None, cmd_str)
+        self.add_op_st_stage_result(op_status.SUCCESS, "compile_acl_code", None, cmd_str)
 
-    def add_op_st_stage_result(self, status=op_status.FAILED,
-                               stage_name=None, result=None, cmd=None):
+    def add_op_st_stage_result(self, status=op_status.FAILED, stage_name=None, result=None, cmd=None):
         """
         add op st stage_result
         """
-        stage_result = op_st_case_info.OpSTStageResult(
-            status, stage_name, result, cmd)
+        stage_result = op_st_case_info.OpSTStageResult(status, stage_name, result, cmd)
         for case_report in self.report.report_list:
             case_report.trace_detail.add_stage_result(stage_result)
 
@@ -176,9 +168,9 @@ class AclOpRunner:
         if not os.path.exists(main_path):
             utils.print_error_log(
                 'There is no execute file "%s" in %s. Please check the path '
-                'for running.' % (ConstManager.MAIN, os.path.dirname(main_path)))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'for running.' % (ConstManager.MAIN, os.path.dirname(main_path))
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
         out_path = os.path.dirname(main_path)
         utils.check_path_valid(out_path, True)
         os.chdir(out_path)
@@ -197,9 +189,9 @@ class AclOpRunner:
         if not os.path.exists(test_py_path):
             utils.print_error_log(
                 'There is no execute file "%s" in %s. Please check the path '
-                'for running.' % (test_file, os.path.dirname(test_py_path)))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'for running.' % (test_file, os.path.dirname(test_py_path))
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
         utils.check_path_valid(run_out_dir_path, isdir=True)
         src_path = os.path.dirname(test_py_path)
         utils.check_path_valid(src_path, True)
@@ -218,8 +210,7 @@ class AclOpRunner:
         """
         toolkit_root_path = os.getenv(ConstManager.INSTALL_PATH)
         if not toolkit_root_path or not os.path.exists(toolkit_root_path):
-            utils.print_error_log("Path of env install_path: "
-                                  "%s does not exist" % toolkit_root_path)
+            utils.print_error_log("Path of env install_path: %s does not exist" % toolkit_root_path)
             return
         if os.path.exists(toolkit_root_path):
             utils.print_info_log("Env install_path is " + toolkit_root_path)
@@ -237,8 +228,7 @@ class AclOpRunner:
         for report_elem in self.report.report_list:
             case_report = self.report.get_case_report(report_elem.case_name)
             if not case_report:
-                utils.print_error_log("According case info in "
-                                      "st_report.json is not found, please check")
+                utils.print_error_log("According case info in st_report.json is not found, please check")
                 return []
             op_name = case_report.trace_detail.st_case_info.op_params.get(ConstManager.OP)
             if not op_name:
@@ -264,15 +254,24 @@ class AclOpRunner:
         if not job_path:
             return
         # start to do export summary
-        analyze_cmd = ['python3', toolkit_root_path + ConstManager.MSPROF_PYC_REL_PATH, 'import', '-dir',
-                       prof_base_path]
-        utils.print_info_log("Run command line: cd %s && %s " % (
-            out_path, " ".join(analyze_cmd)))
+        analyze_cmd = [
+            'python3',
+            toolkit_root_path + ConstManager.MSPROF_PYC_REL_PATH,
+            'import',
+            '-dir',
+            prof_base_path,
+        ]
+        utils.print_info_log("Run command line: cd %s && %s " % (out_path, " ".join(analyze_cmd)))
         utils.execute_command(analyze_cmd)
-        analyze_timeline_cmd = ['python3', toolkit_root_path + ConstManager.MSPROF_PYC_REL_PATH,
-                                'export', 'timeline', '-dir', prof_base_path]
-        utils.print_info_log("Run command line: cd %s && %s " % (
-            out_path, " ".join(analyze_timeline_cmd)))
+        analyze_timeline_cmd = [
+            'python3',
+            toolkit_root_path + ConstManager.MSPROF_PYC_REL_PATH,
+            'export',
+            'timeline',
+            '-dir',
+            prof_base_path,
+        ]
+        utils.print_info_log("Run command line: cd %s && %s " % (out_path, " ".join(analyze_timeline_cmd)))
         utils.execute_command(analyze_timeline_cmd)
         op_name_list = self.get_op_name_list()
         csv_file = self._get_csv_file_path(job_path)
@@ -282,10 +281,14 @@ class AclOpRunner:
         """
         run msporf to execute operator with calling ACL api
         """
-        run_cmd = [toolkit_root_path + ConstManager.MSPROF_REL_PATH, '--application=./main',
-                   '--aicpu=on', '--runtime-api=on', '--output=./' + ConstManager.PROF]
-        utils.print_info_log("Run command line: cd %s && %s " % (
-            out_path, " ".join(run_cmd)))
+        run_cmd = [
+            toolkit_root_path + ConstManager.MSPROF_REL_PATH,
+            '--application=./main',
+            '--aicpu=on',
+            '--runtime-api=on',
+            '--output=./' + ConstManager.PROF,
+        ]
+        utils.print_info_log("Run command line: cd %s && %s " % (out_path, " ".join(run_cmd)))
         utils.execute_command(run_cmd)
         utils.print_info_log('Finish to run main with msprof.')
         self.prof_analyze(os.path.join(out_path, ConstManager.PROF))
@@ -312,13 +315,13 @@ class AclOpRunner:
             self.prof_run(out_path, run_cmd, run_mode)
         else:
             utils.print_step_log("[%s] Start to execute testcase." % (os.path.basename(__file__)))
-            utils.print_info_log("Run command line: cd %s && %s " % (
-                out_path, " ".join(run_cmd)))
+            utils.print_info_log("Run command line: cd %s && %s " % (out_path, " ".join(run_cmd)))
             main_run_start = time.time()
             utils.execute_command(run_cmd)
             main_run_end = time.time()
-            utils.print_info_log('Testcase execute in %s, cost time: %f s.'
-                                 % (self.soc_version, (main_run_end - main_run_start)))
+            utils.print_info_log(
+                'Testcase execute in %s, cost time: %f s.' % (self.soc_version, (main_run_end - main_run_start))
+            )
             utils.print_info_log('Finish to run %s.' % main_path)
 
     def _get_tool_chain(self):
@@ -334,8 +337,7 @@ class AclOpRunner:
             config_arch = compile_options.get(ConstManager.HOST_ARCH)
             config_tool_chain = compile_options.get(ConstManager.TOOL_CHAIN)
 
-        if not config_arch \
-                or acl_mode != ConstManager.ONLY_GEN_WITHOUT_RUN_ACL_PROJ:
+        if not config_arch or acl_mode != ConstManager.ONLY_GEN_WITHOUT_RUN_ACL_PROJ:
             return ConstManager.C_PLUS_PLUS_COMPILER
 
         real_arch = platform.machine()
@@ -345,9 +347,7 @@ class AclOpRunner:
             if config_tool_chain:
                 tool_chain = config_tool_chain
             else:
-                utils.print_error_log(
-                    'the toolchain must be correctly configured '
-                    'in the cross compilation scenario.')
+                utils.print_error_log('the toolchain must be correctly configured in the cross compilation scenario.')
                 raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_PATH_ERROR)
         return tool_chain
 
@@ -359,8 +359,7 @@ class AclOpRunner:
             case_name = line.split("  ")[ConstManager.RESULT_FILE_CASE_NAME_COLUMN_NUM]
             case_report = self.report.get_case_report(case_name)
             if not case_report:
-                utils.print_error_log("According case info in "
-                                      "st_report.json is not found, please check")
+                utils.print_error_log("According case info in st_report.json is not found, please check")
                 return []
             op_name = case_report.trace_detail.st_case_info.op_params.get(ConstManager.OP)
             if not op_name:
@@ -371,11 +370,9 @@ class AclOpRunner:
 
     def _get_op_case_result_and_show_data(self, csv_file, op_name_list):
         # start to get op time from csv summary files
-        op_case_info = self._prof_get_op_case_info_from_csv_file(
-            csv_file, op_name_list)
+        op_case_info = self._prof_get_op_case_info_from_csv_file(csv_file, op_name_list)
         if not op_case_info:
-            utils.print_error_log(
-                "Failed to get the time result from CSV files. Please check.")
+            utils.print_error_log("Failed to get the time result from CSV files. Please check.")
             return
         # show op case data.
         display_op_case_info(op_case_info)
@@ -383,30 +380,25 @@ class AclOpRunner:
         # start to write op time into st report
         for idx, report_obj in enumerate(self.report.report_list):
             if idx >= len(op_case_info):
-                utils.print_error_log("Length of report list"
-                                      " exceeds length of time result.")
+                utils.print_error_log("Length of report list exceeds length of time result.")
                 break
             prof_result = op_st_case_info.OpSTStageResult(
                 op_status.SUCCESS,
                 "profiling_analysis",
-                op_case_info[idx][ConstManager.TASK_DURATION_INDEX] + ConstManager.PROF_TIME_UNIT)
+                op_case_info[idx][ConstManager.TASK_DURATION_INDEX] + ConstManager.PROF_TIME_UNIT,
+            )
             report_obj.trace_detail.add_stage_result(prof_result)
 
     def _read_result_txt(self):
-        result_txt = os.path.join(self.path, ConstManager.RUN_OUT, 'result_files',
-                                  'result.txt')
-        if not os.path.exists(result_txt) or \
-                not os.access(result_txt, os.R_OK):
-            utils.print_error_log("Failed to get %s. Please check "
-                                  "run result." % result_txt)
+        result_txt = os.path.join(self.path, ConstManager.RUN_OUT, 'result_files', 'result.txt')
+        if not os.path.exists(result_txt) or not os.access(result_txt, os.R_OK):
+            utils.print_error_log("Failed to get %s. Please check run result." % result_txt)
             return []
 
         txt = utils.read_file(result_txt)
         run_result_list = txt.split('\n')
         if len(run_result_list) <= ConstManager.NULL_RESULT_FILE_LINE_NUM:
-            utils.print_error_log("Only got less than or equal to"
-                                  " one line in result.txt, please check "
-                                  "%s" % result_txt)
+            utils.print_error_log("Only got less than or equal to one line in result.txt, please check %s" % result_txt)
             return []
         run_result_list.pop()
         return run_result_list
@@ -418,12 +410,10 @@ class AclOpRunner:
         # start to get op names from report
         op_name_list = self._prof_get_op_name_from_report(run_result_list)
         if not op_name_list:
-            utils.print_error_log(
-                "Failed to get the op name from the st report. Please check.")
+            utils.print_error_log("Failed to get the op name from the st report. Please check.")
             return
         if op_name_list:
-            utils.print_info_log(
-                "Get op names from report: %s" % ','.join(op_name_list))
+            utils.print_info_log("Get op names from report: %s" % ','.join(op_name_list))
 
         # start to get op time from csv summary files and save in report
         self._get_op_case_result_and_show_data(csv_file, op_name_list)
@@ -443,31 +433,28 @@ class AclOpRunner:
 def _get_op_case_info_list(column_line_list, row_list, op_name_list, op_case_info_list):
     each_case_info_list = []
     task_id_column_idx = column_line_list.index(
-        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[
-            ConstManager.TASK_ID_INDEX])
+        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[ConstManager.TASK_ID_INDEX]
+    )
     op_time_column_idx = column_line_list.index(
-        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[
-            ConstManager.TASK_DURATION_INDEX])
+        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[ConstManager.TASK_DURATION_INDEX]
+    )
     op_name_column_idx = column_line_list.index(
-        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[
-            ConstManager.OP_NAME_INDEX])
+        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[ConstManager.OP_NAME_INDEX]
+    )
     task_type_column_idx = column_line_list.index(
-        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[
-            ConstManager.TASK_TYPE_INDEX])
-    row_list_sorted = sorted(row_list,
-                             key=lambda x: int(x[task_id_column_idx]))
+        ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST[ConstManager.TASK_TYPE_INDEX]
+    )
+    row_list_sorted = sorted(row_list, key=lambda x: int(x[task_id_column_idx]))
 
     op_idx = 0
     for _, row in enumerate(row_list_sorted):
         if op_idx == len(op_name_list):
             break
-        if op_name_list[op_idx] in os.path.split(
-                row[op_name_column_idx])[1]:
+        if op_name_list[op_idx] in os.path.split(row[op_name_column_idx])[1]:
             op_time = row[op_time_column_idx]
             op_type = row[op_name_column_idx]
             op_idx = op_idx + 1
-            each_case_info_list.extend([op_type,  row[task_type_column_idx],
-                                        op_time.strip('"')])
+            each_case_info_list.extend([op_type, row[task_type_column_idx], op_time.strip('"')])
             op_case_info_list.append(each_case_info_list)
             each_case_info_list = []
     return op_case_info_list
@@ -478,13 +465,13 @@ def get_op_case_info_from_csv_file(csv_file, op_name_list):
     get op case info from csv file
     """
     op_case_info_list = []
-    with open(csv_file, 'r') as csv_file_obj:
+    with open(csv_file, 'r', encoding='utf-8') as csv_file_obj:
         try:
             import csv
         except ImportError as import_error:
             utils.print_error_log(
-                "[acl_op_runner] Unable to import the CSV file: %s. Please check."
-                % str(import_error))
+                "[acl_op_runner] Unable to import the CSV file: %s. Please check." % str(import_error)
+            )
             return op_case_info_list
         finally:
             pass
@@ -495,11 +482,9 @@ def get_op_case_info_from_csv_file(csv_file, op_name_list):
         column_line_list = row_list.pop(0)  # remove column line
         for each_case_iter in ConstManager.OP_CASE_INFO_IN_CSV_COLUMN_NAME_LIST:
             if each_case_iter not in column_line_list:
-                utils.print_error_log("%s not found in the column line. Please check."
-                                      % each_case_iter)
+                utils.print_error_log("%s not found in the column line. Please check." % each_case_iter)
                 return op_case_info_list
-        op_case_info_list = _get_op_case_info_list(
-            column_line_list, row_list, op_name_list, op_case_info_list)
+        op_case_info_list = _get_op_case_info_list(column_line_list, row_list, op_name_list, op_case_info_list)
     return op_case_info_list
 
 
@@ -507,25 +492,37 @@ def display_op_case_info(op_case_info_list):
     """
     display_op_case_info
     """
-    utils.print_info_log(
-        '---------------------------------------------------')
-    utils.print_info_log(
-        'OP Type \t Task Type \t Task Duration(us)')
-    utils.print_info_log(
-        '---------------------------------------------------')
+    utils.print_info_log('---------------------------------------------------')
+    utils.print_info_log('OP Type \t Task Type \t Task Duration(us)')
+    utils.print_info_log('---------------------------------------------------')
     op_case_count = len(op_case_info_list)
     if op_case_count <= ConstManager.SHOW_DATA_UPPER_LIMLT:
         for i in range(op_case_count):
-            utils.print_info_log('%s \t %s \t %f' % (
-                op_case_info_list[i][ConstManager.OP_NAME_INDEX], op_case_info_list[i][ConstManager.TASK_TYPE_INDEX],
-                float(op_case_info_list[i][ConstManager.TASK_DURATION_INDEX])))
+            utils.print_info_log(
+                '%s \t %s \t %f'
+                % (
+                    op_case_info_list[i][ConstManager.OP_NAME_INDEX],
+                    op_case_info_list[i][ConstManager.TASK_TYPE_INDEX],
+                    float(op_case_info_list[i][ConstManager.TASK_DURATION_INDEX]),
+                )
+            )
     else:
         for i in range(ConstManager.SHOW_TOP_TEN_DATA):
-            utils.print_info_log('%s \t %s \t %f' % (
-                op_case_info_list[i][ConstManager.OP_NAME_INDEX], op_case_info_list[i][ConstManager.TASK_TYPE_INDEX],
-                float(op_case_info_list[i][ConstManager.TASK_DURATION_INDEX])))
+            utils.print_info_log(
+                '%s \t %s \t %f'
+                % (
+                    op_case_info_list[i][ConstManager.OP_NAME_INDEX],
+                    op_case_info_list[i][ConstManager.TASK_TYPE_INDEX],
+                    float(op_case_info_list[i][ConstManager.TASK_DURATION_INDEX]),
+                )
+            )
         utils.print_info_log('...   \t   ...   \t   ...')
         for i in range(op_case_count - ConstManager.SHOW_LAST_TEN_DATA, op_case_count):
-            utils.print_info_log('%s \t %s \t %f' % (
-                op_case_info_list[i][ConstManager.OP_NAME_INDEX], op_case_info_list[i][ConstManager.TASK_TYPE_INDEX],
-                float(op_case_info_list[i][ConstManager.TASK_DURATION_INDEX])))
+            utils.print_info_log(
+                '%s \t %s \t %f'
+                % (
+                    op_case_info_list[i][ConstManager.OP_NAME_INDEX],
+                    op_case_info_list[i][ConstManager.TASK_TYPE_INDEX],
+                    float(op_case_info_list[i][ConstManager.TASK_DURATION_INDEX]),
+                )
+            )

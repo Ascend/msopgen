@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-parse instr pop dump
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +15,12 @@ parse instr pop dump
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+parse instr pop dump
+"""
+
 import re
 from msopgen.simulator import utils
 from msopgen.simulator.singleton import Singleton
@@ -38,6 +40,7 @@ class InstrPopDumpRecord:
     xx:0x000, xx:0, xx:0, xx:0, \
     xx:0) instr ID is: 0. pop success
     """
+
     unresolve_instr_list = []
 
     def __init__(self: any):
@@ -69,16 +72,15 @@ class InstrPopDumpRecord:
         # inst that poped from EX, must have a previous partialIssue
         if is_pop_ex:
             if len(InstrPopDumpRecord.unresolve_instr_list) == 0:
-                utils.logger.warn("a pop from Ex inst must have a previous partial issue inst" + raw_record)
+                utils.logger.warning("a pop from Ex inst must have a previous partial issue inst%s", raw_record)
             for prev_record in InstrPopDumpRecord.unresolve_instr_list:
                 if instr.pc != prev_record.pc:
                     # try to find next
                     continue
-                else:
-                    instr.tick_pipe = str(instr.tick)
-                    instr.tick = prev_record.tick
-                    InstrPopDumpRecord.unresolve_instr_list.remove(prev_record)
-                    break
+                instr.tick_pipe = str(instr.tick)
+                instr.tick = prev_record.tick
+                InstrPopDumpRecord.unresolve_instr_list.remove(prev_record)
+                break
         else:
             instr.tick_pipe = '        '
         return instr

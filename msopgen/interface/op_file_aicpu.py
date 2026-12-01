@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves class for generating aicpu operator files.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +15,12 @@ This file mainly involves class for generating aicpu operator files.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+This file mainly involves class for generating aicpu operator files.
+"""
+
 import os
 from msopgen.interface.op_file import OPFile
 from msopgen.interface.op_tmpl import OPTmpl
@@ -53,8 +55,7 @@ class OpFileAiCpu(OPFile):
         op_info = self.op_info
         new_str = OPTmpl.AICPU_INI_STRING.format(op_type=op_info.op_type)
         # create dir and write ini file
-        info_dir = os.path.join(self.output_path, 'cpukernel',
-                                'op_info_cfg', 'aicpu_kernel')
+        info_dir = os.path.join(self.output_path, 'cpukernel', 'op_info_cfg', 'aicpu_kernel')
         info_path = os.path.join(info_dir, self.op_info.fix_op_type + ".ini")
         utils.make_dirs(info_dir)
         utils.write_files(info_path, new_str)
@@ -64,15 +65,12 @@ class OpFileAiCpu(OPFile):
         if os.path.exists(impl_dir):
             return
         utils.make_dirs(impl_dir)
-        template_path = os.path.join(
-            ConstManager.CANN_HOME_PATH,
-            ConstManager.OP_TEMPLATE_AICPU_PATH)
+        template_path = os.path.join(ConstManager.CANN_HOME_PATH, ConstManager.OP_TEMPLATE_AICPU_PATH)
         if not os.path.exists(template_path):
             utils.print_error_log(
                 "Get template AICPU file path failed. Please check if your cann-toolkit is installed and envs."
             )
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
         utils.copy_template(template_path, impl_dir, True)
 
     def _generate_impl_cc(self: any, op_info: any) -> None:
@@ -81,7 +79,8 @@ class OpFileAiCpu(OPFile):
             op_type=op_info.op_type,
             op_type_upper=op_info.fix_op_type.upper(),
             left_braces=ConstManager.LEFT_BRACES,
-            right_braces=ConstManager.RIGHT_BRACES)
+            right_braces=ConstManager.RIGHT_BRACES,
+        )
         impl_dir = os.path.join(self.output_path, 'cpukernel', 'impl')
         cc_path = os.path.join(impl_dir, op_info.fix_op_type + '_kernels.cc')
         # create dir and write impl file
@@ -93,7 +92,8 @@ class OpFileAiCpu(OPFile):
             op_type=op_info.op_type,
             op_type_upper=op_info.fix_op_type.upper(),
             left_braces=ConstManager.LEFT_BRACES,
-            right_braces=ConstManager.RIGHT_BRACES)
+            right_braces=ConstManager.RIGHT_BRACES,
+        )
         impl_dir = os.path.join(self.output_path, 'cpukernel', 'impl')
         h_path = os.path.join(impl_dir, op_info.fix_op_type + '_kernels.h')
         # create dir and write impl file

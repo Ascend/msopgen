@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-
-"""
-Function:
-This file mainly involves class for IR operator info.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,6 +15,10 @@ This file mainly involves class for IR operator info.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
+"""
+Function:
+This file mainly involves class for IR operator info.
 """
 
 import re
@@ -47,8 +47,7 @@ class TFOpInfo(OpInfo):
     @staticmethod
     def _parse_name_info(line: str) -> any:
         if ":" not in line:
-            utils.print_warn_log(
-                "Name info \"" + line + "\" error ,Failed to find \":\".")
+            utils.print_warn_log("Name info \"" + line + "\" error ,Failed to find \":\".")
             return '', ''
         return line.split(":", 1)
 
@@ -59,8 +58,7 @@ class TFOpInfo(OpInfo):
         if "REGISTER_OP" in info_str:
             match_list = utils.get_content_from_double_quotes(info_str)
             if match_list:
-                utils.print_info_log(
-                    "The op type is %s." % str(match_list[0]))
+                utils.print_info_log("The op type is %s." % str(match_list[0]))
                 op_name = match_list[0]
             else:
                 op_name = ""
@@ -69,13 +67,10 @@ class TFOpInfo(OpInfo):
 
     @staticmethod
     def _parse_info_lines(info_str: str, operator_info: any) -> any:
-        if info_str.startswith("Input") or info_str.startswith("Output") \
-                or info_str.startswith("Attr"):
+        if info_str.startswith("Input") or info_str.startswith("Output") or info_str.startswith("Attr"):
             match_list = utils.get_content_from_double_quotes(info_str)
             if not match_list:
-                utils.print_warn_log(
-                    "An error occurs during parsing by (\"key:value\"), "
-                    "continue.")
+                utils.print_warn_log("An error occurs during parsing by (\"key:value\"), continue.")
                 return True, operator_info
             if info_str.startswith("Input"):
                 operator_info.input_info_lines.append(match_list[0])
@@ -95,7 +90,7 @@ class TFOpInfo(OpInfo):
 
     @staticmethod
     def _check_dynamic_io_attr_info(name: str, value: str) -> bool:
-        return bool(name == 'N' and ('>' or '<' in value))
+        return name == 'N' and ('>' in value or '<' in value)
 
     @staticmethod
     def _mapping_attr_type(tf_type: str) -> str:
@@ -120,22 +115,22 @@ class TFOpInfo(OpInfo):
         tf_file: tensorflow operator file
         Return Value:
         """
-        utils.print_info_log("Start to parse the tensorflow ir: %s" %
-                             self.op_path)
+        utils.print_info_log("Start to parse the tensorflow ir: %s" % self.op_path)
         txt = utils.read_file(self.op_path)
         input_info_lines = []
         output_info_lines = []
         attr_info_lines = []
         op_name = ""
-        OperatorInfo = collections.namedtuple("OperatorInfo", ["input_info_lines",
-                                                               "output_info_lines",
-                                                               "attr_info_lines"])
+        OperatorInfo = collections.namedtuple(
+            "OperatorInfo", ["input_info_lines", "output_info_lines", "attr_info_lines"]
+        )
         operator_info = OperatorInfo(input_info_lines, output_info_lines, attr_info_lines)
-        new_line = txt.replace('\n', ConstManager.EMPTY).replace('\r', ConstManager.EMPTY) \
-            .replace('\t', ConstManager.EMPTY)
+        new_line = (
+            txt.replace('\n', ConstManager.EMPTY).replace('\r', ConstManager.EMPTY).replace('\t', ConstManager.EMPTY)
+        )
         pattern = re.compile(ConstManager.SPACE)
         line = pattern.sub(ConstManager.EMPTY, new_line)
-        line = line.replace('\"\"', ConstManager.EMPTY).replace('\\', ConstManager.EMPTY)
+        line = line.replace('""', ConstManager.EMPTY).replace('\\', ConstManager.EMPTY)
         line_point_list = line.split(".")
         for info_str in line_point_list:
             continue_flag, op_name = self._check_info_str(info_str, op_name)
@@ -144,17 +139,17 @@ class TFOpInfo(OpInfo):
             continue_flag, operator_info = self._parse_info_lines(info_str, operator_info)
             if continue_flag:
                 continue
-        self._init_op_info(op_name, operator_info.input_info_lines, operator_info.output_info_lines,
-                           operator_info.attr_info_lines)
+        self._init_op_info(
+            op_name, operator_info.input_info_lines, operator_info.output_info_lines, operator_info.attr_info_lines
+        )
 
-    def _init_op_info(self: any, op_name: str, input_info_lines: list, output_info_lines: list,
-                      attr_info_lines: list) -> None:
+    def _init_op_info(
+        self: any, op_name: str, input_info_lines: list, output_info_lines: list, attr_info_lines: list
+    ) -> None:
         if not op_name:
-            utils.print_warn_log(
-                "Failed to parse the op type. Please check.")
+            utils.print_warn_log("Failed to parse the op type. Please check.")
         if not input_info_lines and not output_info_lines:
-            utils.print_warn_log(
-                "There is no input and output information. Please check.")
+            utils.print_warn_log("There is no input and output information. Please check.")
         if utils.check_name_valid(op_name) != ConstManager.MS_OP_GEN_NONE_ERROR:
             utils.print_warn_log("Invalid op type: %s" % op_name)
             raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
@@ -165,13 +160,11 @@ class TFOpInfo(OpInfo):
             name, info = self._parse_name_info(input_line)
             self._add_input(name, info)
         for output_line in output_info_lines:
-            utils.print_info_log("One output line has been handled: %s" %
-                                 output_line)
+            utils.print_info_log("One output line has been handled: %s" % output_line)
             name, info = self._parse_name_info(output_line)
             self._add_output(name, info)
         for attr_line in attr_info_lines:
-            utils.print_info_log("One attribute line has been handled: %s" %
-                                 attr_line)
+            utils.print_info_log("One attribute line has been handled: %s" % attr_line)
             name, info = self._parse_name_info(attr_line)
             self._add_attr(name, info)
 
@@ -215,16 +208,13 @@ class TFOpInfo(OpInfo):
         attr_info = {}
         if types.startswith("{"):
             if "}" not in types:
-                utils.print_error_log(
-                    "The attr type '%s' error. Failed to find '}'." % types)
+                utils.print_error_log("The attr type '%s' error. Failed to find '}'." % types)
                 return ""
-            type_info = types[1:types.index("}")]
+            type_info = types[1 : types.index("}")]
             types = type_info.split(",")
-            attr_info["types"] = (
-                self._mapping_input_output_type(t.strip(), name)
-                for t in types)
+            attr_info["types"] = (self._mapping_input_output_type(t.strip(), name) for t in types)
             if "=" in types:
-                default_type = types[types.index("="):]
+                default_type = types[types.index("=") :]
                 attr_info["default_type"] = default_type
             attr_info["types"] = (x for x in attr_info.get("types") if x != "")
             return ",".join(attr_info.get("types"))
@@ -241,8 +231,7 @@ class TFOpInfo(OpInfo):
             ir_type = value
         # mapping ir type list
         if (self.type_attr.get(ir_type) is not None) and (self.type_attr.get(ir_type) != 0):
-            ir_types = self._generate_type_info(
-                self.type_attr.get(ir_type), name)
+            ir_types = self._generate_type_info(self.type_attr.get(ir_type), name)
         else:
             ir_types = self._mapping_input_output_type(ir_type, name)
         ir_type_list = ir_types.split(',')
@@ -252,32 +241,31 @@ class TFOpInfo(OpInfo):
         for name, value in self.input_info:
             ir_type_list, param_type = self._get_ir_type_and_param_type(name, value)
             # update op_info.parsed_input_info
-            self.parsed_input_info.update({name: {
-                ConstManager.INFO_IR_TYPES_KEY: ir_type_list,
-                ConstManager.INFO_PARAM_TYPE_KEY: param_type}})
+            self.parsed_input_info.update(
+                {name: {ConstManager.INFO_IR_TYPES_KEY: ir_type_list, ConstManager.INFO_PARAM_TYPE_KEY: param_type}}
+            )
 
     def _generate_output_info(self: any) -> None:
         for name, value in self.output_info:
             ir_type_list, param_type = self._get_ir_type_and_param_type(name, value)
             # update op_info.parsed_input_info
-            self.parsed_output_info.update({name: {
-                ConstManager.INFO_IR_TYPES_KEY: ir_type_list,
-                ConstManager.INFO_PARAM_TYPE_KEY: param_type}})
+            self.parsed_output_info.update(
+                {name: {ConstManager.INFO_IR_TYPES_KEY: ir_type_list, ConstManager.INFO_PARAM_TYPE_KEY: param_type}}
+            )
 
     def _generate_attr_info(self: any) -> None:
         for name, value in self.attr_info:
             if self._check_dynamic_io_attr_info(name, value):
-                utils.print_info_log("The attr '%s:%s' belongs to dynamic "
-                                     "input/output. Do not parse it."
-                                     % (name, value))
+                utils.print_info_log(
+                    "The attr '%s:%s' belongs to dynamic input/output. Do not parse it." % (name, value)
+                )
                 return
             attr_name = utils.fix_name_lower_with_under(name)
             if "=" in value:
                 attr_splits = value.split("=")
                 attr_type = self._mapping_attr_type(attr_splits[0].strip())
                 default_value = attr_splits[1].strip()
-                self.parsed_attr_info.append(
-                    [attr_name, attr_type, default_value])
+                self.parsed_attr_info.append([attr_name, attr_type, default_value])
             else:
                 attr_type = self._mapping_attr_type(value.strip())
                 self.parsed_attr_info.append([attr_name, attr_type])

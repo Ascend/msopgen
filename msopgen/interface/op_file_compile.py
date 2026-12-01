@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves class for compiling operator project.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,10 +15,17 @@ This file mainly involves class for compiling operator project.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+This file mainly involves class for compiling operator project.
+"""
+
 import os
 import os.path
-import subprocess
+
+# Local operator builds require executing external programs.
+import subprocess  # nosec B404
 import collections
 import shutil
 from shutil import copytree
@@ -38,6 +42,7 @@ class OpFileCompile:
     """
     Compile operator project
     """
+
     def __init__(self: any, argument: ArgParser) -> None:
         self.input_path = argument.input_path
         self.cann_path = argument.cann_path
@@ -72,17 +77,18 @@ class OpFileCompile:
     @staticmethod
     def _execute_command(cmd):
         utils.print_info_log('Execute command line: %s' % cmd)
-        process = subprocess.Popen(cmd, shell=False, stdout=subprocess.PIPE,
-                                   stderr=subprocess.STDOUT)
-        while process.poll() is None:
-            line = process.stdout.readline()
-            line = line.strip()
-            if line:
-                print(line)
+        # The caller selects and checks a local build.sh; its project code must be trusted by the user.
+        with subprocess.Popen(  # nosec B603
+            cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        ) as process:
+            while process.poll() is None:
+                line = process.stdout.readline()
+                line = line.strip()
+                if line:
+                    print(line)
         if process.returncode != 0:
             utils.print_error_log('Failed to execute command: %s' % cmd)
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
 
     def compile(self):
         """
@@ -118,14 +124,16 @@ class OpFileCompile:
                 file_path = os.path.join(self.input_path, file_name)
                 utils.check_path_valid(file_path, True, access_type=os.W_OK)
                 valid_op_delivery.append(file_name)
-        if set(ConstManager.KEY_DELIVERY_TBE).issubset(set(valid_op_delivery)) or \
-                set(ConstManager.KEY_DELIVERY_AICPU).issubset(set(valid_op_delivery)):
+        if set(ConstManager.KEY_DELIVERY_TBE).issubset(set(valid_op_delivery)) or set(
+            ConstManager.KEY_DELIVERY_AICPU
+        ).issubset(set(valid_op_delivery)):
             self.check_compile_file_exist()
             return
         utils.print_error_log(
             "The project does not contain operator deliverables, such as %s. "
             "Please refer to the following directory structure:\n %s"
-            % ((', '.join(ConstManager.VALID_DELIVERYS)), ConstManager.DELIVERABLE_SHOW))
+            % ((', '.join(ConstManager.VALID_DELIVERYS)), ConstManager.DELIVERABLE_SHOW)
+        )
         raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
 
     def check_compile_file_exist(self):
@@ -148,39 +156,30 @@ class OpFileCompile:
         copy template project files
         :param dst_path: dst_path dir
         """
-        template_proj_path = os.path.join(
-            ConstManager.CANN_HOME_PATH,
-            ConstManager.OP_TEMPLATE_PATH)
+        template_proj_path = os.path.join(ConstManager.CANN_HOME_PATH, ConstManager.OP_TEMPLATE_PATH)
         if not os.path.exists(template_proj_path):
             utils.print_error_log(
                 "Get template file path failed. Please check if your cann-toolkit is installed and envs."
             )
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
         # copy template file from src dir to dst dir
         self._copy_template_compile_file(template_proj_path, dst_path)
         # copy CMakeList.txt to dst operator deliverable directory
         self._copy_deliverable_cmake_file(dst_path)
 
     def _copy_deliverable_cmake_file(self, dst_path):
-        template_tbe_path = os.path.join(
-            ConstManager.CANN_HOME_PATH,
-            ConstManager.OP_TEMPLATE_TBE_PATH)
+        template_tbe_path = os.path.join(ConstManager.CANN_HOME_PATH, ConstManager.OP_TEMPLATE_TBE_PATH)
         if not os.path.exists(template_tbe_path):
             utils.print_error_log(
                 "Get template TBE file path failed. Please check if your cann-toolkit is installed and envs."
             )
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
-        template_aicpu_path = os.path.join(
-            ConstManager.CANN_HOME_PATH,
-            ConstManager.OP_TEMPLATE_AICPU_PATH)
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
+        template_aicpu_path = os.path.join(ConstManager.CANN_HOME_PATH, ConstManager.OP_TEMPLATE_AICPU_PATH)
         if not os.path.exists(template_aicpu_path):
             utils.print_error_log(
                 "Get template AICPU file path failed. Please check if your cann-toolkit is installed and envs."
             )
-            raise utils.MsOpGenException(
-                ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PATH_ERROR)
         dst_tbe_path = os.path.join(dst_path, 'tbe')
         dst_aicpu_path = os.path.join(dst_path, 'cpukernel')
         if os.path.isdir(dst_tbe_path):
@@ -210,7 +209,7 @@ class OpFileCompile:
                 cmake_list_path = os.path.join(plugin_dir, ConstManager.CMAKELIST_TXT)
                 if os.path.exists(cmake_list_path):
                     return
-                if plugin_name in plugin_cmake_dict.keys():
+                if plugin_name in plugin_cmake_dict:
                     utils.write_files(cmake_list_path, plugin_cmake_dict.get(plugin_name))
                     break
         return

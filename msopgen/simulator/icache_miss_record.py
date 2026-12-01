@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Function:
-ichache miss record
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -17,7 +14,13 @@ ichache miss record
 # EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
-# -------------------------------------------------------------------------"""
+# -------------------------------------------------------------------------
+
+"""
+Function:
+ichache miss record
+"""
+
 import re
 from msopgen.simulator import utils
 from msopgen.simulator.sim_const import Const
@@ -27,6 +30,7 @@ class IcacheMissRecord:
     """
     icache miss file parameters
     """
+
     def __init__(self: any, init_dict: dict) -> None:
         try:
             self.start = int(init_dict.get(Const.START_TIME, 0))
@@ -78,11 +82,15 @@ class IcacheMissList:
             addr0 = sorted_req_list[i].addr
             addr1 = sorted_ack_list[i].addr
             if (req_id0 != req_id1) or (addr0 != addr1):
-                utils.logger.error("Icache req does not match [%s:%s] [%s:%s]" % (req_id0, req_id1, addr0, addr1))
+                utils.logger.error("Icache req does not match [%s:%s] [%s:%s]", req_id0, req_id1, addr0, addr1)
                 return record_list
-            init_dic = {Const.START_TIME: start, Const.END_TIME: end, Const.PC_ADDR: addr0,
-                        Const.REQ_ID: req_id0,
-                        Const.RAW_STR: sorted_req_list[i].raw_str + sorted_ack_list[i].raw_str}
+            init_dic = {
+                Const.START_TIME: start,
+                Const.END_TIME: end,
+                Const.PC_ADDR: addr0,
+                Const.REQ_ID: req_id0,
+                Const.RAW_STR: sorted_req_list[i].raw_str + sorted_ack_list[i].raw_str,
+            }
             rec = IcacheMissRecord(init_dic)
             record_list.append(rec)
             self.num_miss += 1
@@ -101,8 +109,13 @@ class IcacheMissList:
         req_id = re.search(r"id is (0x[0-9a-z]{8}), address", line)
         addr = re.search(r"address is (0x[0-9a-z]{8})", line)
         if clk and req_id and addr:
-            init_dic = {Const.START_TIME: clk.group(1), Const.END_TIME: 0, Const.PC_ADDR: addr.group(1),
-                        Const.REQ_ID: req_id.group(1), Const.RAW_STR: line}
+            init_dic = {
+                Const.START_TIME: clk.group(1),
+                Const.END_TIME: 0,
+                Const.PC_ADDR: addr.group(1),
+                Const.REQ_ID: req_id.group(1),
+                Const.RAW_STR: line,
+            }
             rec = IcacheMissRecord(init_dic)
             req_list.append(rec)
 
@@ -111,8 +124,13 @@ class IcacheMissList:
         req_id = re.search(r"id is (0x[0-9a-z]{8}), address", line)
         addr = re.search(r"address is (0x[0-9a-z]{8})", line)
         if clk and req_id and addr:
-            init_dic = {Const.START_TIME: 0, Const.END_TIME: clk.group(1), Const.PC_ADDR: addr.group(1),
-                        Const.REQ_ID: req_id.group(1), Const.RAW_STR: line}
+            init_dic = {
+                Const.START_TIME: 0,
+                Const.END_TIME: clk.group(1),
+                Const.PC_ADDR: addr.group(1),
+                Const.REQ_ID: req_id.group(1),
+                Const.RAW_STR: line,
+            }
             rec = IcacheMissRecord(init_dic)
             ack_list.append(rec)
 

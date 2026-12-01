@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves AscendC operator call of kernel function file content.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,12 +17,17 @@ This file mainly involves AscendC operator call of kernel function file content.
 # -------------------------------------------------------------------------
 
 """
+Function:
+This file mainly involves AscendC operator call of kernel function file content.
+
+"""
 
 
 class AscendcCodeTemplate:
     """
     class CodeTemplate
     """
+
     # cce information
     MALLOC_SIZE = "size_t {input}ByteSize = {shape} * sizeof({dtype});"
     MALLOC_SIZE_WITH_NO_SHAPE = "size_t {input}ByteSize = sizeof({dtype});"
@@ -72,7 +74,7 @@ class AscendcCodeTemplate:
     MEMCPY_HOST_TO_DEVICE = """
     CALL_RT(aclrtMemcpy({output}Host, {output}ByteSize, {output}Device, {output}ByteSize, ACL_MEMCPY_DEVICE_TO_HOST));
 """
-    FREE_OUTPUT = """ 
+    FREE_OUTPUT = """
     WriteFile("{filepath}", {output}Host, {output}ByteSize);
     RETURN_IF_NOT_SUCCESS(aclrtFree({output}Device),
         "Failed to free devInputs memory.", GetRecentErrMsg());

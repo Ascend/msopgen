@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This class mainly involves compile and run mindspore op.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -20,9 +17,15 @@ This class mainly involves compile and run mindspore op.
 # -------------------------------------------------------------------------
 
 """
+Function:
+This class mainly involves compile and run mindspore op.
+
+"""
 
 import os
-import subprocess
+
+# This CLI intentionally runs user-selected local test projects.
+import subprocess  # nosec B404
 
 from msopst.common import op_status
 from msopst.st.interface.const_manager import ConstManager
@@ -52,28 +55,24 @@ class MsOpRunner:
         if not os.path.exists(test_py_path):
             utils.print_error_log(
                 'There is no execute file "%s" in %s. Please check the path '
-                'for running.' % (test_file, os.path.dirname(test_py_path)))
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+                'for running.' % (test_file, os.path.dirname(test_py_path))
+            )
+            raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
         src_path = os.path.dirname(test_py_path)
         utils.check_path_valid(src_path, True)
         output_path = os.path.dirname(self.path)
         os.chdir(output_path)
         run_cmd = ['python3', '-m', 'pytest', '-s', test_py_path]
-        utils.print_info_log("Run command line: cd %s && %s " % (
-            output_path, " ".join(run_cmd)))
+        utils.print_info_log("Run command line: cd %s && %s " % (output_path, " ".join(run_cmd)))
         self._execute_command(run_cmd)
         utils.print_info_log('Finish to run %s.' % test_py_path)
-        self.add_op_st_stage_result(op_status.SUCCESS, "run_ms_op_test_code",
-                                    None, " ".join(run_cmd))
+        self.add_op_st_stage_result(op_status.SUCCESS, "run_ms_op_test_code", None, " ".join(run_cmd))
 
-    def add_op_st_stage_result(self, status=op_status.FAILED,
-                               stage_name=None, result=None, cmd=None):
+    def add_op_st_stage_result(self, status=op_status.FAILED, stage_name=None, result=None, cmd=None):
         """
         add op st stage_result
         """
-        stage_result = op_st_case_info.OpSTStageResult(
-            status, stage_name, result, cmd)
+        stage_result = op_st_case_info.OpSTStageResult(status, stage_name, result, cmd)
         for case_report in self.report.report_list:
             case_report.trace_detail.add_stage_result(stage_result)
 
@@ -85,17 +84,16 @@ class MsOpRunner:
 
     def _execute_command(self, cmd):
         utils.print_info_log('Execute command: %s' % cmd)
-        ms_process = subprocess.Popen(cmd, shell=False,
-                                      stdout=subprocess.PIPE,
-                                      stderr=subprocess.STDOUT)
-        while ms_process.poll() is None:
-            line = ms_process.stdout.readline()
-            line = line.strip()
-            if line:
-                print(line)
-        if ms_process.returncode != 0:
-            self.add_op_st_stage_result(op_status.FAILED, "run_ms_op_test_code",
-                                        None, " ".join(cmd))
-            utils.print_error_log('Failed to execute command: %s' % cmd)
-            raise utils.OpTestGenException(
-                ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)
+        # The user must trust the selected local test project and its Python environment.
+        with subprocess.Popen(  # nosec B603
+            cmd, shell=False, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+        ) as ms_process:
+            while ms_process.poll() is None:
+                line = ms_process.stdout.readline()
+                line = line.strip()
+                if line:
+                    print(line)
+            if ms_process.returncode != 0:
+                self.add_op_st_stage_result(op_status.FAILED, "run_ms_op_test_code", None, " ".join(cmd))
+                utils.print_error_log('Failed to execute command: %s' % cmd)
+                raise utils.OpTestGenException(ConstManager.OP_TEST_GEN_INVALID_DATA_ERROR)

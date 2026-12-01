@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-GlobalConfig and WhiteLists class. This class mainly parse the global configuration.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,8 +16,13 @@ GlobalConfig and WhiteLists class. This class mainly parse the global configurat
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
 
+"""
+Function:
+GlobalConfig and WhiteLists class. This class mainly parse the global configuration.
+
 Change History: 2021-04-12 file Created
 """
+
 import os
 
 from msopst.st.interface import utils
@@ -31,6 +33,7 @@ class WhiteLists:
     """
     The class for white lists, according to st/config/white_list_config.json
     """
+
     def __init__(self):
         self.format_map = None
         self.type_list = None
@@ -67,6 +70,7 @@ class GlobalConfig:
     """
     The class for global config.
     """
+
     _instance = None
 
     def __init__(self):

@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-"""
-Function:
-This file mainly involves class for generating mindspore aicpu operator files.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -18,7 +15,12 @@ This file mainly involves class for generating mindspore aicpu operator files.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+This file mainly involves class for generating mindspore aicpu operator files.
+"""
+
 import os
 import shutil
 
@@ -32,6 +34,7 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
     """
     CLass for generate MindSpore op files
     """
+
     @staticmethod
     def _parse_op_desc(data_desc, parsed_op_info):
         op_desc_list = []
@@ -41,10 +44,8 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
             else:
                 param_type = parsed_op_info.get(key_name).get(ConstManager.INFO_PARAM_TYPE_KEY)
             op_desc = OPTmpl.PY_MS_AICPU_DATA_DESC_INFO.format(
-                data_desc=data_desc,
-                index=index,
-                key_name=key_name,
-                param_type=param_type)
+                data_desc=data_desc, index=index, key_name=key_name, param_type=param_type
+            )
             op_desc_list.append(op_desc)
         op_desc_str = ConstManager.NEXT_LINE.join(op_desc_list)
         return op_desc_str
@@ -54,17 +55,17 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
         input_info_list = []
         for _, data_info in parsed_op_info.items():
             ir_type_list = data_info.get(ConstManager.INFO_IR_TYPES_KEY, [])
-            type_list = list()
+            type_list = []
             for dtype_format in ir_type_list:
                 if dtype_format == '':
                     type_list.append("")
                     break
-                type_list.append(OPTmpl.PY_MS_DATA_TYPE.format(
-                    data_type=dtype_format))
+                type_list.append(OPTmpl.PY_MS_DATA_TYPE.format(data_type=dtype_format))
             input_info_list.append(type_list)
 
         def get_index_elements(dtype_list):
             return dtype_list[index]
+
         all_dtype_format = []
         for index in range(0, len(input_info_list[0])):
             dtype_format_list = list(map(get_index_elements, input_info_list))
@@ -80,13 +81,12 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
         """
         self._generate_mindspore_path()
         if not self.op_info.fix_op_type:
-            utils.print_warn_log("The op type is empty. Failed to generate "
-                                 "impl files. Please check.")
+            utils.print_warn_log("The op type is empty. Failed to generate impl files. Please check.")
             return
         # generate operator impl string.
         ms_impl_str = self._generate_op_impl_str()
         # create mindspore directory
-        py_dir = os.path.join(self.output_path,  ConstManager.FRAMEWORK, ConstManager.MS_IMPL_DIR)
+        py_dir = os.path.join(self.output_path, ConstManager.FRAMEWORK, ConstManager.MS_IMPL_DIR)
         py_name = '{}{}{}'.format(self.op_info.fix_op_type, ConstManager.IMPL_NAME, ConstManager.IMPL_SUFFIX)
         py_path = os.path.join(py_dir, py_name)
         utils.make_dirs(py_dir)
@@ -97,14 +97,14 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
         generate mindspore aicpu op_proto
         """
         if not self.op_info.fix_op_type:
-            utils.print_warn_log("The op type is empty. Failed to generate "
-                                 "op proto files. Please check.")
+            utils.print_warn_log("The op type is empty. Failed to generate op proto files. Please check.")
             return
         # generate mindspore proto string
         ms_proto_str = self._generate_proto_str()
         # create ms_proto_dir
-        ms_proto_dir = os.path.join(self.output_path, ConstManager.FRAMEWORK, ConstManager.PROJ_MS_NAME,
-                                    ConstManager.MS_PROTO_PATH)
+        ms_proto_dir = os.path.join(
+            self.output_path, ConstManager.FRAMEWORK, ConstManager.PROJ_MS_NAME, ConstManager.MS_PROTO_PATH
+        )
         utils.make_dirs(ms_proto_dir)
         proto_file_name = '{}{}'.format(self.op_info.fix_op_type, ConstManager.IMPL_SUFFIX)
         ms_proto_path = os.path.join(ms_proto_dir, proto_file_name)
@@ -129,8 +129,7 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
         output_type_format = self._get_op_info_dtype_format(self.op_info.parsed_output_info)
         dtype_format_list = list(map(lambda x, y: ', '.join([x, y]), input_type_format, output_type_format))
         for dtype_format in dtype_format_list:
-            all_dtype_format_list.append(OPTmpl.PY_MS_DTYPE_FORMAT.format(
-                data_types_join=dtype_format))
+            all_dtype_format_list.append(OPTmpl.PY_MS_DTYPE_FORMAT.format(data_types_join=dtype_format))
         return all_dtype_format_list
 
     def _get_op_info_register(self):
@@ -138,8 +137,7 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
         attr_list = self._parse_attr_info()
         # get input_desc with attr info
         inputs_desc = self._parse_op_desc('input', self.op_info.parsed_input_info)
-        input_str = '{}{}{}'.format(
-                ConstManager.NEXT_LINE.join(attr_list), ConstManager.NEXT_LINE, inputs_desc)
+        input_str = '{}{}{}'.format(ConstManager.NEXT_LINE.join(attr_list), ConstManager.NEXT_LINE, inputs_desc)
         # parse dtype_format
         data_types_list = self._get_data_types_list()
         op_info = OPTmpl.PY_MS_AICPU_REGISTER_OP_INFO.format(
@@ -147,7 +145,8 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
             up_name=self.op_info.op_type,
             inputs=input_str,
             outputs=self._parse_op_desc('output', self.op_info.parsed_output_info),
-            data_types=ConstManager.NEXT_LINE.join(data_types_list))
+            data_types=ConstManager.NEXT_LINE.join(data_types_list),
+        )
         return op_info
 
     def _generate_op_impl_str(self):
@@ -183,7 +182,8 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
             first_input_shape=first_input_shape,
             input_shapes=input_shapes,
             first_input_dtype=first_input_dtype,
-            input_dtypes=input_dtypes)
+            input_dtypes=input_dtypes,
+        )
         return ms_proto_str
 
     def _get_init_attr_name(self):
@@ -201,21 +201,18 @@ class OpFileMindSporeAICPU(OpFileAiCpu):
         attr_list = []
         for index, attr_info in enumerate(self.op_info.parsed_attr_info):
             attr_str = []
-            if len(attr_info) == ConstManager.OP_INFO_WITH_PARAM_TYPE_LEN \
-                    or len(attr_info) == ConstManager.OP_INFO_WITH_FORMAT_LEN:
+            if (
+                len(attr_info) == ConstManager.OP_INFO_WITH_PARAM_TYPE_LEN
+                or len(attr_info) == ConstManager.OP_INFO_WITH_FORMAT_LEN
+            ):
                 attr_name = attr_info[0]
                 attr_type = attr_info[1]
-                attr_type_format = utils.CheckFromConfig().trans_ini_attr_type(
-                    attr_type)
-                attr_str = OPTmpl.PY_MS_AICPU_ATTR_INFO.format(
-                    attr_name=attr_name,
-                    attr_type=attr_type_format)
+                attr_type_format = utils.CheckFromConfig().trans_ini_attr_type(attr_type)
+                attr_str = OPTmpl.PY_MS_AICPU_ATTR_INFO.format(attr_name=attr_name, attr_type=attr_type_format)
             else:
                 if len(attr_info) > 0:
                     attr_name = attr_info[0]
-                    utils.print_warn_log(
-                        "The attr:'%s' in the .txt file cannot be parsed."
-                        % attr_name)
+                    utils.print_warn_log("The attr:'%s' in the .txt file cannot be parsed." % attr_name)
             if attr_str:
                 attr_list.append(attr_str)
 

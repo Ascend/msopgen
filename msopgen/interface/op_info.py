@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # coding=utf-8
-
-"""
-Function:
-This file mainly involves class for operator info.
 # -------------------------------------------------------------------------
 # This file is part of the MindStudio project.
-# Copyright (c) 2025 Huawei Technologies Co.,Ltd.
+# Copyright (c) 2025 Huawei Technologies Co., Ltd.
 #
 # MindStudio is licensed under Mulan PSL v2.
 # You can use this software according to the terms and conditions of the Mulan PSL v2.
@@ -19,7 +15,12 @@ This file mainly involves class for operator info.
 # MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
 # See the Mulan PSL v2 for more details.
 # -------------------------------------------------------------------------
+
 """
+Function:
+This file mainly involves class for operator info.
+"""
+
 import collections
 
 
