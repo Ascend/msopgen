@@ -261,6 +261,11 @@ class TFOpInfo(OpInfo):
                 )
                 return
             attr_name = utils.fix_name_lower_with_under(name)
+            if utils.check_cpp_identifier_valid(attr_name) != ConstManager.MS_OP_GEN_NONE_ERROR:
+                utils.print_error_log(
+                    "The attribute name '%s' is not a valid identifier for code generation." % attr_name
+                )
+                raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
             if "=" in value:
                 attr_splits = value.split("=")
                 attr_type = self._mapping_attr_type(attr_splits[0].strip())

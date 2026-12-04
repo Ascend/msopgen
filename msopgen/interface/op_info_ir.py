@@ -363,6 +363,9 @@ class IROpInfo(OpInfo):
 
     def _add_input_output(self: any, prefix: str, ir_row: any, param_type: any) -> any:
         ir_name = ir_row.name.strip()
+        if utils.check_cpp_identifier_valid(ir_name) != ConstManager.MS_OP_GEN_NONE_ERROR:
+            utils.print_error_log("The %s name '%s' is not a valid identifier for code generation." % (prefix, ir_name))
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
         ir_type = ir_row.type_range.strip()
         types = ir_type.split(",")
         # init ir type from TypeRange of IR excel
@@ -381,6 +384,7 @@ class IROpInfo(OpInfo):
         else:
             op_format = ",".join("ND" for _ in ir_type_list)
             op_format = op_format.split(",")
+        op_format = utils.CheckFromConfig().check_ir_format(op_format)
         utils.print_info_log("One %s is handled: %s" % (prefix, ir_name))
         return {
             ir_name: {
@@ -437,6 +441,9 @@ class IROpInfo(OpInfo):
 
     def _add_attr(self: any, name: str, op_type: str, default_value: any) -> None:
         name = name.strip()
+        if utils.check_cpp_identifier_valid(name) != ConstManager.MS_OP_GEN_NONE_ERROR:
+            utils.print_error_log("The attribute name '%s' is not a valid identifier for code generation." % name)
+            raise utils.MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
         op_type = op_type.strip()
         attr_type = self._mapping_attr_type(op_type)
         if not attr_type:
