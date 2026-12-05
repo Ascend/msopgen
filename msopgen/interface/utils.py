@@ -170,16 +170,17 @@ class CheckFromConfig:
         @param ir_format: format from template file
         @return: "" for empty format
         """
-        format_unsupport = []
         if ir_format is None:
             return []
         if isinstance(ir_format, str):
             ir_format = [ir_format]
-        for op_format in ir_format:
-            if op_format not in self.io_format_list:
-                format_unsupport.append(op_format)
-        if len(format_unsupport) != 0:
-            print_warn_log("The format: %s is not supported. Please check." % format_unsupport)
+        if not isinstance(ir_format, (list, tuple)):
+            print_error_log("The format value is invalid. Please check.")
+            raise MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
+        format_unsupport = [op_format for op_format in ir_format if op_format not in self.io_format_list]
+        if format_unsupport:
+            print_error_log("The format: %s is not supported. Please check." % format_unsupport)
+            raise MsOpGenException(ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR)
         return ir_format
 
     def get_type_number(self: any, ir_type: str) -> int:

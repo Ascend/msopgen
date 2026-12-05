@@ -68,6 +68,8 @@ repos:
       - id: bandit
         name: bandit (Python 安全漏洞检查)
         types: [python]
+        additional_dependencies:
+          - "tomli>=1.1.0; python_version < '3.11'"
         args: [
           "--config=pre-commit/pyproject.toml",
           "--quiet",
