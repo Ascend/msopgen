@@ -39,13 +39,23 @@ def test_excel_io_rejects_unsupported_format():
     assert error.value.args[0] == ConstManager.MS_OP_GEN_INVALID_PARAM_ERROR
 
 
-def test_excel_io_accepts_supported_format():
+@pytest.mark.parametrize(
+    ("format_value", "expected_formats"),
+    [
+        ("ND", ["ND"]),
+        ("NCHW,NHWC", ["NCHW", "NHWC"]),
+        ("NCHW、NHWC", ["NCHW", "NHWC"]),
+        ("NCHW , NHWC", ["NCHW", "NHWC"]),
+        ("NCHW 、 NHWC", ["NCHW", "NHWC"]),
+    ],
+)
+def test_excel_io_accepts_supported_format(format_value, expected_formats):
     parsed = _ir_info()._add_input_output(
-        "input", SimpleNamespace(name="x", type_range="float", op_format="ND"),
+        "input", SimpleNamespace(name="x", type_range="float", op_format=format_value),
         ConstManager.PARAM_TYPE_REQUIRED,
     )
 
-    assert parsed["x"][ConstManager.INFO_PARAM_FORMAT_KEY] == ["ND"]
+    assert parsed["x"][ConstManager.INFO_PARAM_FORMAT_KEY] == expected_formats
 
 
 def test_excel_attribute_name_rejects_code_injection():
