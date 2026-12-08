@@ -380,7 +380,8 @@ class IROpInfo(OpInfo):
         # init  format from Format of IR excel
         op_format = []
         if ir_row.op_format:
-            op_format += ir_row.op_format.split(",")
+            # Older CANN Excel templates also use the ideographic comma.
+            op_format = [item.strip() for item in ir_row.op_format.replace("、", ",").split(",")]
         else:
             op_format = ",".join("ND" for _ in ir_type_list)
             op_format = op_format.split(",")
