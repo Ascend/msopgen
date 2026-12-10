@@ -6,7 +6,7 @@
 
 msOpGen 工具在算子开发过程中可自动生成自定义算子工程，使用户能够聚焦于算子的核心逻辑与算法实现，避免在项目搭建、编译配置等重复性工作上耗费大量时间，从而显著提升开发效率。本文档基于入门教程中开发的简易加法算子，演示 msOpGen 工具的核心功能，帮助初学者直观体会其在算子开发过程中带来的高效性与便捷性。
 
-本章节以您已完成<a href="https://gitcode.com/Ascend/msot/blob/master/docs/zh/quick_start/op_tool_quick_start.md" target="_blank">《算子开发工具链快速入门》</a>的全流程操作为前提；若尚未体验，建议先完成该指南以获得更佳的学习效果。
+本章节以您已完成《[算子开发工具链快速入门](https://gitcode.com/Ascend/msot/blob/26.3.0/docs/zh/quick_start/op_tool_quick_start.md)》的全流程操作为前提；若尚未体验，建议先完成该指南以获得更佳的学习效果。
 
 ## 2. 操作步骤
 
@@ -18,7 +18,7 @@ msOpGen 工具在算子开发过程中可自动生成自定义算子工程，使
 #### 2.1.1 安装 CANN 容器环境
 
 ✅ **请严格按以下指南完成环境安装：**  
-👉 **<a href="https://gitcode.com/Ascend/msot/blob/master/docs/zh/quick_start/installation_guide.md" target="_blank">《昇腾 AI 算子开发工具链学习环境安装指南》</a>**
+👉 **《[昇腾 AI 算子开发工具链学习环境安装指南](https://gitcode.com/Ascend/msot/blob/26.3.0/docs/zh/quick_start/installation_guide.md)》**
 
 > ⏱️ **外网可达环境下预计耗时：约 3 分钟**  
 > 安装完成后，您将获得一个预装所有算子工具、示例代码和依赖库的标准化容器环境。
@@ -150,11 +150,11 @@ AddCustom
 > op_host/add_custom.cpp：实现Host侧的Tiling计算逻辑与算子原型注册；   
 > op_kernel/add_custom_tiling.h：定义Tiling分块策略的数据结构；  
 > op_kernel/add_custom.cpp：实现Kernel侧加法算子的具体计算逻辑（GM→UB搬运→向量加法→UB→GM写回）；     
-> 若需深入理解上述三个文件的功能与协作机制，除参考代码注释外，建议详细阅读<a href="https://www.hiascend.com/developer/blog/details/0239124507827469022" target="_blank">《昇腾Ascend C编程入门教程（纯干货）》</a>。
+> 若需深入理解上述三个文件的功能与协作机制，除参考代码注释外，建议详细阅读《[昇腾Ascend C编程入门教程（纯干货）](https://www.hiascend.com/developer/blog/details/0239124507827469022)》。
 
 #### 2.3.1 开发 op_kernel/add_custom_tiling.h
 
-按如下修改，代码实现原理请参考代码注释或阅读<a href="https://www.hiascend.com/developer/blog/details/0239124507827469022" target="_blank">《昇腾Ascend C编程入门教程（纯干货）》</a>：
+按如下修改，代码实现原理请参考代码注释或阅读《[昇腾Ascend C编程入门教程（纯干货）](https://www.hiascend.com/developer/blog/details/0239124507827469022)》：
 
 ```cpp
 /**
@@ -285,7 +285,7 @@ namespace ops {
 
 #### 2.3.3 开发 op_kernel/add_custom.cpp
 
-按如下修改，代码实现原理请参考代码注释或阅读<a href="https://www.hiascend.com/developer/blog/details/0239124507827469022" target="_blank">《昇腾Ascend C编程入门教程（纯干货）》</a>：
+按如下修改，代码实现原理请参考代码注释或阅读《[昇腾Ascend C编程入门教程（纯干货）](https://www.hiascend.com/developer/blog/details/0239124507827469022)》：
 
 ```cpp
 /**
@@ -545,8 +545,9 @@ result is:
 test pass
 ```
 
-若超过 30 秒未返回结果，可能是 NPU 卡繁忙，可按 Ctrl+C 终止后切换至其他空闲卡重试；若出现类似如下错误，可能原因包括：NPU卡异常（硬件故障、驱动问题等），/dev/hisi_hdc 设备异常（如容器内未成功挂载、缺乏访问权限、因线程数过多导致设备无法打开等），以及内存等系统资源不足等。    
-错误码说明请参见：《[ACL错误码表](https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/850/API/appdevgapi/aclcppdevg_03_1345.html)》，请先解决 NPU 卡故障或更换为其他正常卡后再继续体验（指定 NPU 卡运行的方法详见上文“关于 NPU 设备选择的说明”）：
+若超过 30 秒未返回结果，可能是 NPU 卡繁忙，可按 Ctrl+C 终止后切换至其他空闲卡重试；若出现类似如下错误，可能原因包括：NPU卡异常（硬件故障、驱动问题等），/dev/hisi_hdc 设备异常（如容器内未成功挂载、缺乏访问权限、因线程数过多导致设备无法打开等），以及内存等系统资源不足等。
+
+错误码说明请参见：《[ACL错误码表](https://gitcode.com/cann/runtime/blob/9.3.0/docs/zh/api_ref/25-01_aclError.md)》，请先解决 NPU 卡故障或更换为其他正常卡后再继续体验（指定 NPU 卡运行的方法详见上文“关于 NPU 设备选择的说明”）：
 
 ```text
 aclrtSetDevice failed. ERROR: xxxxxx
@@ -568,5 +569,6 @@ gmake[2]: *** [CMakeFiles/execute_add_op.dir/build.make:76: CMakeFiles/execute_a
 gmake[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/execute_add_op.dir/all] Error 2
 ```
 
-**问题原因：** 算子部署时没有将 op_api/include/aclnn_add_custom.h 部署到正确的位置，导致找不到头文件。一种可能的原因是环境中存在环境变量 `ASCEND_CUSTOM_OPP_PATH` 且值不正确，或者存在多个以冒号间隔的路径，但目前部署头文件时只会成功拷贝到第一个路径中，后续路径均未拷贝。   
-**解决方法：** 删除环境变量，执行`unset ASCEND_CUSTOM_OPP_PATH`，重新部署算子。   
+**问题原因：** 算子部署时没有将 op_api/include/aclnn_add_custom.h 部署到正确的位置，导致找不到头文件。一种可能的原因是环境中存在环境变量 `ASCEND_CUSTOM_OPP_PATH` 且值不正确，或者存在多个以冒号间隔的路径，但目前部署头文件时只会成功拷贝到第一个路径中，后续路径均未拷贝。
+
+**解决方法：** 删除环境变量，执行`unset ASCEND_CUSTOM_OPP_PATH`，重新部署算子。
