@@ -53,8 +53,8 @@ Possible causes include:
 1. Run `npu-smi info` to check NPU status
 2. Try switching NPU devices via `-d <device_id>`
 3. In container environments, verify that `--device=/dev/davinciX` is correctly mounted
-4. Check the driver installation. See [CANN Software Installation Guide](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0107.html?OS=openEuler&InstallType=netyum)
-5. See [ACL Error Code Reference](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/runtimeapi/aclcppdevg_03_1345.html) for error code details
+4. Check the driver installation. See [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0107.html?OS=openEuler&InstallType=netyum)
+5. See [ACL Error Code Reference](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/api_ref/25-01_aclError.md) for error code details
 
 ## Output Is All Zeros or Random Values
 

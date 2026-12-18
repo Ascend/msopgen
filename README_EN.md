@@ -18,8 +18,8 @@ English | [简体中文](README.md)
 
 <span style="font-size:14px;">
 
-🔹  **[2026.02.10]**: msOpGen adapts to new Ascend C operator projects.   
-🔹  **[2025.12.31]**: MindStudio Ops Generator is fully open-sourced.
+🔹  **[Feb 10, 2026]**: msOpGen adapts to new Ascend C operator projects.    
+🔹  **[Dec 31, 2025]**: MindStudio Ops Generator is fully open-sourced.
 
 </span>
 

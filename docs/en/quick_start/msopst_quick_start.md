@@ -13,13 +13,13 @@ This sample generates an `.om` file of a single-operator based on the AscendCL A
 
 ## Environment Setup<a id="section81731814530"></a>
 
-- Prepare a server with Atlas A2 products and install the required driver and firmware. For details, see "Installing the NPU Driver and Firmware" in [CANN Software Installation Guide](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0107.html?OS=openEuler&InstallType=netyum).
-- Install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see [CANN Software Installation Guide](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0089.html?OS=openEuler&InstallType=netyum).
-- To use MindStudio Insight for viewing, install the MindStudio Insight software package separately. For download links, see "Installation Guide" in [MindStudio Insight User Guide](https://gitcode.com/Ascend/msinsight/blob/master/docs/en/install_guide/mindstudio_insight_install_guide.md).
+- Prepare a server with Atlas A2 products and install the required driver and firmware. For details, see "Installing the NPU Driver and Firmware" in [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0107.html?OS=openEuler&InstallType=netyum).
+- Install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0089.html?OS=openEuler&InstallType=netyum).
+- To use MindStudio Insight for viewing, install the MindStudio Insight software package separately. For download links, see "Installation Guide" in [MindStudio Insight User Guide](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/install_guide/mindstudio_insight_install_overview.md).
 
 > [!NOTE]
 > 
-> Run the `npu-smi info` command on the server where the Ascend AI Processor is installed to obtain the chip name. Note that the actual value is represented by `AscendChip name`. For example, if the chip name is `xxxyy`, the actual value is `Ascendxxxyy`. If the chip name is `xxxyy`, set this parameter to `Ascendxxxyy`.
+> Run the `npu-smi info` command on the server where the Ascend AI Processor is installed to obtain the `Chip Name` information. The actual configured value is `Ascend` plus the chip name. For example, if `Chip Name` is `xxxyy`, the actual value is `Ascendxxxyy`. If the code sample path uses `Ascendxxxyy`, set this parameter to `Ascendxxxyy`.
 
 ## Common Commands Quick Reference
 

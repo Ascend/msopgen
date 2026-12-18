@@ -69,7 +69,7 @@ Complete the preparations for using the msOpGen tool by referring to "Preparatio
 
     > [!NOTE]
     > 
-    > The msOpGen tool generates only an empty operator project template. You need to implement the operator logic. For details, see "Operator Implementation" > "Project-based Operator Development" in [Ascend C Operator Development Guide](https://www.hiascend.com/document/detail/en/canncommercial/83RC1/opdevg/Ascendcopdevg/atlas_ascendc_10_0059.html).
+    > The msOpGen tool generates only an empty operator project template. You need to implement the operator logic. For details, see the "Project-based Operator Development" section in [Ascend C Operator Development Guide](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/guide/programming_guide/advanced_programming/aclnn_operator_development/overview.md).
 
     ```sh
     msopgen gen -i MatmulCustom.json -f tf -c ai_core-Ascendxxxyy -lan cpp -out MatmulCustom
@@ -181,7 +181,7 @@ Complete the preparations for using the msOpGen tool by referring to "Preparatio
     ]
     ```
 
-- If the operator has attributes, the test case definition file is as follows:
+- If the operator has attributes, the test case definition file is as follows.
 
     ```json
     [
@@ -265,7 +265,7 @@ Complete the preparations for using the msOpGen tool by referring to "Preparatio
     ]
     ```
 
-- If you need to specify an input, for example, to specify the `axes` parameter of the ReduceSum operator, the test case definition file is as follows:
+- If you need to specify a fixed input, for example, the `axes` parameter of the ReduceSum operator, the test case definition file is as follows.
 
     ```json
     [
@@ -321,7 +321,7 @@ Complete the preparations for using the msOpGen tool by referring to "Preparatio
     ]
     ```
 
-- If `type` of an operator is set to `data_type`, the test case definition file is as follows:
+- If the `type` of an operator attribute is `data_type`, the test case definition file is as follows.
 
     ```json
     [
@@ -408,7 +408,7 @@ Complete the preparations for using the msOpGen tool by referring to "Preparatio
     ]
     ```
 
-- If an input of the operator is a constant, the test case definition file is as follows:
+- If an input of the operator is a constant, the test case definition file is as follows.
 
     ```json
     [
@@ -451,7 +451,7 @@ Complete the preparations for using the msOpGen tool by referring to "Preparatio
     ]
     ```
 
-- If the data types of the operator inputs and outputs are complex numbers, the test case definition file is as follows:
+- If the data types of the operator inputs and outputs are complex numbers, the test case definition file is as follows.
 
     ```json
     [

@@ -6,7 +6,7 @@
 
 MindStudio Ops Generator (msOpGen) automatically generates a custom operator project during operator development, allowing users to focus on the core logic and algorithmic implementation of the operator. This eliminates time-consuming, repetitive tasks such as build and configuration, thereby significantly improving development efficiency. This document demonstrates the core functions of msOpGen based on the simple addition operator developed in the introductory tutorial. It helps beginners intuitively experience the efficiency and convenience the tool brings to the operator development process.
 
-This document assumes that you have completed all operations in <a href="https://gitcode.com/Ascend/msot/blob/master/docs/en/quick_start/op_tool_quick_start.md" target="_blank">Quick Start of Operator Development Toolchain</a>. If you have not done so, complete that guide first for a better learning experience.
+This document assumes that you have completed all operations in [Quick Start of Operator Development Toolchain](https://gitcode.com/Ascend/msot/blob/26.3.0/docs/en/quick_start/op_tool_quick_start.md). If you have not done so, complete that guide first for a better learning experience.
 
 ## 2. Procedure
 
@@ -18,7 +18,7 @@ This tutorial **only supports** a standardized CANN container environment and is
 #### 2.1.1 Installing the CANN Container Environment
 
 ✅ **Strictly follow the guide below to complete the environment installation:**  
-👉 **<a href="https://gitcode.com/Ascend/msot/blob/master/docs/en/quick_start/installation_guide.md" target="_blank">Ascend AI Operator Development Toolchain Learning Environment Installation Guide</a>**
+👉 **[Ascend AI Operator Development Toolchain Learning Environment Installation Guide](https://gitcode.com/Ascend/msot/blob/26.3.0/docs/en/quick_start/installation_guide.md)**
 
 > ⏱️ **Estimated time in an environment with external network access: about 3 minutes**  
 > After installation, you will obtain a standardized container environment preinstalled with all operator tools, sample code, and dependent libraries.
@@ -150,11 +150,11 @@ AddCustom
 > `op_host/add_custom.cpp`: Implements the tiling compute logic and operator prototype registration on the host.  
 > `op_kernel/add_custom_tiling.h`: Defines the data structure of the tiling policy.  
 > `op_kernel/add_custom.cpp`: Implements the compute logic of the addition operator on the kernel (GM → UB transfer → vector addition → UB → GM write-back).  
-> To further understand the functions and collaboration mechanisms of the preceding three files, you are advised to read <a href="https://www.hiascend.com/developer/blog/details/0239124507827469022" target="_blank">Ascend C Programming Guide</a>.
+> To further understand the functions and collaboration mechanisms of the preceding three files, in addition to the code comments, you are advised to read [Ascend C Programming Guide](https://www.hiascend.com/developer/blog/details/0239124507827469022).
 
 #### 2.3.1 Developing `op_kernel/add_custom_tiling.h`
 
-Modify the code as follows. For details about the code implementation principles, see the code comments or read <a href="https://www.hiascend.com/developer/blog/details/0239124507827469022" target="_blank">Ascend C Programming Guide</a>.
+Modify the code as follows. For details about the code implementation principles, see the code comments or read [Ascend C Programming Guide](https://www.hiascend.com/developer/blog/details/0239124507827469022).
 
 ```cpp
 /**
@@ -211,7 +211,7 @@ Modify the code as follows, but replace the code lines that involve `this->AICor
 
 namespace optiling {
     /**
-     * This function uses the CANN framework programming mode, which may be difficult to understand if you have not learned it. Currently, you only need to understand that it sets three numerical parameters (total data length, number of tiles, number of cores)
+     * This function uses the CANN framework programming mode, which may be difficult to understand if you have not learned it. Currently, you only need to understand that it sets three numbers (total data length, number of tiles, number of cores)
      * and passes them to the kernel function. This does not affect your understanding of how to use the operator tool. For details about the underlying principles, see the related sections in the Ascend C Operator Development Guide.
      * 
      * Function: operator tile-related computations (total data length, number of tiles, and so on). After registering it into the operator definition below,
@@ -285,7 +285,7 @@ namespace ops {
 
 #### 2.3.3 Developing `op_kernel/add_custom.cpp`
 
-Modify the code as follows. For details about the code implementation principles, see the code comments or read <a href="https://www.hiascend.com/developer/blog/details/0239124507827469022" target="_blank">Ascend C Programming Guide</a>.
+Modify the code as follows. For details about the code implementation principles, see the code comments or read [Ascend C Programming Guide](https://www.hiascend.com/developer/blog/details/0239124507827469022).
 
 ```cpp
 /**
@@ -531,7 +531,7 @@ bash ./run.sh
 >
 > **NPU Device Selection**  
 > Run the preceding `run.sh` script to execute the operator. For ease of learning, assume that all NPU models in the environment are the same. The system randomly selects an idle NPU to execute the task.
-> If you need to specify an NPU due to reasons such as faults on the randomly selected NPU, use the sequence number (value range: [0, Number of NPUs – 1]) based on the NPU information returned by the `npu-smi info` command as follows:
+> If you need to specify an NPU due to reasons such as faults on the randomly selected NPU, use the sequence number (value range: [0, Number of NPUs - 1]) based on the NPU information returned by the `npu-smi info` command as follows:
 >
 > ```shell
 > bash ./run.sh 2
@@ -545,9 +545,9 @@ result is:
 test pass
 ```
 
-If no result is returned within 30 seconds, the NPU may be busy. In this case, press Ctrl+C to stop the process and switch to another idle NPU. If an error similar to the following occurs, the possible causes are as follows: The NPU is abnormal (due to hardware faults, driver issues, and so on), the `/dev/hisi_hdc` device is abnormal (for example, the container fails to be mounted, the access permission is insufficient, or the device cannot be opened due to too many threads), or system resources such as memory are insufficient.    
-For details about the error code description, see [ACL Error Code Table](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/850/API/appdevgapi/aclcppdevg_03_1345.html).
-Rectify the NPU fault or replace the NPU with a normal one, and then continue the experience. (For details about how to specify the NPU, see the description of NPU device selection above.)
+If no result is returned within 30 seconds, the NPU may be busy. In this case, press Ctrl+C to stop the process, switch to another idle NPU, and try again. If an error similar to the following occurs, the possible causes are as follows: the NPU is abnormal (due to hardware faults, driver issues, and so on), the `/dev/hisi_hdc` device is abnormal (for example, the container fails to be mounted, the access permission is insufficient, or the device cannot be opened due to too many threads), or system resources such as memory are insufficient.
+
+For details about the error code description, see [ACL Error Code Table](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/api_ref/25-01_aclError.md). Rectify the NPU fault or replace the NPU with a normal one before you continue (for details about how to specify an NPU for running, see **NPU Device Selection** in the preceding text):
 
 ```text
 aclrtSetDevice failed. ERROR: xxxxxx
@@ -569,5 +569,6 @@ gmake[2]: *** [CMakeFiles/execute_add_op.dir/build.make:76: CMakeFiles/execute_a
 gmake[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/execute_add_op.dir/all] Error 2
 ```
 
-**Cause:** During operator deployment, `op_api/include/aclnn_add_custom.h` is not deployed to the correct location. As a result, the header file cannot be found. The environment variable `ASCEND_CUSTOM_OPP_PATH` may be set to an incorrect value, or may contain multiple colon-separated paths. However, during deployment of header files, the copy operation copies files only to the first path in the list. Subsequent paths are not copied.  
-**Solution:** Delete the environment variable, run the `unset ASCEND_CUSTOM_OPP_PATH` command, and deploy the operator again.  
+**Cause:** During operator deployment, `op_api/include/aclnn_add_custom.h` is not deployed to the correct location. As a result, the header file cannot be found. One possible cause is that the environment variable `ASCEND_CUSTOM_OPP_PATH` is set to an incorrect value or contains multiple colon-separated paths. However, during deployment of header files, the copy operation copies files only to the first path in the list. Subsequent paths are not copied.
+
+**Solution:** Delete the environment variable, run the `unset ASCEND_CUSTOM_OPP_PATH` command, and deploy the operator again.

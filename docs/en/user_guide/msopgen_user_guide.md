@@ -16,7 +16,8 @@ It provides the following functions:
 For details, see [Figure 1 msOpGen workflow](#fig1120319585112).
 
 **Figure 1** msOpGen workflow<a id="fig1120319585112"></a>
-![](../figures/msopgen_workflow.png "msOpGen workflow")
+
+![msOpGen workflow diagram showing the sequence from operator analysis and prototype definition to project creation, build and deployment, and simulation pipeline analysis](../figures/msopgen_workflow.png "msOpGen workflow")
 
 ## Preparations<a id="Preparations"></a>
 
@@ -39,7 +40,7 @@ After the environment is set up according to the requirements, you can directly 
 
 **Environment Setup<a id="section16705155515116"></a>**
 
-Before developing an operator, install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see the [CANN Software Installation Guide](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0000.html?OS=openEuler&InstallType=netyum). No installation example is provided in this section.
+Before developing an operator, install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see the [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0000.html?OS=openEuler&InstallType=netyum). No installation example is provided in this section.
 
 **Constraints<a id="section160697141319"></a>**
 
@@ -99,7 +100,7 @@ After an operator template is generated based on the input configuration paramet
 
 **Command<a id="section66278453613"></a>**
 
-Run the following command. For details about the parameters, see [Table 1 Parameters for creating an operator project](#zh-cn_topic_0000001740005677_table20825174505717). After an operator template is generated based on the input configuration parameters, you are advised to check the security of the operator project code before running the template.
+Run the following command. For details about the parameters, see [Table 2 Parameters for creating an operator project](#zh-cn_topic_0000001740005677_table20825174505717). After an operator template is generated based on the input configuration parameters, you are advised to check the security of the operator project code before running the template.
 
 ```sh
 msopgen gen -i {*.json} -f {framework type} -c {Compute Resource} -lan cpp -out {Output Path}
@@ -107,7 +108,7 @@ msopgen gen -i {*.json} -f {framework type} -c {Compute Resource} -lan cpp -out 
 
 ### Parameter Description <a id="ZH-CN_TOPIC_0000002508123428"></a>
 
-**Table 1** Parameters for creating an operator project
+**Table 2** Parameters for creating an operator project
 
 <a id="zh-cn_topic_0000001740005677_table20825174505717"></a>
 <table><thead align="left"><tr id="zh-cn_topic_0000001740005677_row682564565718"><th class="cellrowborder" valign="top" width="19.220000000000002%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001740005677_p128251945155719"><a id="zh-cn_topic_0000001740005677_p128251945155719"></a><a id="zh-cn_topic_0000001740005677_p128251945155719"></a>Parameter</p>
@@ -213,13 +214,13 @@ msopgen gen -i {*.json} -f {framework type} -c {Compute Resource} -lan cpp -out 
 
 **Supplementary Information <a id="zh-cn_topic_0000001776910254_section1497642710915"></a>**
 
-For details about other parameters of the msOpGen tool, see [Table 2 Parameter description](#table122041115099).
+For details about other parameters of the msOpGen tool, see [Table 3 Parameters](#table122041115099).
 
-**Table 2** Parameter description <a id="table122041115099"></a>
+**Table 3** Parameters <a id="table122041115099"></a>
 
 |Parameter|Description|Remarks|
 |------|-------|-------|
-|compile|Used when building a TBE&AI CPU operator project.|For details, see [Independent Building of Operator Deliverables](https://www.hiascend.com/document/detail/en/mindstudio/830/optools/Operatordevelopmenttools/atlasopdev_10_0090.html).|
+|compile|Used when building a TBE&AI CPU operator project.|For details, see [Independent Building of Operator Deliverables](https://www.hiascend.com/en-sg/document/detail/en/mindstudio/830/optools/Operatordevelopmenttools/atlasopdev_10_0090.html).|
 |-V, --version | Displays the version information about the msOpGen tool. |Parameter usage: `msopgen -V`.|
 | -h, --help | Outputs help information. | Parameter usage: `msopgen -h`.|
 
@@ -227,7 +228,7 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
 
 #### Creating an Operator Project <a id="creating-an-operator-project"></a>
 
-1. <a id="zh-cn_topic_0000001740005677_zh-cn_topic_0000001502825998_li1426528194416"></a>Compile the prototype definition JSON file of the operator to generate the operator development project. For details about the parameters in the JSON file, see [Table 1 Parameters in the JSON file](#Parameters_in_the_JSON_file).
+1. <a id="zh-cn_topic_0000001740005677_zh-cn_topic_0000001502825998_li1426528194416"></a>Write the prototype definition JSON file of the operator to generate the operator development project. For details about the parameters in the JSON file, see [Table 4 Parameters in the JSON file](#Parameters_in_the_JSON_file).
 
     For example, the JSON file of the AddCustom operator is named `add_custom.json`, and the file content is as follows:
 
@@ -330,7 +331,7 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
     ]
     ```
 
-    **Table 1** Parameters in the JSON file<a id="Parameters_in_the_JSON_file"></a>
+    **Table 4** Parameters in the JSON file<a id="Parameters_in_the_JSON_file"></a>
 
     <table><thead align="left"><tr id="zh-cn_topic_0000001740005677_row1753514201512"><th class="cellrowborder" colspan="2" valign="top" id="mcps1.2.6.1.1"><p id="zh-cn_topic_0000001740005677_p145353201118"><a id="zh-cn_topic_0000001740005677_p145353201118"></a><a id="zh-cn_topic_0000001740005677_p145353201118"></a>Configuration Field</p>
     </th>
@@ -396,8 +397,8 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
     <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="zh-cn_topic_0000001740005677_p1311707133"><a id="zh-cn_topic_0000001740005677_p1311707133"></a><a id="zh-cn_topic_0000001740005677_p1311707133"></a>List</p>
     </td>
     <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="p132471493320"><a id="p132471493320"></a><a id="p132471493320"></a>Type of the operator parameter.</p>
-    <a id="ul2066691961715"></a><a id="ul2066691961715"></a><ul id="ul2066691961715"><li><span id="ph1189182417255"><a id="ph1189182417255"></a><a id="ph1189182417255"></a>Ascend C or TBE operator: float, half, float16 (fp16), float32 (fp32), int8, int16, int32, int64, uint8, uint16, uint32, uint64, qint8, qint16, qint32, quint8, quint16, quint32, bool, double, string, resource, complex64, complex128, bf16, numbertype, realnumbertype, quantizedtype, all, BasicType, IndexNumberType, and bfloat16. </span></li><li><span id="ph51382781714"><a id="ph51382781714"></a><a id="ph51382781714"></a>MindSpore data: None_None, BOOL_None, BOOL_Default, BOOL_5HD, BOOL_FracZ, BOOL_FracNZ, BOOL_C1HWNCoC0, BOOL_NCHW, BOOL_NHWC, BOOL_NDHWC, I8_None, I8_Default, I8_5HD, I8_FracZ, I8_FracNZ, I8_C1HWNCoC0, I8_NCHW, I8_NHWC, I8_HWCN, I8_NDHWC, U8_None, U8_Default, U8_5HD, U8_FracZ, U8_FracNZ, U8_C1HWNCoC0, U8_NCHW, U8_NHWC, U8_HWCN, U8_NDHWC, I16_None, I16_Default, I16_5HD, I16_FracZ, I16_FracNZ, I16_C1HWNCoC0, I16_NCHW, I16_NHWC, I16_HWCN, I16_NDHWC, U16_None, U16_Default, U16_5HD, U16_FracZ, U16_FracNZ, U16_C1HWNCoC0, U16_NCHW, U16_NHWC, U16_HWCN, U16_NDHWC, I32_None, I32_Default, I32_5HD, I32_FracZ, I32_FracNZ, I32_C1HWNCoC0, I32_NCHW, I32_NHWC, I32_HWCN, I32_NDHWC, U32_None, U32_Default, U32_5HD, U32_FracZ, U32_FracNZ, U32_C1HWNCoC0, U32_NCHW, U32_NHWC, U32_HWCN, U32_NDHWC, I64_None, I64_Default, I64_5HD, I64_FracZ, I64_FracNZ, I64_C1HWNCoC0, I64_NCHW, I64_NHWC, I64_HWCN, I64_NDHWC, U64_None, U64_Default, U64_5HD, U64_FracZ, U64_FracNZ, U64_C1HWNCoC0, U64_NCHW, U64_NHWC, U64_HWCN, U64_NDHWC, F16_None, F16_Default, F16_5HD, F16_FracZ, F16_FracNZ, F16_C1HWNCoC0, F16_NCHW, F16_NHWC, F16_HWCN, F16_NDHWCi, F16_FracZNLSTM, F32_None, F32_Default, F32_5HD, F32_FracZ, F32_FracNZ, F32_C1HWNCoC0, F32_NCHW, F32_NHWC, F32_HWCN, F32_NDHWC, F32_FracZNLSTM, F64_None, F64_Default, F64_5HD, F64_FracZ, F64_FracNZ, F64_C1HWNCoC0, F64_NCHW, F64_NHWC, F64_HWCN, and F64_NDHWC.</span></li></ul>
-    <div class="note" id="zh-cn_topic_0000001740005677_zh-cn_topic_0228422146_zh-cn_topic_0187054064_note125461103482"><a id="zh-cn_topic_0000001740005677_zh-cn_topic_0228422146_zh-cn_topic_0187054064_note125461103482"></a><a id="zh-cn_topic_0000001740005677_zh-cn_topic_0228422146_zh-cn_topic_0187054064_note125461103482"></a><span class="notetitle"> Note: </span><div class="notebody"><a id="ul54891820181216"></a><a id="ul54891820181216"></a><ul id="ul54891820181216"><li>Different compute operations support different data types. For details, see <a href="https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/api_list.md" target="_blank" rel="noopener noreferrer">Ascend C Operator Development APIs</a>. </li><li><span id="ph1183323441317"><a id="ph1183323441317"></a><a id="ph1183323441317"></a><code>format</code> must match <code>type</code>. If one field is only populated with a unique value, msOpGen automatically scales that value to match the length of the other fully-populated field. For example, if you set <code>format:["ND"]</code> and <code>type:["fp16","float","int32"]</code>, msOpGen automatically scales the unique value (<code>ND</code>) of <code>format</code> to match the length of the <code>type</code> parameter, resulting in the configuration <code>format:["ND","ND","ND"]</code> and <code>type:["fp16","float","int32"]</code>.</span></li></ul>
+    <a id="ul2066691961715"></a><a id="ul2066691961715"></a><ul id="ul2066691961715"><li><span id="ph1189182417255"><a id="ph1189182417255"></a><a id="ph1189182417255"></a>Ascend C or TBE operator: float, half, float16 (fp16), float32 (fp32), int8, int16, int32, int64, uint8, uint16, uint32, uint64, qint8, qint16, qint32, quint8, quint16, quint32, bool, double, string, resource, complex64, complex128, bf16, numbertype, realnumbertype, quantizedtype, all, BasicType, IndexNumberType, and bfloat16.</span></li><li><span id="ph51382781714"><a id="ph51382781714"></a><a id="ph51382781714"></a>MindSpore data: None_None, BOOL_None, BOOL_Default, BOOL_5HD, BOOL_FracZ, BOOL_FracNZ, BOOL_C1HWNCoC0, BOOL_NCHW, BOOL_NHWC, BOOL_NDHWC, I8_None, I8_Default, I8_5HD, I8_FracZ, I8_FracNZ, I8_C1HWNCoC0, I8_NCHW, I8_NHWC, I8_HWCN, I8_NDHWC, U8_None, U8_Default, U8_5HD, U8_FracZ, U8_FracNZ, U8_C1HWNCoC0, U8_NCHW, U8_NHWC, U8_HWCN, U8_NDHWC, I16_None, I16_Default, I16_5HD, I16_FracZ, I16_FracNZ, I16_C1HWNCoC0, I16_NCHW, I16_NHWC, I16_HWCN, I16_NDHWC, U16_None, U16_Default, U16_5HD, U16_FracZ, U16_FracNZ, U16_C1HWNCoC0, U16_NCHW, U16_NHWC, U16_HWCN, U16_NDHWC, I32_None, I32_Default, I32_5HD, I32_FracZ, I32_FracNZ, I32_C1HWNCoC0, I32_NCHW, I32_NHWC, I32_HWCN, I32_NDHWC, U32_None, U32_Default, U32_5HD, U32_FracZ, U32_FracNZ, U32_C1HWNCoC0, U32_NCHW, U32_NHWC, U32_HWCN, U32_NDHWC, I64_None, I64_Default, I64_5HD, I64_FracZ, I64_FracNZ, I64_C1HWNCoC0, I64_NCHW, I64_NHWC, I64_HWCN, I64_NDHWC, U64_None, U64_Default, U64_5HD, U64_FracZ, U64_FracNZ, U64_C1HWNCoC0, U64_NCHW, U64_NHWC, U64_HWCN, U64_NDHWC, F16_None, F16_Default, F16_5HD, F16_FracZ, F16_FracNZ, F16_C1HWNCoC0, F16_NCHW, F16_NHWC, F16_HWCN, F16_NDHWC, F16_FracZNLSTM, F32_None, F32_Default, F32_5HD, F32_FracZ, F32_FracNZ, F32_C1HWNCoC0, F32_NCHW, F32_NHWC, F32_HWCN, F32_NDHWC, F32_FracZNLSTM, F64_None, F64_Default, F64_5HD, F64_FracZ, F64_FracNZ, F64_C1HWNCoC0, F64_NCHW, F64_NHWC, F64_HWCN, and F64_NDHWC.</span></li></ul>
+    <div class="note" id="zh-cn_topic_0000001740005677_zh-cn_topic_0228422146_zh-cn_topic_0187054064_note125461103482"><a id="zh-cn_topic_0000001740005677_zh-cn_topic_0228422146_zh-cn_topic_0187054064_note125461103482"></a><a id="zh-cn_topic_0000001740005677_zh-cn_topic_0228422146_zh-cn_topic_0187054064_note125461103482"></a><span class="notetitle"> Note: </span><div class="notebody"><a id="ul54891820181216"></a><a id="ul54891820181216"></a><ul id="ul54891820181216"><li>Different compute operations support different data types. For details, see <a href="https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/api_list.md" target="_blank" rel="noopener noreferrer">Ascend C Operator Development APIs</a>. </li><li><span id="ph1183323441317"><a id="ph1183323441317"></a><a id="ph1183323441317"></a><code>format</code> must match <code>type</code>. If one field is only populated with a unique value, msOpGen automatically scales that value to match the length of the other fully-populated field. For example, if you set <code>format:["ND"]</code> and <code>type:["fp16","float","int32"]</code>, msOpGen automatically scales the unique value (<code>ND</code>) of <code>format</code> to match the length of the <code>type</code> parameter, resulting in the configuration <code>format:["ND","ND","ND"]</code> and <code>type:["fp16","float","int32"]</code>.</span></li></ul>
     </div></div>
     </td>
     </tr>
@@ -444,8 +445,8 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
     <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="zh-cn_topic_0000001740005677_p852610548135"><a id="zh-cn_topic_0000001740005677_p852610548135"></a><a id="zh-cn_topic_0000001740005677_p852610548135"></a>List</p>
     </td>
     <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="zh-cn_topic_0000001740005677_p98712521657"><a id="zh-cn_topic_0000001740005677_p98712521657"></a><a id="zh-cn_topic_0000001740005677_p98712521657"></a>Type of the operator parameter.</p>
-    <a id="ul17864151012187"></a><a id="ul17864151012187"></a><ul id="ul17864151012187"><li><span id="ph15518186114510"><a id="ph15518186114510"></a><a id="ph15518186114510"></a>Ascend C or TBE operator: float, half, float16 (fp16), float32 (fp32), int8, int16, int32, int64, uint8, uint16, uint32, uint64, qint8, qint16, qint32, quint8, quint16, quint32, bool, double, string, resource, complex64, complex128, bf16, numbertype, realnumbertype, quantizedtype, all, BasicType, IndexNumberType, and bfloat16. </span></li><li><span id="ph192021333111720"><a id="ph192021333111720"></a><a id="ph192021333111720"></a>MindSpore data: None_None, BOOL_None, BOOL_Default, BOOL_5HD, BOOL_FracZ, BOOL_FracNZ, BOOL_C1HWNCoC0, BOOL_NCHW, BOOL_NHWC, BOOL_NDHWC, I8_None, I8_Default, I8_5HD, I8_FracZ, I8_FracNZ, I8_C1HWNCoC0, I8_NCHW, I8_NHWC, I8_HWCN, I8_NDHWC, U8_None, U8_Default, U8_5HD, U8_FracZ, U8_FracNZ, U8_C1HWNCoC0, U8_NCHW, U8_NHWC, U8_HWCN, U8_NDHWC, I16_None, I16_Default, I16_5HD, I16_FracZ, I16_FracNZ, I16_C1HWNCoC0, I16_NCHW, I16_NHWC, I16_HWCN, I16_NDHWC, U16_None, U16_Default, U16_5HD, U16_FracZ, U16_FracNZ, U16_C1HWNCoC0, U16_NCHW, U16_NHWC, U16_HWCN, U16_NDHWC, I32_None, I32_Default, I32_5HD, I32_FracZ, I32_FracNZ, I32_C1HWNCoC0, I32_NCHW, I32_NHWC, I32_HWCN, I32_NDHWC, U32_None, U32_Default, U32_5HD, U32_FracZ, U32_FracNZ, U32_C1HWNCoC0, U32_NCHW, U32_NHWC, U32_HWCN, U32_NDHWC, I64_None, I64_Default, I64_5HD, I64_FracZ, I64_FracNZ, I64_C1HWNCoC0, I64_NCHW, I64_NHWC, I64_HWCN, I64_NDHWC, U64_None, U64_Default, U64_5HD, U64_FracZ, U64_FracNZ, U64_C1HWNCoC0, U64_NCHW, U64_NHWC, U64_HWCN, U64_NDHWC, F16_None, F16_Default, F16_5HD, F16_FracZ, F16_FracNZ, F16_C1HWNCoC0, F16_NCHW, F16_NHWC, F16_HWCN, F16_NDHWCi, F16_FracZNLSTM, F32_None, F32_Default, F32_5HD, F32_FracZ, F32_FracNZ, F32_C1HWNCoC0, F32_NCHW, F32_NHWC, F32_HWCN, F32_NDHWC, F32_FracZNLSTM, F64_None, F64_Default, F64_5HD, F64_FracZ, F64_FracNZ, F64_C1HWNCoC0, F64_NCHW, F64_NHWC, F64_HWCN, and F64_NDHWC.</span></li></ul>
-    <div class="note" id="zh-cn_topic_0000001740005677_note1311920126217"><a id="zh-cn_topic_0000001740005677_note1311920126217"></a><a id="zh-cn_topic_0000001740005677_note1311920126217"></a><span class="notetitle"> Note: </span><div class="notebody"><a id="ul135819481168"></a><a id="ul135819481168"></a><ul id="ul135819481168"><li>Different compute operations support different data types. For details, see <a href="https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/api_list.md" target="_blank" rel="noopener noreferrer">Ascend C Operator Development APIs</a>. </li><li><span id="ph52588526169"><a id="ph52588526169"></a><a id="ph52588526169"></a><code>format</code> must match <code>type</code>. If one field is only populated with a unique value, msOpGen automatically scales that value to match the length of the other fully-populated field. For example, if you set <code>format:["ND"]</code> and <code>type:["fp16","float","int32"]</code>, msOpGen automatically scales the unique value (<code>ND</code>) of <code>format</code> to match the length of the <code>type</code> parameter, resulting in the configuration <code>format:["ND","ND","ND"]</code> and <code>type:["fp16","float","int32"]</code>.</span></li></ul>
+    <a id="ul17864151012187"></a><a id="ul17864151012187"></a><ul id="ul17864151012187"><li><span id="ph15518186114510"><a id="ph15518186114510"></a><a id="ph15518186114510"></a>Ascend C or TBE operator: float, half, float16 (fp16), float32 (fp32), int8, int16, int32, int64, uint8, uint16, uint32, uint64, qint8, qint16, qint32, quint8, quint16, quint32, bool, double, string, resource, complex64, complex128, bf16, numbertype, realnumbertype, quantizedtype, all, BasicType, IndexNumberType, and bfloat16.</span></li><li><span id="ph192021333111720"><a id="ph192021333111720"></a><a id="ph192021333111720"></a>MindSpore data: None_None, BOOL_None, BOOL_Default, BOOL_5HD, BOOL_FracZ, BOOL_FracNZ, BOOL_C1HWNCoC0, BOOL_NCHW, BOOL_NHWC, BOOL_NDHWC, I8_None, I8_Default, I8_5HD, I8_FracZ, I8_FracNZ, I8_C1HWNCoC0, I8_NCHW, I8_NHWC, I8_HWCN, I8_NDHWC, U8_None, U8_Default, U8_5HD, U8_FracZ, U8_FracNZ, U8_C1HWNCoC0, U8_NCHW, U8_NHWC, U8_HWCN, U8_NDHWC, I16_None, I16_Default, I16_5HD, I16_FracZ, I16_FracNZ, I16_C1HWNCoC0, I16_NCHW, I16_NHWC, I16_HWCN, I16_NDHWC, U16_None, U16_Default, U16_5HD, U16_FracZ, U16_FracNZ, U16_C1HWNCoC0, U16_NCHW, U16_NHWC, U16_HWCN, U16_NDHWC, I32_None, I32_Default, I32_5HD, I32_FracZ, I32_FracNZ, I32_C1HWNCoC0, I32_NCHW, I32_NHWC, I32_HWCN, I32_NDHWC, U32_None, U32_Default, U32_5HD, U32_FracZ, U32_FracNZ, U32_C1HWNCoC0, U32_NCHW, U32_NHWC, U32_HWCN, U32_NDHWC, I64_None, I64_Default, I64_5HD, I64_FracZ, I64_FracNZ, I64_C1HWNCoC0, I64_NCHW, I64_NHWC, I64_HWCN, I64_NDHWC, U64_None, U64_Default, U64_5HD, U64_FracZ, U64_FracNZ, U64_C1HWNCoC0, U64_NCHW, U64_NHWC, U64_HWCN, U64_NDHWC, F16_None, F16_Default, F16_5HD, F16_FracZ, F16_FracNZ, F16_C1HWNCoC0, F16_NCHW, F16_NHWC, F16_HWCN, F16_NDHWC, F16_FracZNLSTM, F32_None, F32_Default, F32_5HD, F32_FracZ, F32_FracNZ, F32_C1HWNCoC0, F32_NCHW, F32_NHWC, F32_HWCN, F32_NDHWC, F32_FracZNLSTM, F64_None, F64_Default, F64_5HD, F64_FracZ, F64_FracNZ, F64_C1HWNCoC0, F64_NCHW, F64_NHWC, F64_HWCN, and F64_NDHWC.</span></li></ul>
+    <div class="note" id="zh-cn_topic_0000001740005677_note1311920126217"><a id="zh-cn_topic_0000001740005677_note1311920126217"></a><a id="zh-cn_topic_0000001740005677_note1311920126217"></a><span class="notetitle"> Note: </span><div class="notebody"><a id="ul135819481168"></a><a id="ul135819481168"></a><ul id="ul135819481168"><li>Different compute operations support different data types. For details, see <a href="https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/api_list.md" target="_blank" rel="noopener noreferrer">Ascend C Operator Development APIs</a>. </li><li><span id="ph52588526169"><a id="ph52588526169"></a><a id="ph52588526169"></a><code>format</code> must match <code>type</code>. If one field is only populated with a unique value, msOpGen automatically scales that value to match the length of the other fully-populated field. For example, if you set <code>format:["ND"]</code> and <code>type:["fp16","float","int32"]</code>, msOpGen automatically scales the unique value (<code>ND</code>) of <code>format</code> to match the length of the <code>type</code> parameter, resulting in the configuration <code>format:["ND","ND","ND"]</code> and <code>type:["fp16","float","int32"]</code>.</span></li></ul>
     </div></div>
     </td>
     </tr>
@@ -482,7 +483,7 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
     </td>
     <td class="cellrowborder" valign="top" headers="mcps1.2.6.1.2 "><p id="zh-cn_topic_0000001740005677_p3994193815913"><a id="zh-cn_topic_0000001740005677_p3994193815913"></a><a id="zh-cn_topic_0000001740005677_p3994193815913"></a>Type of the operator parameter.</p>
     <p id="zh-cn_topic_0000001740005677_p15994133815914"><a id="zh-cn_topic_0000001740005677_p15994133815914"></a><a id="zh-cn_topic_0000001740005677_p15994133815914"></a>Values:</p>
-    <p id="p973243181319"><a id="p973243181319"></a><a id="p973243181319"></a>int, bool, float, string, list_int, list_float, list_bool, and list_list_int. For more details, see "Host APIs" > "Prototype Registration and Management" > "OpAttrDef" > "OpAttrDef" in <a href="https://gitcode.com/cann/asc-devkit/blob/master/docs/en/api/api_list.md" target="_blank" rel="noopener noreferrer">Ascend C Operator Development APIs</a>.</p>
+    <p id="p973243181319"><a id="p973243181319"></a><a id="p973243181319"></a>int, bool, float, string, list_int, list_float, list_bool, and list_list_int. For more details, see "Host APIs" > "Prototype Registration and Management" > "OpAttrDef" > "OpAttrDef" in <a href="https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/api/api_list.md" target="_blank" rel="noopener noreferrer">Ascend C Operator Development APIs</a>.</p>
     </td>
     </tr>
     <tr id="zh-cn_topic_0000001740005677_row342716133411"><td class="cellrowborder" valign="top" headers="mcps1.2.6.1.1 "><p id="zh-cn_topic_0000001740005677_p994511381038"><a id="zh-cn_topic_0000001740005677_p994511381038"></a><a id="zh-cn_topic_0000001740005677_p994511381038"></a>default_value</p>
@@ -505,7 +506,7 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
     >- The JSON file can be used to configure operator attributes. For details, see [compiling the prototype definition file](#zh-cn_topic_0000001740005677_zh-cn_topic_0000001502825998_li1426528194416).
     >- The operator type must be named in UpperCamelCase style, that is, uppercase letters are used to distinguish different semantics. For details, see the note in [Building and Deploying an Operator](#building-and-deploying-an-operator).
 
-2. Run the following command to generate an operator project. The following uses the AddCustom operator as an example. For details about the parameters, see [Table 1 Parameters in the JSON file](#Parameters_in_the_JSON_file).
+2. The following example generates an AddCustom operator project. Run the following command. For details about the parameters, see [Table 2 Parameters for creating an operator project](#zh-cn_topic_0000001740005677_table20825174505717).
 
     ```sh
     msopgen gen -i {*.json} -f {framework type} -c {Compute Resource} -lan cpp -out {Output Path}
@@ -547,8 +548,8 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
 
 **Procedure<a id="section7309175019420"></a>**
 
-1. Complete operator development and adaptation, including the development of the operator kernel function and tiling implementation. For details, see "Project-based Operator Development" in the [Ascend C Operator Development Guide](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/guide/programming_guide/advanced_programming/aclnn_operator_development/overview.md).
-2. Refer to [the documentation](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04) to complete the implementation of `op_host/add_custom_tiling.h`, `op_host/add_custom.cpp`, and `op_kernel/add_custom.cpp`.
+1. Complete operator development and adaptation, including the development of the operator kernel function and tiling implementation. For details, see "Project-based Operator Development" in the [Ascend C Operator Development Guide](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/guide/programming_guide/advanced_programming/aclnn_operator_development/overview.md).
+2. Refer to the [custom_op_04 sample](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04) to complete the implementation of `op_host/add_custom_tiling.h`, `op_host/add_custom.cpp`, and `op_kernel/add_custom.cpp`.
 3. After the operator is implemented, [build and deploy the operator](#building-and-deploying-an-operator).
 
 #### Building and Deploying an Operator<a id="building-and-deploying-an-operator"></a>
@@ -567,14 +568,15 @@ For details about other parameters of the msOpGen tool, see [Table 2 Parameter d
 
 **Build Process <a id="section06811210114115"></a>**
 
-After the operator kernel and host are developed, build the operator project to generate a custom operator installation package (`.run`). For details about the build process, see [Figure 1 Operator project build process](#zh-cn_topic_0000001691887130_fig11482161513267).
+After the operator kernel and host are developed, build the operator project to generate a custom operator installation package (`.run`). For details about the build process, see [Figure 2 Operator project build process](#zh-cn_topic_0000001691887130_fig11482161513267).
 
-**Figure 1** Operator project build process <a id="zh-cn_topic_0000001691887130_fig11482161513267"></a>
-![](../figures/operator_project_build_process.png "Operator project build process")
+**Figure 2** Operator project build process <a id="zh-cn_topic_0000001691887130_fig11482161513267"></a>
+
+![Diagram of the operator project build process, showing how to configure CMakePresets.json and then run build.sh to generate the operator installation package](../figures/operator_project_build_process.png "Operator project build process")
 
 **Procedure <a id="zh-cn_topic_0000001691887130_section122481539171817"></a>**
 
-1. Modify the `cacheVariables` configuration item of `CMakePresets.json` in the project directory to complete the project build configuration. The content of the `CMakePresets.json` file is as follows. For details about the parameters, see [Table 1 Common parameters to be configured by developers](#zh-cn_topic_0000001691887130_table2023245818513).
+1. Modify the `cacheVariables` configuration item of `CMakePresets.json` in the project directory to complete the project build configuration. The content of the `CMakePresets.json` file is as follows. For details about the parameters, see [Table 5 Common parameters to be configured by developers](#zh-cn_topic_0000001691887130_table2023245818513).
 
     ```json
     {
@@ -642,7 +644,7 @@ After the operator kernel and host are developed, build the operator project to 
     }
     ```
 
-    **Table 1** Common parameters to be configured by developers
+    **Table 5** Common parameters to be configured by developers
 
     <a id="zh-cn_topic_0000001691887130_table2023245818513"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001691887130_row1723219582515"><th class="cellrowborder" valign="top" width="28.590000000000003%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001691887130_p1223245811518"><a id="zh-cn_topic_0000001691887130_p1223245811518"></a><a id="zh-cn_topic_0000001691887130_p1223245811518"></a>Parameter</p>
@@ -693,7 +695,7 @@ After the operator kernel and host are developed, build the operator project to 
     add_ops_compile_options(OpType COMPUTE_UNIT soc_version1 soc_version2 ... OPTIONS option1 option2 ...)
     ```
 
-    **Table 2** Parameter description
+    **Table 6** Detailed parameters
 
     <a id="zh-cn_topic_0000001691887130_table151052168302"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001691887130_row141050165305"><th class="cellrowborder" valign="top" width="16.981698169816983%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001691887130_p17106816133011"><a id="zh-cn_topic_0000001691887130_p17106816133011"></a><a id="zh-cn_topic_0000001691887130_p17106816133011"></a>Parameter</p>
@@ -774,7 +776,7 @@ After the operator kernel and host are developed, build the operator project to 
 
         > [!NOTE]
         > 
-        > The permission on the default installation path `${INSTALL_DIR}/opp/vendors` of the custom operator package is related to the installation user and configuration of the CANN package. If the custom operator package fails to be installed due to insufficient permissions, use the `--install-path` option and configure the environment variable `ASCEND_CUSTOM_OPP_PATH` to specify the installation directory (see [Installation in a specified directory](#zh-cn_topic_0000001691887130_li1652971821912), or contact the CANN package installation user to modify the permission on the `vendors` directory. For details about cases, see "FAQs" > "[Failed to Open the config.ini File During Operator Calling and Insufficient Permission During Operator Package Deployment](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/guide/programming_guide/appendix/faq/config_ini_open_error.md)" in Ascend C Operator Development Guide.
+        > The permission on the default installation path `${INSTALL_DIR}/opp/vendors` of the custom operator package is related to the installation user and configuration of the CANN package. If the custom operator package fails to be installed due to insufficient permissions, use the `--install-path` option and configure the environment variable `ASCEND_CUSTOM_OPP_PATH` to specify the installation directory (see [Installation in a specified directory](#zh-cn_topic_0000001691887130_li1652971821912)), or contact the CANN package installation user to modify the permission on the `vendors` directory. For details about cases, see "FAQs" > "[Failed to Open the config.ini File During Operator Calling and Insufficient Permission During Operator Package Deployment](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/guide/programming_guide/appendix/faq/config_ini_open_error.md)" in Ascend C Operator Development Guide.
 
     - <a id="zh-cn_topic_0000001691887130_li1652971821912"></a>For a specified directory installation scenario, configure the `--install-path` option. Upon successful installation, the files associated with the compiled custom operators will be deployed to the `<path>/vendors/<vendor_name>` directory. Additionally, a `set_env.bash` script will be created in the `<path>/vendors/<vendor_name>/bin` directory, which contains the environment variables required for the current custom operator package.
 
@@ -850,7 +852,7 @@ After the operator kernel and host are developed, build the operator project to 
 
         In an installation scenario with a specified directory, if multiple custom operator packages need to take effect, run the `set_env.bash` script in the installation directory of each operator package. Each time the script is executed, the installation directory of the current operator package is added to the beginning of the `ASCEND_CUSTOM_OPP_PATH` environment variable. Therefore, the priority can be determined based on the script execution sequence. A later script execution sequence indicates a higher priority of the corresponding operator package.
 
-        For example, if `source <path>/vendor_name1/bin/set_env.bash` is executed before `source <path>vendor_name2/bin/set_env.bash`, the priority of the `vendor_name2` operator package is higher than that of the `vendor_name1` operator package. The following is an example of `ASCEND_CUSTOM_OPP_PATH`:
+        For example, if `source <path>/vendor_name1/bin/set_env.bash` is executed before `source <path>/vendor_name2/bin/set_env.bash`, the priority of the `vendor_name2` operator package is higher than that of the `vendor_name1` operator package. The following is an example of `ASCEND_CUSTOM_OPP_PATH`:
 
         ```sh
         ASCEND_CUSTOM_OPP_PATH=<path>/vendor_name2:<path>/vendor_name1
@@ -870,7 +872,7 @@ After the operator kernel and host are developed, build the operator project to 
 
 msOpGen parses dump files generated by users, and generates operator simulation pipeline files (`trace.json`).
 
-1. Prepare the operator project in the `${git_clone_path}/cann-learning-hub/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04` directory. For details, see [the document](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04).
+1. Prepare the operator project in the `${git_clone_path}/cann-learning-hub/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04` directory. For details, see the [custom_op_04 sample](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04).
 
     > [!NOTE]
     > 
@@ -912,7 +914,7 @@ msOpGen parses dump files generated by users, and generates operator simulation 
     ./run.sh
     ```
 
-5. After the environment variables are enabled (replace `<SOC_VERSION>` with the actual value, for example, `Ascend910B4`), perform simulation by referring to the "Tool Usage" >"msprof op simulator" in msProf User Guide and generate dump data.
+5. After enabling the environment variables (replace `<SOC_VERSION>` with the actual value, for example, `Ascend910B4`), perform simulation by referring to the "Tool Usage > msprof op simulator" function in the [msOpProf Simulator User Guide](https://gitcode.com/Ascend/msopprof/blob/26.3.0/docs/en/user_guide/msopprof_simulator_user_guide.md) and generate dump data.
 
     ```sh
     export LD_LIBRARY_PATH=${ASCEND_HOME_PATH}/tools/simulator/<SOC_VERSION>/lib:${ASCEND_HOME_PATH}/opp/vendors/customize/op_api/lib:$LD_LIBRARY_PATH
@@ -920,13 +922,13 @@ msOpGen parses dump files generated by users, and generates operator simulation 
 
 6. Generate an operator simulation pipeline file.
 
-    Run the following command. For details about the parameters, see [Table 1 Parameter description](#zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_table197301923143513).
+    Run the following command. For details about the parameters, see [Table 7 Parameters](#zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_table197301923143513).
 
     ```sh
     msopgen sim -c core{id} -d xx/{path of dump data} -subc {sub core id} -out {output path} -reloc {path of .o file or executable file}
     ```
 
-    **Table 1** Parameter description
+    **Table 7** Parameters
 
     <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_table197301923143513"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_row157316238353"><th class="cellrowborder" valign="top" width="19.2%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p673142318355"><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p673142318355"></a><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p673142318355"></a>Parameter</p>
@@ -940,7 +942,7 @@ msOpGen parses dump files generated by users, and generates operator simulation 
     <tbody><tr id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_row873118237358"><td class="cellrowborder" valign="top" width="19.2%" headers="mcps1.2.4.1.1 "><p id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p12731223193511"><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p12731223193511"></a><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p12731223193511"></a>sim</p>
     </td>
     <td class="cellrowborder" valign="top" width="61.19%" headers="mcps1.2.4.1.2 "><p id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p1373162314351"><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p1373162314351"></a><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p1373162314351"></a>Simulation operation.</p>
-    <div class="note" id="note109501342173317"><a id="note109501342173317"></a><a id="note109501342173317"></a><span class="notetitle"> Note: </span><div class="notebody"><p id="p199501342193310"><a id="p199501342193310"></a><a id="p199501342193310"></a>The <code>msopgen sim</code> command will be removed from the next version of MindStudio. After the removal, you can use the simulation capability provided by msOpProf. For details, see "Tool Usage" in msProf User Guide.</p>
+    <div class="note" id="note109501342173317"><a id="note109501342173317"></a><a id="note109501342173317"></a><span class="notetitle"> Note: </span><div class="notebody"><p id="p199501342193310"><a id="p199501342193310"></a><a id="p199501342193310"></a>The <code>msopgen sim</code> command is a legacy simulation capability. You are advised to use the <code>msopprof simulator</code> simulation function provided by msOpProf. For details, see "Tool Usage" in the <a href="https://gitcode.com/Ascend/msopprof/blob/26.3.0/docs/en/user_guide/msopprof_simulator_user_guide.md">msOpProf Simulator User Guide</a>.</p>
     </div></div>
     </td>
     <td class="cellrowborder" valign="top" width="19.61%" headers="mcps1.2.4.1.3 "><p id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p47317233358"><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p47317233358"></a><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p47317233358"></a>Required</p>
@@ -1028,15 +1030,17 @@ msOpGen parses dump files generated by users, and generates operator simulation 
 
 7. View the operator simulation pipeline file.
 
-    Enter `chrome://tracing` in the Chrome address bar, drag the `dump2trace_core*.json` file in the output path to the blank area to open it, and press the shortcut keys (**W**: zoom in, **S**: zoom out, **A**: move left, **D**: move right) to view the file.
+    Enter `chrome://tracing` in the Chrome address bar, drag the `dump2trace_core*.json` file in the output path to the blank area to open it, and press the shortcut keys (**W**: zoom in, **S**: zoom out, **A**: move left, **D**: move right) to view the file, as shown in the following figure.
 
-    **Figure 1** Display of a single sub-core <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig49021115448"></a>
-    ![](../figures/display_of_a_single_sub_core.png "Display of a single sub-core")
+    **Figure 3** Display of a single sub-core <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig49021115448"></a>
+    
+    ![Timeline of the single-sub-core simulation pipeline in the Chrome tracing UI, showing the time ranges and durations of each instruction](../figures/display_of_a_single_sub_core.png "Display of a single sub-core")
 
-    **Figure 2** Display of the Mix operator <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig793111117274"></a>
-    ![](../figures/display_of_the_mix_operator.png "Display of the Mix operator")
+    **Figure 4** Display of the Mix operator <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig793111117274"></a>
+    
+    ![Pipeline diagram of the Mix fused operator in the Chrome tracing UI, showing Cube and Vector core tasks alternating on the timeline](../figures/display_of_the_mix_operator.png "Display of the Mix operator")
 
-    **Table 2** Field description
+    **Table 8** Fields
 
     <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_table3849941182518"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_row1085074132519"><th class="cellrowborder" valign="top" width="23.79%" id="mcps1.2.3.1.1"><p id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p785034119253"><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p785034119253"></a><a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_p785034119253"></a>Field</p>
@@ -1097,15 +1101,17 @@ msOpGen parses dump files generated by users, and generates operator simulation 
 
     Open the time consumption file of code lines `{Core_ID}_code_exe_prof.csv` in the output path, as shown in the following figure.
 
-    **Figure 3** Time consumption file of code lines <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig35497207381"></a>
-    ![](../figures/time_consumption_file_of_code_lines.png "Time consumption file of code lines")
+    **Figure 5** Time consumption file of code lines <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig35497207381"></a>
+    
+    ![Example content of the code line time consumption CSV file, listing the call count and cycles fields for each code line](../figures/time_consumption_file_of_code_lines.png "Time consumption file of code lines")
 
     Open the time consumption file of instructions `{Core_ID}_instr_exe_prof.csv` in the output path, as shown in the following figure.
 
-    **Figure 4** Time consumption file of instructions <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig15979118144012"></a>
-    ![](../figures/time_consumption_file_of_instructions.png "Time consumption file of instructions")
+    **Figure 6** Time consumption file of instructions <a id="zh-cn_topic_0000001823418621_zh-cn_topic_0000001650160328_fig15979118144012"></a>
+    
+    ![Example content of the instruction time consumption CSV file, listing the call count and cycles fields for each instruction](../figures/time_consumption_file_of_instructions.png "Time consumption file of instructions")
 
-    You can view the `call count` and `cycles` fields in the file to view the number of times that a code line or instruction is called and the accumulated duration.
+    The `call count` and `cycles` fields in the file show the number of calls and the accumulated duration of a code line or instruction, respectively.
 
 ## Operator Test (msOpST) <a id="ZH-CN_TOPIC_0000002526426581"></a>
 
@@ -1117,15 +1123,15 @@ Test cases usually include various types of data inputs and expected outputs, as
 
 **Environment Requirements <a id="section78326397288"></a>**
 
-Before developing an operator, install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see the [CANN Software Installation Guide](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0003.html?OS=openEuler&InstallType=netyum). No installation example is provided in this section. After the configuration is complete, you can directly use the functions of the msOpST tool.
+Before developing an operator, install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see the [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0003.html?OS=openEuler&InstallType=netyum). No installation example is provided in this section. After the configuration is complete, you can directly use the functions of the msOpST tool.
 
 **Constraints <a id="section34178519565"></a>**
 
 - Before using this tool to generate operator test cases, ensure that the operator to be tested has been deployed into the operator library in advance. For details, see [Building and Deploying an Operator](#building-and-deploying-an-operator).
 - If an AI framework is required for performing operator ST, install the AI framework in advance.
-    - For details about how to install TensorFlow, see "Environment Setup" > "Installing TensorFlow 1.15" in the [TensorFlow 1.15 Model Porting Guide](https://www.hiascend.com/document/detail/en/TensorFlowCommunity/latest/migration/tfmigr1/docs/en/tfadapter_1/installation/tensorflow-1-15_install.md).
-    - For details about how to install TensorFlow, see "Environment Setup" > "Installing TensorFlow 2.6.5" in the [TensorFlow 2.6.5 Model Porting Guide](https://www.hiascend.com/document/detail/en/TensorFlowCommunity/latest/migration/tfmigr2/docs/en/tfadapter_2/installation/tensorflow-2-6-5_install.md).
-    - For details about how to install PyTorch, see the [TorchNPU Software Installation Guide](https://www.hiascend.com/document/detail/en/Pytorch/latest/installguide/swinstall/docs/en/installation_guide/installation_description.md).
+    - For details about how to install TensorFlow, see "Environment Setup" > "Installing TensorFlow 1.15" in the [TensorFlow 1.15 Model Porting Guide](https://www.hiascend.com/en-sg/document/detail/en/TensorFlowCommunity/latest/migration/tfmigr1/docs/en/tfadapter_1/installation/tensorflow-1-15_install.md).
+    - For details about how to install TensorFlow 2.6.5, see "Environment Setup > Installing Open-Source Framework TensorFlow 2.6.5" in the [TensorFlow 2.6.5 Model Porting Guide](https://www.hiascend.com/en-sg/document/detail/en/TensorFlowCommunity/latest/migration/tfmigr2/docs/en/tfadapter_2/installation/tensorflow-2-6-5_install.md).
+    - For details about how to install PyTorch, see the [TorchNPU Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/Pytorch/latest/installguide/swinstall/docs/en/installation_guide/installation_description.md).
 
 ## Operator Test Functions <a id="ZH-CN_TOPIC_0000002539479311"></a>
 
@@ -1144,7 +1150,7 @@ None
 
 ### Command Syntax<a id="ZH-CN_TOPIC_0000002539803267"></a>
 
-Run the following command to generate the operator test case definition file. For details about the parameters, see [Table 1 Parameters for generating an operator test case definition file](#zh-cn_topic_0000001775029424_table15856145565413).
+Run the following command to generate the operator test case definition file. For details about the parameters, see [Table 9 Parameters for generating an operator test case definition file](#zh-cn_topic_0000001775029424_table15856145565413).
 
 ```sh
 msopst create -i {operator.cpp file} -out {output path} -m {pb file} -q
@@ -1154,7 +1160,7 @@ msopst create -i {operator.cpp file} -out {output path} -m {pb file} -q
 
 - Generate an operator test case definition file.
 
-    **Table 1** Parameters for generating an operator test case definition file
+    **Table 9** Parameters for generating an operator test case definition file
 
     <a id="zh-cn_topic_0000001775029424_table15856145565413"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001775029424_row1785613551549"><th class="cellrowborder" valign="top" width="25.619999999999997%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001775029424_p12856135510543"><a id="zh-cn_topic_0000001775029424_p12856135510543"></a><a id="zh-cn_topic_0000001775029424_p12856135510543"></a>Parameter</p>
@@ -1218,7 +1224,7 @@ msopst create -i {operator.cpp file} -out {output path} -m {pb file} -q
 
 - Generate and execute test cases.
 
-    **Table 2** Parameters for generating and executing test cases
+    **Table 10** Parameters for generating and executing test cases
 
     <a id="zh-cn_topic_0000001821790281_table1735410430919"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001821790281_row163498431294"><th class="cellrowborder" valign="top" width="24.18020823197431%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001821790281_p5348134320915"><a id="zh-cn_topic_0000001821790281_p5348134320915"></a><a id="zh-cn_topic_0000001821790281_p5348134320915"></a>Parameter</p>
@@ -1293,10 +1299,10 @@ msopst create -i {operator.cpp file} -out {output path} -m {pb file} -q
     </tr>
     <tr id="zh-cn_topic_0000001821790281_row1735319434917"><td class="cellrowborder" valign="top" width="24.18020823197431%" headers="mcps1.2.4.1.1 "><p id="zh-cn_topic_0000001821790281_p13352174319915"><a id="zh-cn_topic_0000001821790281_p13352174319915"></a><a id="zh-cn_topic_0000001821790281_p13352174319915"></a>-conf, --config_file</p>
     </td>
-    <td class="cellrowborder" valign="top" width="69.00846550549772%" headers="mcps1.2.4.1.2 "><p id="zh-cn_topic_0000001821790281_p1035211432915"><a id="zh-cn_topic_0000001821790281_p1035211432915"></a><a id="zh-cn_topic_0000001821790281_p1035211432915"></a>Path to the ST advanced feature configuration file (`msopst.ini`), which can be specified as an absolute or relative path.</p>
+    <td class="cellrowborder" valign="top" width="69.00846550549772%" headers="mcps1.2.4.1.2 "><p id="zh-cn_topic_0000001821790281_p1035211432915"><a id="zh-cn_topic_0000001821790281_p1035211432915"></a><a id="zh-cn_topic_0000001821790281_p1035211432915"></a>Path to the ST advanced feature configuration file (msopst.ini), which can be specified as an absolute or relative path.</p>
     <p id="zh-cn_topic_0000001821790281_p1335215433917"></p><a id="zh-cn_topic_0000001821790281_p1335215433917"></a><a id="zh-cn_topic_0000001821790281_p1335215433917"></a>Users can implement the following advanced features by modifying the <code>msopst.ini</code> configuration file.
     <a id="zh-cn_topic_0000001821790281_ul83525436917"></a><a id="zh-cn_topic_0000001821790281_ul83525436917"></a><ul id="zh-cn_topic_0000001821790281_ul83525436917"><li>Edit the ST source code. </li><li>Execute the edited ST source code. </li><li>Set the environment variable for the host log level. </li><li>Set whether to display logs on the console. </li><li>Set the log level for ATC model conversion. </li><li>Set the OS type and architecture of the operating environment for ATC model conversion. </li><li>Set the model accuracy. </li><li>Read profile data of the compute operator running on the AI processor.</li></ul>
-    <p id="p57016533264"><a id="p57016533264"></a><a id="p57016533264"></a>If <code>--config_file</code> is not specified, the model will forcibly use <code>FP16</code> precision. For details about the <code>msopst.ini</code> file, see <a href="#zh-cn_topic_0000001821790281_table17358154319919">Table 1 msopst.ini file parameter description</a>.</p>
+    <p id="p57016533264"><a id="p57016533264"></a><a id="p57016533264"></a>If <code>--config_file</code> is not specified, the model will forcibly use <code>FP16</code> precision. For details about the <code>msopst.ini</code> file, see <a href="#zh-cn_topic_0000001821790281_table17358154319919">Table 13 Parameters in the msopst.ini file</a>.</p>
     </td>
     <td class="cellrowborder" valign="top" width="6.811326262527976%" headers="mcps1.2.4.1.3 "><p id="zh-cn_topic_0000001821790281_p53531043896"><a id="zh-cn_topic_0000001821790281_p53531043896"></a><a id="zh-cn_topic_0000001821790281_p53531043896"></a>Optional</p>
     </td>
@@ -1323,7 +1329,7 @@ msopst create -i {operator.cpp file} -out {output path} -m {pb file} -q
 
 - Generate single-operator on-board test framework.
 
-    **Table 3** Parameters for generating single-operator on-board test framework
+    **Table 11** Parameters for generating a single-operator on-board test framework
 
     <a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_table20825174505717"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_row682564565718"><th class="cellrowborder" valign="top" width="19.24%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_p128251945155719"><a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_p128251945155719"></a><a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_p128251945155719"></a>Parameter</p>
@@ -1384,7 +1390,7 @@ This section describes how to use the msOpST tool to generate the operator test 
 
     The msOpST tool generates the ST case definition file of the operator based on the implementation file of the operator to be tested on the host. The following describes the implementation file path of the operator on the host in the operator project file.
 
-    You can obtain the host-side operator implementation file [add_custom_template.cpp](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04) for reference.
+    You can click the [custom_op_0 sample](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04) to obtain the host-side operator implementation file `add_custom_template.cpp` for reference.
 
     > [!NOTE]
     > 
@@ -1408,7 +1414,7 @@ This section describes how to use the msOpST tool to generate the operator test 
     ├── run_test.sh               // Operator test execution script
     ```
 
-2. <a id="zh-cn_topic_0000001775029424_li1663966193910"></a> Run the following command to generate the operator test case definition file. For details about the parameters, see [Table 1 Parameters for generating an operator test case definition file](#zh-cn_topic_0000001775029424_table15856145565413).
+2. <a id="zh-cn_topic_0000001775029424_li1663966193910"></a> Run the following command to generate the operator test case definition file. For details about the parameters, see [Table 9 Parameters for generating an operator test case definition file](#zh-cn_topic_0000001775029424_table15856145565413).
 
     ```sh
     msopst create -i {operator.cpp file} -out {output path} -m {pb file} -q
@@ -1426,7 +1432,7 @@ This section describes how to use the msOpST tool to generate the operator test 
     > Replace `Op_implementation` with the path of the implementation file of the operator on the host.
     > After the command is executed successfully, the operator test case definition file `AddCustom_case_timestamp.json` is generated in the `output` directory of the current path.
 
-3. Create the operator ST case definition file `AddCustom_case.json`. The following is the template of the file. You can modify the file based on the template. For details about all fields supported by the `*.json` file, see [Table 1 Operator test case definition file (.json)](#zh-cn_topic_0000001775029424_table103623575476). For details about the test case definition files in different scenarios, see "msOpST Test Case Definition File" in [MindStudio Ops Generator Typical Cases](../best_practices/example.md).
+3. Create the operator ST case definition file `AddCustom_case.json`. The following is the template of the file. You can modify the file based on the template. For details about all fields supported by the `*.json` file, see [Table 12 Operator test case definition JSON file](#zh-cn_topic_0000001775029424_table103623575476). For details about the test case definition files in different scenarios, see "msOpST Test Case Definition File" in [Typical Cases of MindStudio Ops Generator](../best_practices/example.md).
 
     ```json
     [
@@ -1460,7 +1466,7 @@ This section describes how to use the msOpST tool to generate the operator test 
     ]
     ```
 
-    **Table 1** Operator test case definition file (.json)
+    **Table 12** Operator test case definition JSON file
 
     <a id="zh-cn_topic_0000001775029424_table103623575476"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001775029424_row1636255717475"><th class="cellrowborder" colspan="2" valign="top" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001775029424_p17362657194719"><a id="zh-cn_topic_0000001775029424_p17362657194719"></a><a id="zh-cn_topic_0000001775029424_p17362657194719"></a>Parameter</p>
@@ -1718,7 +1724,7 @@ This section describes how to use the msOpST tool to generate the operator test 
     <td class="cellrowborder" valign="top" width="67.78999999999999%" headers="mcps1.2.4.1.2 "><p id="zh-cn_topic_0000001775029424_p6632104591614"><a id="zh-cn_topic_0000001775029424_p6632104591614"></a><a id="zh-cn_topic_0000001775029424_p6632104591614"></a>Optional. String.</p>
     <p id="zh-cn_topic_0000001775029424_p4157145635814"><a id="zh-cn_topic_0000001775029424_p4157145635814"></a><a id="zh-cn_topic_0000001775029424_p4157145635814"></a>Output parameter name.</p>
     <p id="zh-cn_topic_0000001775029424_p914085185914"><a id="zh-cn_topic_0000001775029424_p914085185914"></a><a id="zh-cn_topic_0000001775029424_p914085185914"></a>In the dynamic multi-output scenario (that is, the number of operator outputs is not fixed), <code>name</code> is required and must be set as the corresponding <code>outputx.name</code> parameter value from the operator information library appended with an index starting from 0 and incrementing sequentially (0, 1, 2, ...) based on the number of outputs.</p>
-    <p id="zh-cn_topic_0000001775029424_p14140175195913"><a id="zh-cn_topic_0000001775029424_p14140175195913"></a><a id="zh-cn_topic_0000001775029424_p14140175195913"></a>Example: If the number of output specified in the operator information file is 4, four output descriptions need to be configured in <code>output_desc</code>. The names are <code>xxx0</code>, <code>xxx1</code>, <code>xxx2</code>, and <code>xxx3</code>, where <code>xxx</code> indicates the name of the output parameter.</p>
+    <p id="zh-cn_topic_0000001775029424_p14140175195913"><a id="zh-cn_topic_0000001775029424_p14140175195913"></a><a id="zh-cn_topic_0000001775029424_p14140175195913"></a>Example: If the number of outputs specified in the operator information file is 4, four output descriptions need to be configured in <code>output_desc</code>. The names are <code>xxx0</code>, <code>xxx1</code>, <code>xxx2</code>, and <code>xxx3</code>, where <code>xxx</code> indicates the name of the output parameter.</p>
     </td>
     </tr>
     <tr id="zh-cn_topic_0000001775029424_row737217571479"><td class="cellrowborder" valign="top" width="16.41%" headers="mcps1.2.4.1.1 "><p id="zh-cn_topic_0000001775029424_p637265734714"><a id="zh-cn_topic_0000001775029424_p637265734714"></a><a id="zh-cn_topic_0000001775029424_p637265734714"></a>-</p>
@@ -1885,7 +1891,7 @@ This section walks through the workflow of generating the ST data and test case 
     >- Replace `${INSTALL_DIR}` with the actual file storage path after the CANN software is installed. For example, if the installation is performed as the `root` user, the default file storage path after the installation is `/usr/local/Ascend/cann`.
     >- In `{arch-os}`, `arch` indicates the OS architecture, and `os` indicates the operating system.
 
-2. Run the following command to generate or execute test cases. For details about the parameters, see [Table 1 Parameters for generating an operator test case definition file](#zh-cn_topic_0000001775029424_table15856145565413).
+2. Run the following command to generate or execute test cases. For details about the parameters, see [Table 10 Parameters for generating and executing test cases](#zh-cn_topic_0000001821790281_table1735410430919).
 
     ```sh
     msopst run -i {*.json}  -soc {soc version}  -out {output path} -c {case name} -d {device id} -conf {msopst.ini path} -err_thr "[threshold1,threshold2]"
@@ -1896,9 +1902,9 @@ This section walks through the workflow of generating the ST data and test case 
 
         > [!NOTE]
         >
-        > By default, the `msopst.ini` file uses the `FP16` precision mode. To use another precision mode, manually modify the `--precision_mode` option of `atc_singleop_advance_option` in [Table 1 msopst.ini file parameter description](#zh-cn_topic_0000001821790281_table17358154319919).
+        > By default, the `msopst.ini` file uses the `FP16` precision mode. To use another precision mode, manually modify the `--precision_mode` option of `atc_singleop_advance_option` in [Table 13 Parameters in the msopst.ini file](#zh-cn_topic_0000001821790281_table17358154319919).
 
-        **Table 1** msopst.ini file parameter description
+        **Table 13** Parameters in the msopst.ini file
 
         <a id="zh-cn_topic_0000001821790281_table17358154319919"></a>
         <table><thead align="left"><tr id="zh-cn_topic_0000001821790281_row83549434915"><th class="cellrowborder" valign="top" width="29.432943294329434%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001821790281_p535414431493"><a id="zh-cn_topic_0000001821790281_p535414431493"></a><a id="zh-cn_topic_0000001821790281_p535414431493"></a>Parameter</p>
@@ -1914,7 +1920,7 @@ This section walks through the workflow of generating the ST data and test case 
         <td class="cellrowborder" valign="top" width="41.3041304130413%" headers="mcps1.2.4.1.2 "><a id="zh-cn_topic_0000001821790281_ul1035412431192"></a><a id="zh-cn_topic_0000001821790281_ul1035412431192"></a><ul id="zh-cn_topic_0000001821790281_ul1035412431192"><li>True</li><li>False (default)</li></ul>
         </td>
         <td class="cellrowborder" rowspan="2" valign="top" width="29.262926292629267%" headers="mcps1.2.4.1.3 "><p id="zh-cn_topic_0000001821790281_p73543437920"><a id="zh-cn_topic_0000001821790281_p73543437920"></a><a id="zh-cn_topic_0000001821790281_p73543437920"></a>Running mode of the msOpST tool.</p>
-        <p id="zh-cn_topic_0000001821790281_p53556431196"><a id="zh-cn_topic_0000001821790281_p53556431196"></a><a id="zh-cn_topic_0000001821790281_p53556431196"></a>For details, see <a href="#zh-cn_topic_0000001821790281_table1836016436913">Table 2 msOpST run modes</a>.</p>
+        <p id="zh-cn_topic_0000001821790281_p53556431196"><a id="zh-cn_topic_0000001821790281_p53556431196"></a><a id="zh-cn_topic_0000001821790281_p53556431196"></a>For details, see <a href="#zh-cn_topic_0000001821790281_table1836016436913">Table 14 msOpST run modes</a>.</p>
         </td>
         </tr>
         <tr id="zh-cn_topic_0000001821790281_row14355443298"><td class="cellrowborder" valign="top" headers="mcps1.2.4.1.1 "><p id="zh-cn_topic_0000001821790281_p203558435910"><a id="zh-cn_topic_0000001821790281_p203558435910"></a><a id="zh-cn_topic_0000001821790281_p203558435910"></a>only_run_without_gen</p>
@@ -1985,7 +1991,7 @@ This section walks through the workflow of generating the ST data and test case 
         </tbody>
         </table>
 
-        **Table 2** msOpST run modes
+        **Table 14** msOpST run modes
 
         <a id="zh-cn_topic_0000001821790281_table1836016436913"></a>
         <table><thead align="left"><tr id="zh-cn_topic_0000001821790281_row335954310914"><th class="cellrowborder" valign="top" width="7.5200000000000005%" id="mcps1.2.5.1.1"><p id="zh-cn_topic_0000001821790281_p12358154313918"><a id="zh-cn_topic_0000001821790281_p12358154313918"></a><a id="zh-cn_topic_0000001821790281_p12358154313918"></a>Mode</p>
@@ -2043,7 +2049,7 @@ This section walks through the workflow of generating the ST data and test case 
                 vim ${INSTALL_DIR}/python/site-packages/bin/msopst.ini
                 ```
 
-                Change the run mode of msOpST to mode 2 and change the values of `only_gen_without_run` and `only_run_without_gen` by referring to [Table 2 msOpST run modes](#zh-cn_topic_0000001821790281_table1836016436913). In this mode, msopst generates ST code only.
+                Change the run mode of msOpST to mode 2 and change the values of `only_gen_without_run` and `only_run_without_gen` by referring to [Table 14 msOpST run modes](#zh-cn_topic_0000001821790281_table1836016436913). In this mode, msOpST generates ST test code only without running it.
 
             2. Run the following command to generate the ST source code:
 
@@ -2063,7 +2069,7 @@ This section walks through the workflow of generating the ST data and test case 
                 vim ${INSTALL_DIR}/python/site-packages/bin/msopst.ini
                 ```
 
-                Change the run mode of msOpST to mode 3 and change the values of `only_gen_without_run` and `only_run_without_gen` by referring to [Table 2 msOpST run modes](#zh-cn_topic_0000001821790281_table1836016436913). In this mode, msopst runs ST code only.
+                Change the run mode of msOpST to mode 3 and change the values of `only_gen_without_run` and `only_run_without_gen` by referring to [Table 14 msOpST run modes](#zh-cn_topic_0000001821790281_table1836016436913). In this mode, msOpST runs ST test code only without generating it.
 
             4. Run the following command to run the edited ST source code:
 
@@ -2074,9 +2080,9 @@ This section walks through the workflow of generating the ST data and test case 
             > [!NOTE]
             >
             > If the execution fails, analyze the cause as follows:
-            >- For details about aclError, see [aclError](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/runtimeapi/aclcppdevg_03_1345.html).
-            >- See [Error Code Reference](https://gitcode.com/cann/docs/blob/master/docs/en/troubleshooting/error_code_desc.md).
-            >- View and analyze logs by referring to [Log Reference](https://gitcode.com/cann/runtime/blob/master/docs/en/log_ref/log_overview.md).
+            >- For details about aclError, see [aclError](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/api_ref/25-01_aclError.md).
+            >- See [Error Code Reference](https://gitcode.com/cann/docs/blob/9.3.0/docs/en/troubleshooting/error_code_desc.md).
+            >- View and analyze logs by referring to [Log Reference](https://gitcode.com/cann/runtime/blob/9.3.0/docs/en/log_ref/log_overview.md).
 
 3. View the execution result. <a id="output-in-the-co-deployed-development-and-operating-environments"></a>
     - In the run mode that msOpST generates the ST code only, a timestamp directory is generated in the directory specified by `-out`, and under the timestamp directory, a folder named after `OpType` is generated for storing ST cases. The directory structure is as follows:
@@ -2157,12 +2163,13 @@ This section walks through the workflow of generating the ST data and test case 
         │   └── st_report.json        // Execution report
         ```
 
-        After the command is executed successfully, an `st_report.json` report is automatically generated. The report records the detailed test information and the runtime states in each stage, which facilitates troubleshooting and test result comparison. The `st_report.json` file is saved in the path specified by "The st_report saved in" in [Figure 1 Example of the running result](#zh-cn_topic_0000001821790281_fig1936411431910).
+        After the command runs successfully, an `st_report.json` report is automatically generated. The report records the detailed test information and the runtime states in each stage, which facilitates troubleshooting and test result comparison. The `st_report.json` file is saved in the path specified by "The st_report saved in" in [Figure 7 Example of the running result](#zh-cn_topic_0000001821790281_fig1936411431910).
 
-        **Figure 1** Example of the running result <a id="zh-cn_topic_0000001821790281_fig1936411431910"></a>
-        ![](../figures/example_of_the_running_result.png "Example of the running result")
+        **Figure 7** Example of the running result <a id="zh-cn_topic_0000001821790281_fig1936411431910"></a>
+        
+        ![Example of the on-screen output after ST test execution, showing the test case statistics and the report path indicated by "The st_report saved in"](../figures/example_of_the_running_result.png "Example of the running result")
 
-        **Table 3** Fields in the st_report.json report
+        **Table 15** Fields in the st_report.json report
 
         <a id="zh-cn_topic_0000001821790281_table1236818431294"></a>
         <table><thead align="left"><tr id="zh-cn_topic_0000001821790281_row83651743795"><th class="cellrowborder" colspan="3" valign="top" id="mcps1.2.5.1.1"><p id="zh-cn_topic_0000001821790281_p1636584311913"><a id="zh-cn_topic_0000001821790281_p1636584311913"></a><a id="zh-cn_topic_0000001821790281_p1636584311913"></a>Field</p>
@@ -2294,8 +2301,8 @@ This section walks through the workflow of generating the ST data and test case 
         vim ${INSTALL_DIR}/python/site-packages/bin/msopst.ini
         ```
 
-    2. Change the run mode of msOpST to mode 2 and change the values of `only_gen_without_run` and `only_run_without_gen` by referring to [Table 2 msOpST run modes](#zh-cn_topic_0000001821790281_table1836016436913). In this mode, msopst generates ST code only.
-    3. If the architectures of the development environment and operating environment are different, change the values of `HOST_ARCH` and `TOOL_CHAIN` by referring to [Table 1 msopst.ini file parameter description](#zh-cn_topic_0000001821790281_table17358154319919).
+    2. Change the run mode of msOpST to mode 2 and change the values of `only_gen_without_run` and `only_run_without_gen` by referring to [Table 14 msOpST run modes](#zh-cn_topic_0000001821790281_table1836016436913). In this mode, msOpST generates ST test code only without running it.
+    3. If the architectures of the development environment and operating environment are different, change the values of `HOST_ARCH` and `TOOL_CHAIN` by referring to [Table 13 Parameters in the msopst.ini file](#zh-cn_topic_0000001821790281_table17358154319919).
     4. Run the following command to generate the ST source code:
 
         ```sh
@@ -2306,7 +2313,7 @@ This section walks through the workflow of generating the ST data and test case 
 
         Modify the test code as needed after the ST cases are generated.
 
-    5. After the command is executed, ST cases are generated in the `{output path}` directory, and the executable file `main` is generated using the g++ compiler. The printed information on the screen shows the number of test cases that have been executed and the execution status of the test cases. The report `st_report.json` is generated and saved in the path specified by "The st report saved in" in the printed information. For details about the report, see [Table 3 Fields in the st_report.json report](#zh-cn_topic_0000001821790281_table1236818431294).
+    5. After the command is executed, ST cases are generated in the `{output path}` directory, and the executable file `main` is generated using the g++ compiler. The printed information on the screen shows the number of test cases that have been executed and the execution status of the test cases. The report `st_report.json` is generated and saved in the path specified by "The st report saved in" in the printed information. For details about the report, see [Table 15 Fields in the st_report.json report](#zh-cn_topic_0000001821790281_table1236818431294).
 
 3. Run test cases.
     1. Copy the `out` folder in the `run` directory of the operator project directory in the development environment to any directory in the operating environment, for example, `${INSTALL_DIR}/Ascend_project/run_add/`.
@@ -2321,10 +2328,11 @@ This section walks through the workflow of generating the ST data and test case 
 
 4. View the execution result. <a id="output-in-separated-development-and-operating-environments"></a>
 
-    After the execution is complete, the execution result of the test cases is displayed, as shown in [Figure 2 Execution result](#zh-cn_topic_0000001821790281_fig204517552811).
+    After the execution is complete, the execution result of the test cases is displayed, as shown in [Figure 8 Execution result](#zh-cn_topic_0000001821790281_fig204517552811).
 
-    **Figure 2** Execution result <a id="zh-cn_topic_0000001821790281_fig204517552811"></a>
-    ![](../figures/execution_result.png "Execution result")
+    **Figure 8** Execution result <a id="zh-cn_topic_0000001821790281_fig204517552811"></a>
+    
+    ![On-screen output after running the main executable file in the operating environment, showing the execution status and result statistics of each test case](../figures/execution_result.png "Execution result")
 
 #### Generating a Single-Operator On-board Test Framework<a id="generating-a-single-operator-on-board-test-framework"></a>
 
@@ -2334,11 +2342,11 @@ This section describes how to specify the ST case definition file (.json) and im
 > 
 >- This function applies only to Atlas inference products and Atlas training products, excluding the Atlas A2 products and Atlas A3 products.
 >- The `addr` and `tiling` attributes cannot be specified for any parameter.
->- `#ifndef__CCE_KT_TEST__` can be used to encapsulate kernel function calls.
+>- Supports scenarios where `#ifndef __CCE_KT_TEST__` is used to encapsulate kernel function calls.
 
 1. Prepare the following input files:
     - Operator ST case definition file (.json).
-    - Operator implementation file (.cpp) on the kernel side. For details, see "Operator Implementation" > "Project-based Operator Development" > "Operator Implementation on the Kernel Side" in the [Ascend C Operator Development Guide](https://gitcode.com/cann/asc-devkit/blob/master/docs/en/guide/programming_guide/advanced_programming/aclnn_operator_development/design_and_implementation/kernel_operator_implementation.md).
+    - Operator implementation file (.cpp) on the kernel side. For details, see "Operator Implementation" > "Project-based Operator Development" > "Operator Implementation on the Kernel Side" in the [Ascend C Operator Development Guide](https://gitcode.com/cann/asc-devkit/blob/9.3.0/docs/en/guide/programming_guide/advanced_programming/aclnn_operator_development/design_and_implementation/kernel_operator_implementation.md).
 
 2. Run the following command to generate the test code to call the kernel function. For details about the parameters, see [Parameters for generating single-operator on-board test framework](#zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_table20825174505717).
 
@@ -2367,7 +2375,7 @@ This section describes how to specify the ST case definition file (.json) and im
 
     The `st_report.json` file is saved in the path specified by "The st_report saved in".
 
-    ```json
+    ```text
     2024-01-17 08:40:55 (3271037) - [INFO] Create 1 sub test cases for Test_AddCustom_001.
     2024-01-17 08:40:55 (3271037) - [INFO] [STEP2] [data_generator.py] Generate data for testcase.
     2024-01-17 08:40:55 (3271037) - [INFO] Start to generate the input data for Test_AddCustom_001_case_001_ND_float.
@@ -2380,7 +2388,7 @@ This section describes how to specify the ST case definition file (.json) and im
     2024-01-17 08:40:55 (3271037) - [INFO] The st report saved in: $HOME/AddCustom/output/20240117084055/st_report.json.
     ```
 
-    **Table 1** Fields in the st_report.json report
+    **Table 16** Fields in the st_report.json report
 
     <a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_zh-cn_topic_0290818047_table17196134111916"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_zh-cn_topic_0290818047_row13197104131914"><th class="cellrowborder" colspan="3" valign="top" id="mcps1.2.5.1.1"><p id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_zh-cn_topic_0290818047_p141978414191"><a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_zh-cn_topic_0290818047_p141978414191"></a><a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_zh-cn_topic_0290818047_p141978414191"></a>Field</p>
@@ -2492,13 +2500,13 @@ This section describes how to specify the ST case definition file (.json) and im
     source $ASCEND_HOME_DIR/bin/set_env.bash
     ```
 
-5. Go to the directory where the script file for executing the test framework is located and run the following command to verify the test framework code on the board:
+5. Go to the directory where the script file for running the test framework is located and run the following command to verify the test framework code on the board.
 
     ```sh
     bash run.sh <kernel_name> <soc_version> <core_type> <run_mode>
     ```
 
-    **Table 2** Script parameters
+    **Table 17** Script parameters
 
     <a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001571310758_table1777011201334"></a>
     <table><thead align="left"><tr id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001615270497_row53101935185"><th class="cellrowborder" valign="top" width="18.45%" id="mcps1.2.4.1.1"><p id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001615270497_p20310136189"><a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001615270497_p20310136189"></a><a id="zh-cn_topic_0000001776778716_zh-cn_topic_0000001615270497_p20310136189"></a>Parameter</p>
