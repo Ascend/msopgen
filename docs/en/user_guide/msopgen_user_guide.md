@@ -1390,7 +1390,7 @@ This section describes how to use the msOpST tool to generate the operator test 
 
     The msOpST tool generates the ST case definition file of the operator based on the implementation file of the operator to be tested on the host. The following describes the implementation file path of the operator on the host in the operator project file.
 
-    You can click the [custom_op_0 sample](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04) to obtain the host-side operator implementation file `add_custom_template.cpp` for reference.
+    You can click the [custom_op_04 sample](https://gitcode.com/cann/cann-learning-hub/tree/8.5.0/tutorials/ascendc_operator_development/03_intermediate_vector_operator_development/src/custom_op_04) to obtain the host-side operator implementation file `add_custom_template.cpp` for reference.
 
     > [!NOTE]
     > 
