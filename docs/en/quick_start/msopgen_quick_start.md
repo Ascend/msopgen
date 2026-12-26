@@ -108,7 +108,7 @@ Run the following command to obtain the SoC type: `python3 -c "import acl; print
 Option `-c`: chip type. The format is `aicpu/ai_core-{SoC_model_in_lowercase}`.
 
 **2. Generate an Ascend C operator project.**  
-Run the following command and replace the value of the `-c` option with the concatenated value queried in the previous step (<span style="color:#e60000;">**Note**</span>: **Ensure that the hyphen and underscore are correct. Example: ai<span style="color:#e60000;">_</span>core<span style="color:#e60000;">-</span>ascendxxx**):
+Run the following command and replace the value of the `-c` option with the concatenated value queried in the previous step (<span style="color:#e60000;">**Note**</span>: **Ensure that the hyphen and underscore are correct. Example: ai<span style="color:#e60000;">_</span>core<span style="color:#e60000;">-</span>ascend910b**):
 
 ```shell
 msopgen gen -i msopgen_demo.json -c xxx -lan cpp -out AddCustom
