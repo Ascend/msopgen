@@ -131,7 +131,7 @@ You can run the `msopgen --version` command to view the version information of t
 
 ## 6. Running UT and ST Cases
 
-3.7 <= `Python version` <= 3.11. Replace `${INSTALL_DIR}` with the path for storing the CANN installation files. For example, if the Ascend-CANN-Toolkit software package is installed, the default installation directory is `$HOME/Ascend/cann`.
+Ensure that the Python version is 3.11 or later. Replace `${INSTALL_DIR}` with the path for storing the CANN installation files. For example, if the Ascend-CANN-Toolkit software package is installed, the default installation directory is `$HOME/Ascend/cann`.
 
 ```shell
 source ${INSTALL_DIR}/set_env.sh
