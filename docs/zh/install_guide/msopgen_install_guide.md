@@ -135,7 +135,7 @@ msopgen --help
 
 
 
-`3.7 <= python版本要求 <=3.11`，`${INSTALL_DIR}`请替换为CANN软件安装后文件存储路径。例如，若安装的是Ascend-cann-toolkit软件包，安装后文件存储路径示例为：`$HOME/Ascend/cann`。
+请确保Python版本为3.11及以上，`${INSTALL_DIR}`请替换为CANN软件安装后文件存储路径。例如，若安装的是Ascend-cann-toolkit软件包，安装后文件存储路径示例为：`$HOME/Ascend/cann`。
 
 ```bash
 source ${INSTALL_DIR}/set_env.sh
