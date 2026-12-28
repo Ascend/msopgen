@@ -18,7 +18,7 @@
 
 <span style="font-size:14px;">
 
-🔹 **[2026.12.19]**：MindStudio Ops Generator 26.3.0 版本发布，强化输入安全校验与占位符拦截，修复多项 Ascend C 与 JSON 解析生成缺陷，完成废弃 Gitee 样例迁移整改，详情请参见《[版本说明](https://gitcode.com/Ascend/msopgen/releases/tag/tag_MindStudio_26.3.0.B090_001)》。  
+🔹 **[2026.12.19]**：MindStudio Ops Generator 26.3.0 版本发布，强化输入安全校验与占位符拦截，修复多项 Ascend C 与 JSON 解析生成缺陷，完成废弃 Gitee 样例迁移整改，详情请参见《[版本说明](https://gitcode.com/Ascend/msopgen/releases/tag_MindStudio_26.3.0.B090_001)》。  
 🔹 **[2026.02.10]**：msOpGen适配Ascend C算子新工程    
 🔹 **[2025.12.31]**：MindStudio Ops Generator 项目全面开源
 
