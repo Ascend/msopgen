@@ -110,7 +110,7 @@ rm -rf ~/ot_demo/workspace/src && mkdir -p ~/ot_demo/workspace/src && cd ~/ot_de
 参数 -c：芯片类型，格式为 `aicpu`/`ai_core-{首字母小写芯片SoC型号}`
 
 **2. 生成 Ascend C 算子工程**   
-执行以下命令，请将-c参数替换为上节查询的拼接值（<span style="color:#e60000;">**注意**</span>：**其中的减号和下划线不能写错，例如：ai<span style="color:#e60000;">_</span>core<span style="color:#e60000;">-</span>ascendxxx**）：
+执行以下命令，请将-c参数替换为上节查询的拼接值（<span style="color:#e60000;">**注意**</span>：**其中的减号和下划线不能写错，例如：ai<span style="color:#e60000;">_</span>core<span style="color:#e60000;">-</span>ascend910b**）：
 
 ```shell
 msopgen gen -i msopgen_demo.json -c xxx -lan cpp -out AddCustom
