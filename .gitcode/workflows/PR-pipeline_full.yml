@@ -1,5 +1,5 @@
 name: PR-pipeline_msopgen
-
+##
 on:
   pr_comment:
     types: [created]
@@ -22,7 +22,7 @@ stages:
     jobs:
       union:
         name: union
-        uses: Ascend/MindStudio-CI/.gitcode/workflows/PR-pipeline_full.yml@master
+        uses: Ascend/MindStudio-CI/.gitcode/workflows/Pr_union_stages.yml@master
 
   stage_1:
     name: build
