@@ -1129,9 +1129,9 @@ msOpGen工具通过解析用户生成的dump文件，并生成算子仿真流水
 
 - 使用此工具生成算子测试用例前，需要将要测试的算子部署到算子库中，具体请参见[算子编译部署](#算子编译部署)。
 - 若在实现算子ST功能验证时使用到AI框架，请完成所需AI框架的安装。
-    - TensorFlow框架的安装请参见《[TensorFlow 1.15模型迁移指南](https://www.hiascend.com/document/detail/zh/TensorFlowCommunity/latest/migration/tfmigr1/docs/zh/tfadapter_1/installation/tensorflow-1-15_install.md)》的“环境准备 \> 安装开源框架TensorFlow 1.15”章节。
-    - TensorFlow 2.6.5 框架的安装请参见《[TensorFlow 2.6.5模型迁移指南](https://www.hiascend.com/document/detail/zh/TensorFlowCommunity/latest/migration/tfmigr2/docs/zh/tfadapter_2/installation/tensorflow-2-6-5_install.md)》的“环境准备 \> 安装开源框架TensorFlow 2.6.5”章节。
-    - PyTorch框架的安装请参见《[TorchNPU 软件安装指南](https://www.hiascend.com/document/detail/zh/Pytorch/latest/installguide/swinstall/docs/zh/installation_guide/installation_description.md)》。
+    - TensorFlow框架的安装请参见《[TensorFlow 1.15模型迁移指南](https://gitcode.com/cann/tensorflow/blob/9.3.0/docs/zh/tfadapter_1/introduction.md)》的“环境准备 \> 安装开源框架TensorFlow 1.15”章节。
+    - TensorFlow 2.6.5 框架的安装请参见《[TensorFlow 2.6.5模型迁移指南](https://gitcode.com/cann/tensorflow/blob/9.3.0/docs/zh/tfadapter_2/introduction.md)》的“环境准备 \> 安装开源框架TensorFlow 2.6.5”章节。
+    - PyTorch框架的安装请参见《[TorchNPU 软件安装指南](https://www.hiascend.com/zh/developer/software/ai-frameworks/pytorch/download)》。
 
 ## 算子测试功能介绍<a id="ZH-CN_TOPIC_0000002539479311"></a>
 

@@ -13,8 +13,8 @@ This sample generates an `.om` file of a single-operator based on the AscendCL A
 
 ## Environment Setup<a id="section81731814530"></a>
 
-- Prepare a server with Atlas A2 products and install the required driver and firmware. For details, see "Installing the NPU Driver and Firmware" in [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0107.html?OS=openEuler&InstallType=netyum).
-- Install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/latest/softwareinst/instg/instg_0089.html?OS=openEuler&InstallType=netyum).
+- Prepare a server with Atlas A2 products and install the required driver and firmware. For details, see "Installing the NPU Driver and Firmware" in [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/930/softwareinst/instg/instg_0107.html?OS=openEuler&InstallType=netyum).
+- Install the CANN Toolkit and ops operator package of the required version and configure CANN environment variables. For details, see [CANN Software Installation Guide](https://www.hiascend.com/en-sg/document/detail/en/CANNCommunityEdition/930/softwareinst/instg/instg_0089.html?OS=openEuler&InstallType=netyum).
 - To use MindStudio Insight for viewing, install the MindStudio Insight software package separately. For download links, see "Installation Guide" in [MindStudio Insight User Guide](https://gitcode.com/Ascend/msinsight/blob/26.3.0/docs/en/install_guide/mindstudio_insight_install_overview.md).
 
 > [!NOTE]
@@ -60,13 +60,13 @@ This sample generates an `.om` file of a single-operator based on the AscendCL A
 
         ```sh
         export DDK_PATH=${INSTALL_DIR}
-        export NPU_HOST_LIB=${INSTALL_DIR}/{arch-os}/devlib  // In {arch-os}, arch indicates the OS architecture (select a value based on the architecture of the operating environment), and os indicates the OS (select a value based on the OS of the operating environment)
+        export NPU_HOST_LIB=${INSTALL_DIR}/{arch-os}/devlib  # In {arch-os}, arch indicates the OS architecture (select a value based on the architecture of the operating environment), and os indicates the OS (select a value based on the OS of the operating environment)
         ```
 
     2. Perform ST and save the test result to a specified path.
 
         ```sh
-        msopst run -i ./st/AddCustom_case_{TIMESTAMP}.json -soc Ascendxxxyy -out ./st/out   // xxxyy indicates the actual processor type
+        msopst run -i ./st/AddCustom_case_{TIMESTAMP}.json -soc Ascendxxxyy -out ./st/out   # xxxyy indicates the actual processor type
         ```
 
         **Parameters**:

@@ -102,7 +102,6 @@ To uninstall the tool, perform the following steps:
 
    ```bash
    curl -O https://inst.obs.cn-north-4.myhuaweicloud.com/26.3.0/ms_install.py
-   .0/ms_install.py
    ```
 
    > [!NOTE]
